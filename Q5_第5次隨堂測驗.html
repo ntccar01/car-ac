@@ -86,6 +86,378 @@ header h1{font-size:22px;margin:0}
 </style></head><body>
 <script src="firebase-config.js"></script><script src="score.js"></script>
 <script>
+/* 共用題目圖示 SVG 繪圖庫（供動畫小測驗 q.ref、互學挑戰、隨堂測驗 Q1～Q5 與後續單元共同使用）
+   原則：題目涉及符號辨識、量測距離／角度、管徑／O形環尺寸、錶壓／量筒計算時，優先以圖示輔助理解，且圖中絕不洩漏文字解答。 */
+const QFIG = (() => {
+  const F = 'font-family="Microsoft JhengHei,Noto Sans TC,sans-serif"';
+  const wrap = (w, h, body, cls = '') =>
+    `<svg class="qfig ${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+
+  function ghsInner(kind, cx, cy, sz) {
+    const k = sz / 50;
+    let sym = '';
+    if (kind === 'flame') {
+      sym = `<path d="M0 ${-26 * k} Q${20 * k} ${-4 * k} ${11 * k} ${18 * k} L${-11 * k} ${18 * k} Q${-20 * k} ${-4 * k} 0 ${-26 * k}Z" fill="#111827"/>
+        <rect x="${-18 * k}" y="${20 * k}" width="${36 * k}" height="${3.2 * k}" fill="#111827"/>`;
+    } else if (kind === 'ox') {
+      sym = `<circle cx="0" cy="${9 * k}" r="${11.5 * k}" fill="none" stroke="#111827" stroke-width="${3.4 * k}"/>
+        <path d="M0 ${-26 * k} Q${14 * k} ${-10 * k} ${7 * k} ${-2 * k} L${-7 * k} ${-2 * k} Q${-14 * k} ${-10 * k} 0 ${-26 * k}Z" fill="#111827"/>
+        <rect x="${-18 * k}" y="${22 * k}" width="${36 * k}" height="${3.2 * k}" fill="#111827"/>`;
+    } else if (kind === 'boom') {
+      const rays = [0, 1, 2, 3, 4, 5].map(i => {
+        const a = -1.2 + i * 0.52;
+        return `<line x1="0" y1="0" x2="${Math.cos(a) * 24 * k}" y2="${Math.sin(a) * 24 * k}" stroke="#111827" stroke-width="${2.5 * k}"/>`;
+      }).join('');
+      sym = `${rays}<circle cx="${-8 * k}" cy="${8 * k}" r="${9 * k}" fill="#111827"/>`;
+    } else if (kind === 'corr') {
+      sym = `<rect x="${-22 * k}" y="${8 * k}" width="${18 * k}" height="${6 * k}" fill="#111827"/>
+        <rect x="${4 * k}" y="${9 * k}" width="${18 * k}" height="${6 * k}" fill="#111827"/>
+        <path d="M${-13 * k} ${-18 * k} L${-13 * k} ${4 * k} M${13 * k} ${-18 * k} L${13 * k} ${5 * k}" stroke="#111827" stroke-width="${3 * k}"/>
+        <circle cx="${-13 * k}" cy="${-19 * k}" r="${3 * k}" fill="#111827"/>
+        <circle cx="${13 * k}" cy="${-19 * k}" r="${3 * k}" fill="#111827"/>`;
+    } else if (kind === 'gas') {
+      sym = `<g transform="rotate(-36)">
+        <rect x="${-21 * k}" y="${-7.5 * k}" width="${36 * k}" height="${15 * k}" rx="${7 * k}" fill="#111827"/>
+        <rect x="${15 * k}" y="${-3.5 * k}" width="${8 * k}" height="${7 * k}" rx="1.5" fill="#111827"/>
+      </g>`;
+    } else if (kind === 'skull') {
+      sym = `<circle cx="0" cy="${-8 * k}" r="${11 * k}" fill="#111827"/>
+        <circle cx="${-4 * k}" cy="${-9 * k}" r="${2.2 * k}" fill="#fff"/>
+        <circle cx="${4 * k}" cy="${-9 * k}" r="${2.2 * k}" fill="#fff"/>
+        <line x1="${-17 * k}" y1="${9 * k}" x2="${17 * k}" y2="${20 * k}" stroke="#111827" stroke-width="${3.4 * k}"/>
+        <line x1="${17 * k}" y1="${9 * k}" x2="${-17 * k}" y2="${20 * k}" stroke="#111827" stroke-width="${3.4 * k}"/>`;
+    } else if (kind === 'excl') {
+      sym = `<rect x="${-2.5 * k}" y="${-22 * k}" width="${5 * k}" height="${27 * k}" rx="2" fill="#111827"/>
+        <circle cx="0" cy="${14 * k}" r="${3.5 * k}" fill="#111827"/>`;
+    } else if (kind === 'health') {
+      sym = `<circle cx="0" cy="${-16 * k}" r="${6.5 * k}" fill="#111827"/>
+        <path d="M${-13 * k} ${21 * k} L${-10 * k} ${-5 * k} L${10 * k} ${-5 * k} L${13 * k} ${21 * k}Z" fill="#111827"/>
+        <polygon points="0,${-2 * k} ${2.5 * k},${4 * k} ${9 * k},${5 * k} ${3.5 * k},${8.5 * k} ${5.5 * k},${14 * k} 0,${10.5 * k} ${-5.5 * k},${14 * k} ${-3.5 * k},${8.5 * k} ${-9 * k},${5 * k} ${-2.5 * k},${4 * k}" fill="#fff"/>`;
+    } else if (kind === 'env') {
+      sym = `<path d="M${-10 * k} ${15 * k} L${-10 * k} ${-14 * k} M${-10 * k} ${-3 * k} L${-19 * k} ${-15 * k} M${-10 * k} ${0} L${-2 * k} ${-11 * k}" stroke="#111827" stroke-width="${2.6 * k}" fill="none"/>
+        <ellipse cx="${10 * k}" cy="${12 * k}" rx="${10 * k}" ry="${5 * k}" fill="#111827"/>
+        <polygon points="${18 * k},${12 * k} ${24 * k},${8 * k} ${24 * k},${16 * k}" fill="#111827"/>`;
+    }
+    return `<g transform="translate(${cx},${cy})">
+      <polygon points="0,${-sz} ${sz},0 0,${sz} ${-sz},0" fill="#f8fafc" stroke="#d32f2f" stroke-width="${Math.max(3, sz * 0.11)}"/>
+      ${sym}
+    </g>`;
+  }
+
+  function ghs(kind, size = 150, cap = '') {
+    const h = cap ? size + 24 : size;
+    const sz = size * 0.4;
+    const capEl = cap ? `<text x="${size / 2}" y="${size + 12}" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>${cap}</text>` : '';
+    return wrap(size, h, `${ghsInner(kind, size / 2, size / 2, sz)}${capEl}`, 'sq');
+  }
+
+  function ghsPair(k1, k2, t1 = '左圖', t2 = '右圖') {
+    return wrap(340, 175, `
+      <rect x="2" y="2" width="336" height="171" rx="10" fill="#0d1526"/>
+      ${ghsInner(k1, 92, 76, 56)}
+      ${ghsInner(k2, 248, 76, 56)}
+      <text x="92" y="156" text-anchor="middle" fill="#ffd166" font-size="16" font-weight="700" ${F}>${t1}</text>
+      <text x="248" y="156" text-anchor="middle" fill="#38c6ff" font-size="16" font-weight="700" ${F}>${t2}</text>
+    `, 'wide');
+  }
+
+  function irDist() {
+    return wrap(440, 185, `
+      <rect width="440" height="185" rx="10" fill="#0d1526"/>
+      <polygon points="105,74 345,56 345,98 105,80" fill="rgba(255,93,93,0.22)" stroke="#ff5d5d" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <rect x="28" y="58" width="76" height="38" rx="7" fill="#334563" stroke="#ffb020" stroke-width="2"/>
+      <rect x="40" y="94" width="22" height="32" rx="4" fill="#ffb020"/>
+      <text x="66" y="82" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" ${F}>測溫儀</text>
+      <rect x="342" y="42" width="24" height="72" rx="8" fill="#38c6ff" stroke="#7cd8ff" stroke-width="2"/>
+      <ellipse cx="345" cy="77" rx="6" ry="20" fill="none" stroke="#3ddc84" stroke-width="3"/>
+      <text x="398" y="72" text-anchor="middle" fill="#7cd8ff" font-size="13" font-weight="700" ${F}>冷媒管</text>
+      <text x="398" y="92" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>S = 20 mm</text>
+      <line x1="105" y1="145" x2="345" y2="145" stroke="#38c6ff" stroke-width="2.5"/>
+      <line x1="105" y1="138" x2="105" y2="152" stroke="#38c6ff" stroke-width="2.5"/>
+      <line x1="345" y1="138" x2="345" y2="152" stroke="#38c6ff" stroke-width="2.5"/>
+      <text x="225" y="168" text-anchor="middle" fill="#38c6ff" font-size="15" font-weight="700" ${F}>距離 D = 1000 mm（1 m）　｜　D：S = ?：1</text>
+    `, 'wide');
+  }
+
+  function vacValve() {
+    return wrap(460, 175, `
+      <rect width="460" height="175" rx="10" fill="#0d1526"/>
+      <rect x="16" y="42" width="115" height="74" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2.5"/>
+      <text x="73" y="73" text-anchor="middle" fill="#38c6ff" font-size="15" font-weight="700" ${F}>空調系統</text>
+      <text x="73" y="96" text-anchor="middle" fill="#9fb0cf" font-size="13" ${F}>（抽真空負壓）</text>
+      <line x1="131" y1="79" x2="300" y2="79" stroke="#e6c229" stroke-width="10"/>
+      <rect x="192" y="52" width="56" height="54" rx="8" fill="#2a1e10" stroke="#ffb020" stroke-width="2.5"/>
+      <text x="220" y="75" text-anchor="middle" fill="#ffb020" font-size="13" font-weight="700" ${F}>隔離閥</text>
+      <text x="220" y="94" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>？</text>
+      <rect x="300" y="34" width="142" height="90" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2.5"/>
+      <rect x="312" y="84" width="118" height="30" rx="5" fill="#a87528" opacity="0.8"/>
+      <text x="371" y="60" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" ${F}>真空泵（停機）</text>
+      <text x="371" y="104" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" ${F}>泵內潤滑油</text>
+      <path d="M294 64 L256 64" stroke="#ff5d5d" stroke-width="3" stroke-dasharray="4 3"/>
+      <polygon points="256,64 266,58 266,70" fill="#ff5d5d"/>
+      <text x="230" y="152" text-anchor="middle" fill="#ffb3b3" font-size="14" font-weight="700" ${F}>若無隔離閥阻斷，停機瞬間負壓會發生什麼事？</text>
+    `, 'wide');
+  }
+
+  function evapHeat() {
+    return wrap(430, 175, `
+      <rect width="430" height="175" rx="10" fill="#0d1526"/>
+      <rect x="150" y="28" width="130" height="106" rx="10" fill="#142d4a" stroke="#38c6ff" stroke-width="2.5"/>
+      <path d="M170 46 H260 V68 H170 V90 H260 V112 H170" fill="none" stroke="#38c6ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="215" y="154" text-anchor="middle" fill="#7cd8ff" font-size="14" font-weight="700" ${F}>蒸發器內低壓冷媒（約 5℃）</text>
+      <path d="M20 78 H135" stroke="#ff7a45" stroke-width="4"/>
+      <polygon points="135,78 123,71 123,85" fill="#ff7a45"/>
+      <text x="76" y="60" text-anchor="middle" fill="#ff9a6a" font-size="15" font-weight="700" ${F}>車內空氣 25℃</text>
+      <path d="M292 78 H406" stroke="#38c6ff" stroke-width="4"/>
+      <polygon points="406,78 394,71 394,85" fill="#38c6ff"/>
+      <text x="348" y="60" text-anchor="middle" fill="#7cd8ff" font-size="15" font-weight="700" ${F}>冷風吹出</text>
+    `, 'wide');
+  }
+
+  function superheat(tSat, tPipe) {
+    return wrap(440, 170, `
+      <rect width="440" height="170" rx="10" fill="#0d1526"/>
+      <rect x="24" y="34" width="120" height="72" rx="10" fill="#142d4a" stroke="#38c6ff" stroke-width="2.5"/>
+      <text x="84" y="75" text-anchor="middle" fill="#e8eef9" font-size="16" font-weight="700" ${F}>蒸發器</text>
+      <line x1="144" y1="70" x2="405" y2="70" stroke="#26507e" stroke-width="18" stroke-linecap="round"/>
+      <line x1="210" y1="70" x2="210" y2="112" stroke="#9fb0cf" stroke-width="3"/>
+      <circle cx="210" cy="126" r="24" fill="#16223a" stroke="#38c6ff" stroke-width="3"/>
+      <text x="210" y="131" text-anchor="middle" fill="#3ddc84" font-size="14" font-weight="700" ${F}>${tSat}℃</text>
+      <text x="210" y="162" text-anchor="middle" fill="#38c6ff" font-size="13" ${F}>低壓錶飽和溫度</text>
+      <circle cx="342" cy="70" r="9" fill="#ffb020"/>
+      <rect x="286" y="18" width="114" height="32" rx="7" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="343" y="39" text-anchor="middle" fill="#ffb020" font-size="14" font-weight="700" ${F}>出口實測 ${tPipe}℃</text>
+      <text x="342" y="128" text-anchor="middle" fill="#ffd166" font-size="17" font-weight="700" ${F}>過熱度 ＝ ？℃</text>
+    `, 'wide');
+  }
+
+  function manifoldState(mode) {
+    const isVac = mode === 'vac';
+    const cLabel = isVac ? '黃管 → 接真空泵（同時抽高低壓）' : '黃管 → 未接設備（僅測壓力）';
+    const cStroke = isVac ? '#3ddc84' : '#ffb020';
+    return wrap(440, 190, `
+      <rect width="440" height="190" rx="10" fill="#0d1526"/>
+      <circle cx="135" cy="48" r="28" fill="#101a2e" stroke="#38c6ff" stroke-width="3.5"/>
+      <text x="135" y="53" text-anchor="middle" fill="#38c6ff" font-size="13" font-weight="700" ${F}>低壓錶</text>
+      <circle cx="305" cy="48" r="28" fill="#101a2e" stroke="#ff5d5d" stroke-width="3.5"/>
+      <text x="305" y="53" text-anchor="middle" fill="#ff5d5d" font-size="13" font-weight="700" ${F}>高壓錶</text>
+      <rect x="85" y="84" width="270" height="44" rx="10" fill="#3a4a66" stroke="#8ea3bf" stroke-width="2"/>
+      <rect x="52" y="92" width="32" height="28" rx="6" fill="#2f8fe0"/>
+      <text x="68" y="111" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" ${F}>?</text>
+      <rect x="356" y="92" width="32" height="28" rx="6" fill="#e04848"/>
+      <text x="372" y="111" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" ${F}>?</text>
+      <text x="155" y="111" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>低壓閥 ?</text>
+      <text x="285" y="111" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>高壓閥 ?</text>
+      <line x1="135" y1="128" x2="135" y2="155" stroke="#2f8fe0" stroke-width="8"/>
+      <line x1="305" y1="128" x2="305" y2="155" stroke="#e04848" stroke-width="8"/>
+      <line x1="220" y1="128" x2="220" y2="155" stroke="#e6c229" stroke-width="8"/>
+      <text x="135" y="176" text-anchor="middle" fill="#38c6ff" font-size="13" font-weight="700" ${F}>車 L 端</text>
+      <text x="305" y="176" text-anchor="middle" fill="#ff7070" font-size="13" font-weight="700" ${F}>車 H 端</text>
+      <text x="220" y="176" text-anchor="middle" fill="${cStroke}" font-size="12" font-weight="700" ${F}>${isVac ? '真空泵' : '懸空'}</text>
+      <text x="220" y="16" text-anchor="middle" fill="${cStroke}" font-size="13" font-weight="700" ${F}>${cLabel}</text>
+    `, 'wide');
+  }
+
+  function valveTurn() {
+    return wrap(440, 175, `
+      <rect width="440" height="175" rx="10" fill="#0d1526"/>
+      <rect x="14" y="14" width="196" height="147" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="112" y="36" text-anchor="middle" fill="#38c6ff" font-size="15" font-weight="700" ${F}>歧管「手動閥」</text>
+      <rect x="30" y="66" width="24" height="36" rx="5" fill="#2f8fe0"/>
+      <line x1="54" y1="84" x2="112" y2="84" stroke="#c3d1e4" stroke-width="8"/>
+      <rect x="110" y="72" width="16" height="24" fill="#ffb020"/>
+      <rect x="128" y="56" width="12" height="56" fill="#5c6f8a"/>
+      <text x="112" y="132" text-anchor="middle" fill="#d6ecff" font-size="13" ${F}>旋入壓緊閥座 ＝ 關</text>
+      <text x="112" y="150" text-anchor="middle" fill="#9fb0cf" font-size="13" ${F}>旋出退開閥座 ＝ 開</text>
+
+      <rect x="230" y="14" width="196" height="147" rx="10" fill="#16223a" stroke="#ff5d5d" stroke-width="2"/>
+      <text x="328" y="36" text-anchor="middle" fill="#ff7070" font-size="15" font-weight="700" ${F}>快速接頭「切斷閥」</text>
+      <rect x="308" y="48" width="40" height="18" rx="4" fill="#e04848"/>
+      <line x1="328" y1="66" x2="328" y2="96" stroke="#c3d1e4" stroke-width="6"/>
+      <rect x="314" y="96" width="28" height="22" rx="4" fill="#5c6f8a"/>
+      <text x="328" y="132" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>頂針下壓頂開閥嘴 ＝ ？</text>
+      <text x="328" y="150" text-anchor="middle" fill="#9fb0cf" font-size="13" ${F}>（結構與手動閥相反）</text>
+    `, 'wide');
+  }
+
+  function vacBoil() {
+    return wrap(440, 175, `
+      <rect width="440" height="175" rx="10" fill="#0d1526"/>
+      <rect x="36" y="24" width="24" height="130" rx="12" fill="#1b2840" stroke="#8ea3bf" stroke-width="2"/>
+      <rect x="42" y="76" width="12" height="72" rx="6" fill="#38c6ff"/>
+      <line x1="64" y1="42" x2="115" y2="42" stroke="#ff5d5d" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <text x="122" y="47" fill="#ff8a8a" font-size="14" font-weight="700" ${F}>12.8℃：749 mmHg 時水的沸點</text>
+      <line x1="64" y1="80" x2="115" y2="80" stroke="#ffb020" stroke-width="3"/>
+      <text x="122" y="85" fill="#ffd166" font-size="15" font-weight="700" ${F}>10.0℃：目前陰雨天工場氣溫</text>
+      <line x1="64" y1="126" x2="115" y2="126" stroke="#3ddc84" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <text x="122" y="131" fill="#3ddc84" font-size="14" font-weight="700" ${F}>1.7℃：757 mmHg 時水的沸點</text>
+      <text x="235" y="162" text-anchor="middle" fill="#9fb0cf" font-size="13" ${F}>提示：環境溫度必須高於該真空度下的水沸點，水才會沸騰汽化</text>
+    `, 'wide');
+  }
+
+  function scaleFill(startKg, fillG) {
+    return wrap(430, 175, `
+      <rect width="430" height="175" rx="10" fill="#0d1526"/>
+      <rect x="46" y="118" width="130" height="28" rx="6" fill="#2c3f63" stroke="#38c6ff" stroke-width="2"/>
+      <rect x="64" y="123" width="94" height="18" rx="3" fill="#0a1120"/>
+      <text x="111" y="137" text-anchor="middle" fill="#3ddc84" font-size="13" font-weight="700" ${F}>${Number(startKg).toFixed(2)} kg</text>
+      <rect x="82" y="34" width="58" height="72" rx="12" fill="#3ddc84" stroke="#e8eef9" stroke-width="2"/>
+      <rect x="103" y="106" width="16" height="12" fill="#ffb020"/>
+      <text x="111" y="68" text-anchor="middle" fill="#04220f" font-size="13" font-weight="700" ${F}>倒置</text>
+      <text x="111" y="86" text-anchor="middle" fill="#04220f" font-size="12" font-weight="700" ${F}>冷媒桶</text>
+      <path d="M188 76 H260" stroke="#ffb020" stroke-width="4"/>
+      <polygon points="260,76 248,69 248,83" fill="#ffb020"/>
+      <text x="224" y="62" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>流出 ${fillG} g</text>
+      <rect x="272" y="42" width="136" height="92" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2.5"/>
+      <text x="340" y="72" text-anchor="middle" fill="#9fb0cf" font-size="13" ${F}>充填完成關閥時</text>
+      <text x="340" y="108" text-anchor="middle" fill="#ffb020" font-size="22" font-weight="700" ${F}>?.?? kg</text>
+    `, 'wide');
+  }
+
+  function beltSpec(code = '6PK1210', ribs = 6) {
+    const startX = 115, step = 34;
+    let pts = `M${startX - 18},112 L${startX - 18},74 L${startX + ribs * step - step + 18},74 L${startX + ribs * step - step + 18},112 `;
+    for (let i = ribs - 1; i >= 0; i--) {
+      const cx = startX + i * step;
+      pts += `L${cx + 12},112 L${cx},132 L${cx - 12},112 `;
+    }
+    pts += 'Z';
+    const nums = Array.from({ length: ribs }, (_, i) => {
+      const cx = startX + i * step;
+      return `<text x="${cx}" y="152" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>${i + 1}</text>`;
+    }).join('');
+    return wrap(430, 175, `
+      <rect width="430" height="175" rx="10" fill="#0d1526"/>
+      <rect x="135" y="16" width="160" height="32" rx="6" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="215" y="38" text-anchor="middle" fill="#ffb020" font-size="17" font-weight="700" ${F}>標示：${code}</text>
+      <path d="${pts}" fill="#3a4a66" stroke="#8ea3bf" stroke-width="2"/>
+      <line x1="${startX}" y1="62" x2="${startX + step}" y2="62" stroke="#38c6ff" stroke-width="2"/>
+      <text x="${startX + step / 2}" y="58" text-anchor="middle" fill="#38c6ff" font-size="12" font-weight="700" ${F}>P</text>
+      ${nums}
+      <text x="215" y="170" text-anchor="middle" fill="#9fb0cf" font-size="13" ${F}>多肋式 V 型皮帶橫剖面（PK 等級節距 P = 3.56 mm）</text>
+    `, 'wide');
+  }
+
+  function beltWear() {
+    return wrap(430, 170, `
+      <rect width="430" height="170" rx="10" fill="#0d1526"/>
+      <rect x="70" y="30" width="90" height="36" rx="5" fill="#4b5a72" stroke="#8ea3bf" stroke-width="2"/>
+      <text x="115" y="53" text-anchor="middle" fill="#e8eef9" font-size="13" ${F}>皮帶盤 A</text>
+      <rect x="275" y="48" width="90" height="36" rx="5" fill="#4b5a72" stroke="#ffb020" stroke-width="2"/>
+      <text x="320" y="71" text-anchor="middle" fill="#ffb020" font-size="13" ${F}>皮帶盤 B（偏斜）</text>
+      <line x1="160" y1="48" x2="275" y2="66" stroke="#ffb020" stroke-width="10"/>
+      <line x1="160" y1="48" x2="275" y2="48" stroke="#38c6ff" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <circle cx="275" cy="60" r="14" fill="rgba(255,93,93,0.28)" stroke="#ff5d5d" stroke-width="2.5"/>
+      <text x="220" y="122" text-anchor="middle" fill="#ff8a8a" font-size="15" font-weight="700" ${F}>皮帶側邊持續刮擦盤槽邊緣 → 異常磨耗・起毛邊</text>
+      <text x="220" y="146" text-anchor="middle" fill="#9fb0cf" font-size="13" ${F}>想一想：哪一項機械幾何關係出了問題？</text>
+    `, 'wide');
+  }
+
+  function pipeSizes() {
+    return wrap(440, 165, `
+      <rect width="440" height="165" rx="10" fill="#0d1526"/>
+      <circle cx="88" cy="68" r="34" fill="none" stroke="#38c6ff" stroke-width="8"/>
+      <text x="88" y="124" text-anchor="middle" fill="#38c6ff" font-size="14" font-weight="700" ${F}>① 外徑最粗</text>
+      <text x="88" y="146" text-anchor="middle" fill="#ffd166" font-size="13" ${F}>換新補 ? ml</text>
+
+      <circle cx="220" cy="68" r="24" fill="none" stroke="#ff5d5d" stroke-width="7"/>
+      <text x="220" y="124" text-anchor="middle" fill="#ff7070" font-size="14" font-weight="700" ${F}>② 外徑中等</text>
+      <text x="220" y="146" text-anchor="middle" fill="#ffd166" font-size="13" ${F}>換新補 ? ml</text>
+
+      <circle cx="352" cy="68" r="14" fill="none" stroke="#ffb020" stroke-width="6"/>
+      <text x="352" y="124" text-anchor="middle" fill="#ffb020" font-size="14" font-weight="700" ${F}>③ 外徑最細</text>
+      <text x="352" y="146" text-anchor="middle" fill="#ffd166" font-size="13" ${F}>換新補 ? ml</text>
+    `, 'wide');
+  }
+
+  function torqueAngle() {
+    return wrap(460, 200, `
+      <rect width="460" height="200" rx="10" fill="#0d1526"/>
+      <!-- 上：0° 直線延長 -->
+      <text x="16" y="28" fill="#ffb020" font-size="14" font-weight="700" ${F}>方式 A（0° 直線延長）</text>
+      <circle cx="52" cy="58" r="10" fill="#8ea3bf"/>
+      <line x1="52" y1="58" x2="112" y2="58" stroke="#ffb020" stroke-width="8"/>
+      <line x1="112" y1="58" x2="352" y2="58" stroke="#c3d1e4" stroke-width="10"/>
+      <circle cx="352" cy="58" r="7" fill="#38c6ff"/>
+      <line x1="52" y1="80" x2="112" y2="80" stroke="#ffb020" stroke-width="2"/>
+      <text x="82" y="95" text-anchor="middle" fill="#ffb020" font-size="12" ${F}>E=50</text>
+      <line x1="112" y1="80" x2="352" y2="80" stroke="#38c6ff" stroke-width="2"/>
+      <text x="232" y="95" text-anchor="middle" fill="#38c6ff" font-size="12" ${F}>扳手 L = 300 mm（力臂增加）</text>
+
+      <!-- 下：90° 夾角 -->
+      <text x="16" y="126" fill="#3ddc84" font-size="14" font-weight="700" ${F}>方式 B（90° 夾角）</text>
+      <circle cx="52" cy="144" r="10" fill="#8ea3bf"/>
+      <line x1="52" y1="144" x2="52" y2="180" stroke="#ffb020" stroke-width="8"/>
+      <line x1="52" y1="180" x2="292" y2="180" stroke="#c3d1e4" stroke-width="10"/>
+      <rect x="52" y="168" width="12" height="12" fill="none" stroke="#3ddc84" stroke-width="2"/>
+      <circle cx="292" cy="180" r="7" fill="#3ddc84"/>
+      <line x1="292" y1="144" x2="292" y2="180" stroke="#3ddc84" stroke-width="2" stroke-dasharray="4 3"/>
+      <line x1="52" y1="144" x2="292" y2="144" stroke="#3ddc84" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="172" y="164" text-anchor="middle" fill="#3ddc84" font-size="13" font-weight="700" ${F}>有效力臂仍為 L = 300 mm</text>
+    `, 'wide');
+  }
+
+  function oringSpec() {
+    return wrap(430, 175, `
+      <rect width="430" height="175" rx="10" fill="#0d1526"/>
+      <circle cx="135" cy="88" r="52" fill="none" stroke="#3ddc84" stroke-width="16"/>
+      <line x1="92" y1="88" x2="178" y2="88" stroke="#38c6ff" stroke-width="2.5"/>
+      <polygon points="92,88 100,83 100,93" fill="#38c6ff"/>
+      <polygon points="178,88 170,83 170,93" fill="#38c6ff"/>
+      <rect x="108" y="75" width="54" height="24" rx="5" fill="#0d1526"/>
+      <text x="135" y="92" text-anchor="middle" fill="#38c6ff" font-size="14" font-weight="700" ${F}>12 mm</text>
+      <line x1="187" y1="66" x2="187" y2="110" stroke="#ffb020" stroke-width="2"/>
+      <text x="228" y="92" text-anchor="middle" fill="#ffb020" font-size="14" font-weight="700" ${F}>粗細 1.5 mm</text>
+
+      <rect x="285" y="34" width="120" height="106" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="345" y="58" text-anchor="middle" fill="#ffd166" font-size="15" font-weight="700" ${F}>標示：12-1.5</text>
+      <rect x="305" y="76" width="80" height="28" fill="#3a4a66"/>
+      <ellipse cx="345" cy="90" rx="18" ry="12" fill="#3ddc84"/>
+      <text x="345" y="126" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>安裝壓縮變形示意</text>
+    `, 'wide');
+  }
+
+  function oilMeasure(x, y, a, n, showNums = true) {
+    const cyl = (cx, hFill, col, topTxt, botTxt) => `
+      <rect x="${cx}" y="38" width="54" height="92" rx="4" fill="#0a1120" stroke="#8ea3bf" stroke-width="2"/>
+      <rect x="${cx + 3}" y="${128 - hFill}" width="48" height="${hFill}" rx="2" fill="${col}"/>
+      <text x="${cx + 27}" y="28" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>${topTxt}</text>
+      <text x="${cx + 27}" y="149" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>${botTxt}</text>`;
+    return wrap(460, 175, `
+      <rect width="460" height="175" rx="10" fill="#0d1526"/>
+      ${cyl(18, 28, '#8d6e63', showNums ? `X=${x}ml` : 'X 回收', '分離廢油')}
+      <text x="86" y="88" text-anchor="middle" fill="#fff" font-size="18" font-weight="700" ${F}>+</text>
+      ${cyl(100, 46, '#a1887f', showNums ? `Y=${y}ml` : 'Y 舊機', '舊機倒出')}
+      <text x="172" y="88" text-anchor="middle" fill="#ffb020" font-size="14" font-weight="700" ${F}>+N(${n})</text>
+      ${cyl(202, 62, '#ffb020', 'C = B+N', '應加新油')}
+      <path d="M266 84 H296" stroke="#3ddc84" stroke-width="3"/>
+      <polygon points="296,84 287,79 287,89" fill="#3ddc84"/>
+      ${cyl(304, 78, '#e6c84f', showNums ? `A=${a}ml` : 'A 新機', '全油倒入量筒')}
+      <rect x="384" y="38" width="54" height="92" rx="4" fill="#0a1120" stroke="#8ea3bf" stroke-width="2"/>
+      <rect x="385" y="42" width="4" height="84" fill="#e6c84f" opacity="0.35"/>
+      <rect x="433" y="42" width="4" height="84" fill="#e6c84f" opacity="0.35"/>
+      <rect x="387" y="94" width="48" height="34" rx="2" fill="#3ddc84"/>
+      <text x="411" y="28" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>剩餘 R</text>
+      <text x="411" y="149" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>R = A − C</text>
+      <text x="230" y="168" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>倒回新機至量筒刻度剩 R ml 時停止（注意量筒內壁狀況）</text>
+    `, 'wide');
+  }
+
+  function ref(svgHtml, wide = false) {
+    return el => {
+      el.innerHTML = svgHtml;
+      const card = el.closest('.card');
+      if (card) card.classList.toggle('wideref', !!wide);
+    };
+  }
+
+  return {
+    ghs, ghsPair, irDist, vacValve, evapHeat, superheat, manifoldState,
+    valveTurn, vacBoil, scaleFill, beltSpec, beltWear, pipeSizes,
+    torqueAngle, oringSpec, oilMeasure, ref
+  };
+})();
+
 /* 車輛空調檢修實習：內建隨堂測驗引擎（個人班級＋座號、全部作答完交卷算分＋解析、同步教師大螢幕） */
 function QuizApp(cfg) {
   const $ = s => document.querySelector(s);
@@ -490,7 +862,8 @@ const Q5 = {
     },
     {
       tag: 'Q5 例題 3-1 計算',
-      q: '某車同時更換壓縮機與儲液器（N = 5 ml）：冷媒回收機排出 X = 20 ml、舊壓縮機倒出 Y = 65 ml、新壓縮機倒出 A = 120 ml。請問新壓縮機應倒入多少油（C）？量筒應剩餘多少（R）？',
+      q: '某車同時更換壓縮機與儲液器（N = 5 ml）：冷媒回收機排出 X = 20 ml、舊壓縮機倒出 Y = 65 ml、新壓縮機倒出 A = 120 ml（對照下圖）。請問新壓縮機應倒入多少油（C）？量筒應剩餘多少（R）？',
+      svg: QFIG.oilMeasure(20, 65, 120, 5, true),
       o: [
         'C = 90 ml、R = 30 ml',
         'C = 85 ml、R = 35 ml',
@@ -502,14 +875,16 @@ const Q5 = {
     },
     {
       tag: 'Q6 變形計算（換冷凝器）',
-      q: '若某車同時更換壓縮機與冷凝器（N = 15 ml）：回收分離油 X = 15 ml、舊機倒出 Y = 55 ml、新機倒出 A = 120 ml。倒回新油後量筒應剩餘多少油量（R）？',
+      q: '若某車同時更換壓縮機與冷凝器（N = 15 ml）：回收分離油 X = 15 ml、舊機倒出 Y = 55 ml、新機倒出 A = 120 ml（對照下圖）。倒回新油後量筒應剩餘多少油量（R）？',
+      svg: QFIG.oilMeasure(15, 55, 120, 15, true),
       o: ['35 ml', '50 ml', '85 ml', '20 ml'],
       a: 0,
       exp: 'B = 15 + 55 = 70 ml；C = 70 + 15 = 85 ml；R = 120 − 85 = 35 ml。'
     },
     {
       tag: 'Q7 為何看剩餘油量 R',
-      q: '將新冷凍油從量筒倒回新壓縮機時，為何課本建議以「量筒內剩餘油量 R」作為判斷指標？',
+      q: '將新冷凍油從量筒倒回新壓縮機時，如圖課本為何建議以「量筒內剩餘油量 R」作為判斷指標？',
+      svg: QFIG.oilMeasure('X', 'Y', 'A', 'N', false),
       o: [
         '冷凍油會沾附於量筒壁上，以剩餘油量 R 判斷誤差較小',
         '因為新壓縮機的油本來就要留一半在外面',
