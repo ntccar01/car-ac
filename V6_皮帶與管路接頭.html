@@ -1094,6 +1094,103 @@ const QFIG = (() => {
     `, 'wide');
   }
 
+  function clutchPower() {
+    return wrap(460, 185, `
+      <rect width="460" height="185" rx="10" fill="#0d1526"/>
+      <rect x="26" y="42" width="84" height="100" rx="8" fill="#2c3f63" stroke="#8ea3bf" stroke-width="2"/>
+      <text x="68" y="88" text-anchor="middle" fill="#e8eef9" font-size="13" font-weight="700" ${F}>壓縮機</text>
+      <text x="68" y="106" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>本體</text>
+      <rect x="110" y="83" width="235" height="18" rx="4" fill="#8ea3bf"/>
+      <text x="388" y="96" text-anchor="middle" fill="#c3d1e4" font-size="12" font-weight="700" ${F}>驅動軸</text>
+      <rect x="128" y="48" width="46" height="28" rx="4" fill="#b86b2a" stroke="#ffb020" stroke-width="2"/>
+      <rect x="128" y="108" width="46" height="28" rx="4" fill="#b86b2a" stroke="#ffb020" stroke-width="2"/>
+      <text x="151" y="38" text-anchor="middle" fill="#ffb020" font-size="12" font-weight="700" ${F}>電磁線圈</text>
+      <path d="M188 30 H242 V72 H222 V44 H188 Z" fill="#4b5a72" stroke="#38c6ff" stroke-width="2"/>
+      <path d="M188 154 H242 V112 H222 V140 H188 Z" fill="#4b5a72" stroke="#38c6ff" stroke-width="2"/>
+      <rect x="190" y="68" width="28" height="14" rx="2" fill="#9fb0cf"/>
+      <rect x="190" y="102" width="28" height="14" rx="2" fill="#9fb0cf"/>
+      <text x="206" y="20" text-anchor="middle" fill="#38c6ff" font-size="12" font-weight="700" ${F}>皮帶盤＋軸承</text>
+      <line x1="252" y1="36" x2="252" y2="148" stroke="#ffd166" stroke-width="2" stroke-dasharray="4 3"/>
+      <rect x="262" y="34" width="16" height="116" rx="3" fill="#3ddc84"/>
+      <rect x="278" y="72" width="38" height="40" rx="5" fill="#5c6f8a" stroke="#e8eef9" stroke-width="2"/>
+      <line x1="270" y1="34" x2="288" y2="24" stroke="#3ddc84" stroke-width="1.5"/>
+      <text x="294" y="20" text-anchor="middle" fill="#3ddc84" font-size="12" font-weight="700" ${F}>離合器片</text>
+      <text x="322" y="64" text-anchor="middle" fill="#e8eef9" font-size="12" font-weight="700" ${F}>離合器轂</text>
+      <text x="230" y="174" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>電磁線圈通電吸合後，皮帶動力如何依序傳進壓縮機？</text>
+    `, 'wide');
+  }
+
+  function clutchGap3pt() {
+    return wrap(440, 185, `
+      <rect width="440" height="185" rx="10" fill="#0d1526"/>
+      <circle cx="115" cy="92" r="64" fill="#16223a" stroke="#38c6ff" stroke-width="4"/>
+      <circle cx="115" cy="92" r="22" fill="#4b5a72" stroke="#e8eef9" stroke-width="2"/>
+      <circle cx="115" cy="28" r="7" fill="#ffb020"/><text x="115" y="16" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>① 0°</text>
+      <circle cx="170" cy="124" r="7" fill="#ffb020"/><text x="179" y="142" text-anchor="start" fill="#ffd166" font-size="12" font-weight="700" ${F}>② 120°</text>
+      <circle cx="60" cy="124" r="7" fill="#ffb020"/><text x="51" y="142" text-anchor="end" fill="#ffd166" font-size="12" font-weight="700" ${F}>③ 240°</text>
+      <line x1="115" y1="92" x2="115" y2="35" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <line x1="115" y1="92" x2="164" y2="120" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <line x1="115" y1="92" x2="66" y2="120" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <rect x="224" y="28" width="202" height="128" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="325" y="52" text-anchor="middle" fill="#3ddc84" font-size="14" font-weight="700" ${F}>厚薄規量測 3 點（隔 120°）</text>
+      <text x="325" y="80" text-anchor="middle" fill="#e8eef9" font-size="13" ${F}>間隙過大 → 減少填隙片</text>
+      <text x="325" y="104" text-anchor="middle" fill="#e8eef9" font-size="13" ${F}>間隙過小 → 增加填隙片</text>
+      <text x="325" y="134" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>新片 = 原片 − (量測 − 規範)</text>
+    `, 'wide');
+  }
+
+  function clutchCoilTest() {
+    return wrap(460, 175, `
+      <rect width="460" height="175" rx="10" fill="#0d1526"/>
+      <rect x="20" y="34" width="106" height="106" rx="10" fill="#1b2840" stroke="#ffb020" stroke-width="2.5"/>
+      <rect x="34" y="48" width="78" height="34" rx="5" fill="#0b2a1a" stroke="#3ddc84" stroke-width="1.5"/>
+      <text x="73" y="70" text-anchor="middle" fill="#3ddc84" font-size="15" font-weight="700" ${F}>Ω 檔</text>
+      <text x="73" y="114" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>數位電錶</text>
+      <circle cx="250" cy="88" r="46" fill="none" stroke="#b86b2a" stroke-width="14"/>
+      <circle cx="250" cy="88" r="46" fill="none" stroke="#ffb020" stroke-width="2"/>
+      <text x="250" y="93" text-anchor="middle" fill="#e8eef9" font-size="13" font-weight="700" ${F}>電磁線圈</text>
+      <path d="M126 64 L188 64 L208 74" fill="none" stroke="#ff5d5d" stroke-width="3"/>
+      <path d="M126 112 L188 112 L208 102" fill="none" stroke="#38c6ff" stroke-width="3"/>
+      <text x="386" y="64" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>① 端子間</text>
+      <text x="386" y="84" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>(20℃ 正常？)</text>
+      <text x="386" y="114" text-anchor="middle" fill="#38c6ff" font-size="13" font-weight="700" ${F}>② 對外殼</text>
+      <text x="386" y="134" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>(絕緣正常？)</text>
+    `, 'wide');
+  }
+
+  function snapRingBevel() {
+    return wrap(430, 165, `
+      <rect width="430" height="165" rx="10" fill="#0d1526"/>
+      <path d="M 90.3 117.1 A 42 42 0 1 1 129.7 117.1" fill="none" stroke="#c3d1e4" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="90.3" cy="117.1" r="9.5" fill="#c3d1e4"/>
+      <circle cx="129.7" cy="117.1" r="9.5" fill="#c3d1e4"/>
+      <circle cx="90.3" cy="117.1" r="4.2" fill="#0d1526" stroke="#ffb020" stroke-width="2"/>
+      <circle cx="129.7" cy="117.1" r="4.2" fill="#0d1526" stroke="#ffb020" stroke-width="2"/>
+      <text x="110" y="84" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>卡環</text>
+      <rect x="215" y="28" width="192" height="110" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="311" y="52" text-anchor="middle" fill="#38c6ff" font-size="14" font-weight="700" ${F}>卡環剖面方向性</text>
+      <polygon points="245,98 375,98 365,78 255,78" fill="#8ea3bf" stroke="#e8eef9" stroke-width="2"/>
+      <text x="311" y="72" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>斜面側（方向？）</text>
+      <text x="311" y="122" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>拆下後屬消耗品，不可重複使用</text>
+    `, 'wide');
+  }
+
+  function compTypes() {
+    return wrap(440, 165, `
+      <rect width="440" height="165" rx="10" fill="#0d1526"/>
+      <rect x="135" y="14" width="170" height="32" rx="8" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="220" y="35" text-anchor="middle" fill="#ffb020" font-size="14" font-weight="700" ${F}>冷媒壓縮機（依運動方式）</text>
+      <line x1="180" y1="46" x2="115" y2="74" stroke="#38c6ff" stroke-width="2.5"/>
+      <line x1="260" y1="46" x2="325" y2="74" stroke="#3ddc84" stroke-width="2.5"/>
+      <rect x="28" y="74" width="174" height="76" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="115" y="98" text-anchor="middle" fill="#38c6ff" font-size="15" font-weight="700" ${F}>往復式壓縮機</text>
+      <text x="115" y="126" text-anchor="middle" fill="#ffd166" font-size="13" ${F}>① ？式　／　② ？式</text>
+      <rect x="238" y="74" width="174" height="76" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="325" y="98" text-anchor="middle" fill="#3ddc84" font-size="15" font-weight="700" ${F}>迴轉式壓縮機</text>
+      <text x="325" y="126" text-anchor="middle" fill="#ffd166" font-size="13" ${F}>③ ？式　／　④ ？式</text>
+    `, 'wide');
+  }
+
   function ref(svgHtml, wide = false) {
     return el => {
       el.innerHTML = svgHtml;
@@ -1105,7 +1202,9 @@ const QFIG = (() => {
   return {
     ghs, ghsPair, irDist, vacValve, evapHeat, superheat, manifoldState,
     valveTurn, vacBoil, scaleFill, beltSpec, beltWear, pipeSizes,
-    torqueAngle, oringSpec, oilMeasure, ref
+    torqueAngle, oringSpec, oilMeasure,
+    clutchPower, clutchGap3pt, clutchCoilTest, snapRingBevel, compTypes,
+    ref
   };
 })();
 
