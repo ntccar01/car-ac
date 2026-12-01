@@ -51,9 +51,17 @@ table.t td:first-child{font-weight:700;background:#1f2e4d}
 a.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#1a1200;font-weight:700;text-decoration:none;border-radius:12px;padding:12px 20px;font-size:22px;margin:6px 10px 6px 0}
 a.btn.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
 a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-events:none}
-/* 嵌入動畫 */
+/* 嵌入動畫／標記練習（本頁直接播放 ＋ 右上另開大視窗按鈕） */
 .embed{position:absolute;left:64px;right:64px;top:76px;bottom:44px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a1120}
 .embed iframe{width:100%;height:100%;border:0}
+.slide.embedslide{display:none;padding:60px 56px 40px}
+.slide.embedslide.on{display:flex;flex-direction:column;justify-content:flex-start}
+.embed-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 8px;flex:none}
+.embed-head h2{font-size:30px;margin:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.ext-btn{display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:#1a1200;font-weight:800;text-decoration:none;border-radius:10px;padding:7px 16px;font-size:18px;white-space:nowrap;flex:none;margin:0;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:filter .15s,transform .15s}
+a.ext-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.embed-box,.embed-wrap,.frame{flex:1;min-height:0;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a1120}
+.embed-box iframe,.embed-wrap iframe,.frame iframe{width:100%;height:100%;border:0;display:block}
 /* 逐步顯示 */
 .frag{transition:opacity .35s,transform .35s}
 .frag.hid{opacity:0;transform:translateY(6px)}
@@ -63,9 +71,9 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
 .cover{display:flex;flex-direction:column;justify-content:center;height:100%}
 .cover .tag{display:inline-block;background:var(--acc);color:#1a1200;font-weight:700;border-radius:8px;padding:6px 14px;font-size:22px;margin-bottom:18px;width:max-content}
 /* 計時器 */
-.timer{position:absolute;right:64px;top:10px;background:var(--panel);border:2px solid var(--acc2);border-radius:12px;padding:2px 14px;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;z-index:5;user-select:none}
+.timer{position:absolute;right:56px;top:8px;background:var(--panel);border:2px solid var(--acc2);border-radius:10px;padding:1px 12px 3px;font-size:21px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;z-index:5;user-select:none}
 .timer.run{border-color:var(--ok)}.timer.done{border-color:var(--bad);color:var(--bad);animation:blink 1s infinite}
-.timer small{display:block;font-size:12px;color:var(--mut);font-weight:400;text-align:center}
+.timer small{display:block;font-size:11px;line-height:1.1;color:var(--mut);font-weight:400;text-align:center}
 @keyframes blink{50%{opacity:.4}}
 /* 控制列與覆蓋層（不在 stage 內，不會被縮放） */
 #ctrl{position:fixed;right:14px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .3s;z-index:20}
@@ -81,7 +89,6 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
 #ov .it b{display:block;color:#9fb0cf;font-size:13px;margin-bottom:4px}
 #qr{display:grid;place-items:center;background:#fff;border-radius:12px;padding:12px;width:max-content}
 .hastimer .shead .lesson{margin-right:150px}
-.slide.embedslide{display:none}.slide.embedslide.on{display:block}
 .card > b{font-size:21px;display:block;margin-bottom:4px}
 </style></head><body>
 <div id="stage">
@@ -132,17 +139,21 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
 </section>
 
 <section class="slide" data-tag="自學" data-time="20" data-title="動畫自學：V1 冷媒與環保安全"
-  data-notes="各組開平板觀看 V1（4 段動畫含 2 個互動段：四代冷媒 ODP/GWP 比較、GHS 九大標示圖鑑），同步完成學習單第一～三大題。">
-  <h2>🎬 自學 ①：V1 冷媒與環保・工場安全</h2>
-  <div class="frame"><iframe data-src="V1_冷媒與環保安全.html?embed=1&v=11302321"></iframe></div>
-  <p class="small mut" style="margin-top:8px">點選全部 4 種冷媒與至少 5 個 GHS 圖示，完成學習單重點。 <a class="btn sec" href="V1_冷媒與環保安全.html?v=11302321" target="_blank" style="padding:4px 10px;font-size:14px">另開全螢幕</a></p>
+  data-notes="各組開平板觀看 V1（4 段動畫含 2 個互動段：四代冷媒 ODP/GWP 比較、GHS 九大標示圖鑑），同步完成學習單第一～三大題。老師可直接在本頁播放，或按右上「另開視窗」放大教學。">
+  <div class="embed-head">
+    <h2>🎬 自學 ①：V1 冷媒與環保・工場安全</h2>
+    <a class="ext-btn" href="V1_冷媒與環保安全.html?v=12011316" target="_blank" rel="noopener">↗ 另開視窗（大畫面教學）</a>
+  </div>
+  <div class="embed-box"><iframe data-src="V1_冷媒與環保安全.html?v=12011316" title="V1 冷媒與環保安全"></iframe></div>
 </section>
 
 <section class="slide" data-tag="自學" data-time="15" data-title="動畫自學：V2 空調工具設備圖鑑"
   data-notes="接著觀看 V2，特別操作「紅外線測溫儀距離係數 D:S」互動模擬器，理解為何量測 20 mm 冷媒管在 1 公尺距離至少需要 50:1 以上機種，以及真空泵隔離閥防回吸潤滑油的作用。">
-  <h2>🎬 自學 ②：V2 空調工具設備圖鑑</h2>
-  <div class="frame"><iframe data-src="V2_空調工具設備圖鑑.html?embed=1&v=11302321"></iframe></div>
-  <p class="small mut" style="margin-top:8px">操作距離係數 D:S 互動段，計算不同距離的光斑大小。 <a class="btn sec" href="V2_空調工具設備圖鑑.html?v=11302321" target="_blank" style="padding:4px 10px;font-size:14px">另開全螢幕</a></p>
+  <div class="embed-head">
+    <h2>🎬 自學 ②：V2 空調工具設備圖鑑</h2>
+    <a class="ext-btn" href="V2_空調工具設備圖鑑.html?v=12011316" target="_blank" rel="noopener">↗ 另開視窗（大畫面教學）</a>
+  </div>
+  <div class="embed-box"><iframe data-src="V2_空調工具設備圖鑑.html?v=12011316" title="V2 空調工具設備圖鑑"></iframe></div>
 </section>
 
 <section class="slide" data-tag="共學" data-time="45" data-title="工場巡禮：設備定位與護具穿戴"
@@ -170,17 +181,26 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
   </div>
 </section>
 
-<section class="slide" data-tag="互學" data-time="20" data-title="圖表標記與互學挑戰"
-  data-notes="回座位後先完成「GHS 標示與防護工具」圖表標記，再進行 V1 或 V2 互學挑戰（2 人一組）。">
-  <h2>🏷️ 圖表標記 ＋ 🎮 互學挑戰</h2>
+<section class="slide" data-tag="共學" data-time="10" data-title="圖表標記：GHS 標示與防護工具"
+  data-notes="回座位後先完成「GHS 標示與防護工具」圖表標記（可直接在本頁示範拖曳，或按右上另開視窗大畫面教學）。">
+  <div class="embed-head">
+    <h2>🏷️ 標記練習：GHS 標示與防護工具</h2>
+    <a class="ext-btn" href="標記_第1次_GHS標示與防護工具.html?v=12011316" target="_blank" rel="noopener">↗ 另開視窗（大畫面教學）</a>
+  </div>
+  <div class="embed-box"><iframe data-src="標記_第1次_GHS標示與防護工具.html?embed=1&v=12011316" title="標記：GHS標示與防護工具"></iframe></div>
+</section>
+
+<section class="slide" data-tag="互學" data-time="10" data-title="互學挑戰：V1／V2"
+  data-notes="接著進行 V1 或 V2 互學挑戰（2 人一組），投影教師大螢幕即時排行榜。">
+  <h2>🎮 互學挑戰（2 人一組）</h2>
   <ol class="steps">
-    <li>先完成 <b class="green">🏷️ GHS 標示與防護工具</b> 圖表標記練習</li>
-    <li>接著進入 V1／V2 <b class="acc">🎮 互學挑戰</b>（班級＋組別，2 人討論作答）</li>
+    <li>完成前一頁 <b class="green">🏷️ GHS 標示與防護工具</b> 圖表標記練習</li>
+    <li>進入 V1／V2 <b class="acc">🎮 互學挑戰</b>（選班級＋組別，2 人討論作答）</li>
   </ol>
   <p style="margin-top:16px">
-    <a class="btn" href="標記_第1次_GHS標示與防護工具.html" target="_blank">🏷️ 標記：GHS 與防護工具</a>
-    <a class="btn sec" href="V1_冷媒與環保安全.html?act&v=11302321" target="_blank">🎮 V1 互學挑戰</a>
-    <a class="btn sec" href="V2_空調工具設備圖鑑.html?act&v=11302321" target="_blank">🎮 V2 互學挑戰</a>
+    <a class="btn" href="V1_冷媒與環保安全.html?act&v=12011316" target="_blank">🎮 V1 互學挑戰</a>
+    <a class="btn" href="V2_空調工具設備圖鑑.html?act&v=12011316" target="_blank">🎮 V2 互學挑戰</a>
+    <a class="btn sec" href="T_教師大螢幕.html?lesson=AC-V1" target="_blank">🏆 教師大螢幕</a>
   </p>
 </section>
 
@@ -189,7 +209,7 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
   <h2>📝 進工場通關考：Q1 安全衛生測驗（80 分及格）</h2>
   <div class="card hl" style="margin:16px 0">
     <p>本測驗為<b>個人作答</b>（選擇班級＋座號，10 題全部寫完交卷算分＋顯示解析）。<br>達 <b class="green">80 分以上</b> 即取得工場安全衛生通關資格；未達標準請檢視錯題解析後立即重測！</p>
-    <p style="margin-top:14px"><a class="btn" href="Q1_第1次安全衛生測驗.html?v=11302321" target="_blank">📝 開始 Q1 安全衛生測驗</a><a class="btn sec" href="T_教師大螢幕.html?lesson=AC-Q1" target="_blank">🏆 教師大螢幕（Q1）</a></p>
+    <p style="margin-top:14px"><a class="btn" href="Q1_第1次安全衛生測驗.html?v=12011316" target="_blank">📝 開始 Q1 安全衛生測驗</a><a class="btn sec" href="T_教師大螢幕.html?lesson=AC-Q1" target="_blank">🏆 教師大螢幕（Q1）</a></p>
   </div>
   <p class="frag" style="margin-top:16px">📣 下次（第 2 次）：<b class="acc">冷媒循環透視與冷媒檢修錶連接／拆卸（V3、V4、P0、P1）</b>。</p>
 </section>
@@ -213,7 +233,7 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
     h.innerHTML = (tag ? `<span class="chip" style="background:${TAGC[tag] || '#9fb0cf'}">${tag}</span>` : '') + (time ? `<span class="tchip">⏱ ${time} 分鐘</span>` : '') + `<span class="lesson">${LESSON}</span>`;
     if (!s.classList.contains('nohead')) s.prepend(h);
     const f = document.createElement('div'); f.className = 'sfoot'; f.innerHTML = `<span>${i + 1} / ${slides.length}</span><span class="prog"><i style="width:${(i + 1) / slides.length * 100}%"></i></span>`; s.append(f);
-    if (s.querySelector('.embed')) s.classList.add('embedslide');
+    if (s.querySelector('.embed,.embed-box,.embed-wrap,.frame')) s.classList.add('embedslide');
     if (s.dataset.timer) { s.classList.add('hastimer'); const tm = document.createElement('div'); tm.className = 'timer'; tm.dataset.sec = s.dataset.timer; s.append(tm); setupTimer(tm); }
   });
   function setupTimer(el) {

@@ -51,9 +51,17 @@ table.t td:first-child{font-weight:700;background:#1f2e4d}
 a.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#1a1200;font-weight:700;text-decoration:none;border-radius:12px;padding:12px 20px;font-size:22px;margin:6px 10px 6px 0}
 a.btn.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
 a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-events:none}
-/* 嵌入動畫 */
+/* 嵌入動畫／標記練習（本頁直接播放 ＋ 右上另開大視窗按鈕） */
 .embed{position:absolute;left:64px;right:64px;top:76px;bottom:44px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a1120}
 .embed iframe{width:100%;height:100%;border:0}
+.slide.embedslide{display:none;padding:60px 56px 40px}
+.slide.embedslide.on{display:flex;flex-direction:column;justify-content:flex-start}
+.embed-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 8px;flex:none}
+.embed-head h2{font-size:30px;margin:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.ext-btn{display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:#1a1200;font-weight:800;text-decoration:none;border-radius:10px;padding:7px 16px;font-size:18px;white-space:nowrap;flex:none;margin:0;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:filter .15s,transform .15s}
+a.ext-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.embed-box,.embed-wrap,.frame{flex:1;min-height:0;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a1120}
+.embed-box iframe,.embed-wrap iframe,.frame iframe{width:100%;height:100%;border:0;display:block}
 /* 逐步顯示 */
 .frag{transition:opacity .35s,transform .35s}
 .frag.hid{opacity:0;transform:translateY(6px)}
@@ -63,9 +71,9 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
 .cover{display:flex;flex-direction:column;justify-content:center;height:100%}
 .cover .tag{display:inline-block;background:var(--acc);color:#1a1200;font-weight:700;border-radius:8px;padding:6px 14px;font-size:22px;margin-bottom:18px;width:max-content}
 /* 計時器 */
-.timer{position:absolute;right:64px;top:10px;background:var(--panel);border:2px solid var(--acc2);border-radius:12px;padding:2px 14px;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;z-index:5;user-select:none}
+.timer{position:absolute;right:56px;top:8px;background:var(--panel);border:2px solid var(--acc2);border-radius:10px;padding:1px 12px 3px;font-size:21px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;z-index:5;user-select:none}
 .timer.run{border-color:var(--ok)}.timer.done{border-color:var(--bad);color:var(--bad);animation:blink 1s infinite}
-.timer small{display:block;font-size:12px;color:var(--mut);font-weight:400;text-align:center}
+.timer small{display:block;font-size:11px;line-height:1.1;color:var(--mut);font-weight:400;text-align:center}
 @keyframes blink{50%{opacity:.4}}
 /* 控制列與覆蓋層（不在 stage 內，不會被縮放） */
 #ctrl{position:fixed;right:14px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .3s;z-index:20}
@@ -81,7 +89,6 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
 #ov .it b{display:block;color:#9fb0cf;font-size:13px;margin-bottom:4px}
 #qr{display:grid;place-items:center;background:#fff;border-radius:12px;padding:12px;width:max-content}
 .hastimer .shead .lesson{margin-right:150px}
-.slide.embedslide{display:none}.slide.embedslide.on{display:block}
 .card > b{font-size:21px;display:block;margin-bottom:4px}
 </style></head><body>
 <div id="stage">
@@ -134,10 +141,12 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
 </section>
 
 <section class="slide" data-tag="自學" data-time="30" data-title="動畫自學：V7 壓縮機更換與冷凍油"
-  data-notes="請各組開平板進入 V7，完成 6 段動畫與 2 個互動段（各組件補油量 N、冷凍油量計算器 C=B+N 與 R=A-C），並同步填寫學習單。">
-  <h2>🎬 自學：V7 壓縮機更換與冷凍油計算</h2>
-  <div class="frame"><iframe data-src="V7_壓縮機更換與冷凍油.html?embed=1&v=11302321"></iframe></div>
-  <p class="small mut" style="margin-top:8px">操作完互動計算器，把例題 3-1 與變形練習寫到學習單。 <a class="btn sec" href="V7_壓縮機更換與冷凍油.html?v=11302321" target="_blank" style="padding:4px 10px;font-size:14px">另開全螢幕</a></p>
+  data-notes="請各組開平板進入 V7，完成 6 段動畫與 2 個互動段（各組件補油量 N、冷凍油量計算器 C=B+N 與 R=A-C），並同步填寫學習單。老師可直接在本頁播放或切章節講解，也可點右上「另開視窗」放大教學。">
+  <div class="embed-head">
+    <h2>🎬 自學：V7 壓縮機更換與冷凍油計算</h2>
+    <a class="ext-btn" href="V7_壓縮機更換與冷凍油.html?v=12011316" target="_blank" rel="noopener">↗ 另開視窗（大畫面教學）</a>
+  </div>
+  <div class="embed-box"><iframe data-src="V7_壓縮機更換與冷凍油.html?v=12011316" title="V7 壓縮機更換與冷凍油"></iframe></div>
 </section>
 
 <section class="slide" data-tag="導學" data-time="15" data-title="教師示範：倒油調整與管路清洗機"
@@ -170,9 +179,18 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
   <div class="grid3">
     <div class="card hl"><h3>站 1：架上引擎</h3><p>壓縮機完整拆裝練習<br>拔線束、交叉對稱鎖扭力<br>（含管路清洗機觀摩）</p></div>
     <div class="card"><h3>站 2：冷凍油量測站</h3><p>開口朝下＋手轉驅動盤倒油<br>實測 X、Y、A 並算出 C 與 R<br>分次倒回至剩餘量 R</p></div>
-    <div class="card"><h3>站 3：數位與標記站</h3><p>V7 冷凍油計算器練習<br>完成壓縮機與量筒標記<br>核對學習單計算題</p><a class="btn sec" href="標記_第5次_壓縮機更換與冷凍油量測.html" target="_blank">🏷️ 標記：壓縮機與量筒</a></div>
+    <div class="card"><h3>站 3：數位與標記站</h3><p>V7 冷凍油計算器練習<br>完成壓縮機與量筒標記<br>核對學習單計算題</p><a class="btn sec" href="標記_第5次_壓縮機更換與冷凍油量測.html?v=12011316" target="_blank">🏷️ 標記：壓縮機與量筒</a></div>
   </div>
   <p class="frag" style="margin-top:20px">📋 上站操作時，搭檔持 <b class="acc">實作檢核表（第 5 次）</b> 逐項勾選，完成後兩人互換！</p>
+</section>
+
+<section class="slide" data-tag="共學" data-title="標記練習：壓縮機外部結構與冷凍油量測"
+  data-notes="數位站標記練習：辨識壓縮機外部結構與四支冷凍油量筒（X、Y、A、剩餘指標 R）。可直接在本頁示範或點右上「另開視窗」大畫面教學。">
+  <div class="embed-head">
+    <h2>🏷️ 標記練習：壓縮機構造與冷凍油量測</h2>
+    <a class="ext-btn" href="標記_第5次_壓縮機更換與冷凍油量測.html?v=12011316" target="_blank" rel="noopener">↗ 另開視窗（大畫面教學）</a>
+  </div>
+  <div class="embed-box"><iframe data-src="標記_第5次_壓縮機更換與冷凍油量測.html?embed=1&v=12011316" title="標記：壓縮機更換與冷凍油量測"></iframe></div>
 </section>
 
 <section class="slide" data-tag="互學" data-time="10" data-title="互學挑戰：V7"
@@ -183,7 +201,7 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
     <li>選<b class="acc">班級＋組別</b>，兩人討論後作答</li>
     <li>四關：流程排序・操作分類・代號配對・油量計算</li>
   </ol>
-  <a class="btn" href="V7_壓縮機更換與冷凍油.html?act&v=11302321" target="_blank">🎮 V7 互學挑戰</a><a class="btn sec" href="T_教師大螢幕.html?lesson=AC-V7" target="_blank">🏆 教師大螢幕（V7）</a>
+  <a class="btn" href="V7_壓縮機更換與冷凍油.html?act&v=12011316" target="_blank">🎮 V7 互學挑戰</a><a class="btn sec" href="T_教師大螢幕.html?lesson=AC-V7" target="_blank">🏆 教師大螢幕（V7）</a>
 </section>
 
 <section class="slide" data-tag="評量" data-time="15" data-title="收尾與個人隨堂測驗 Q5"
@@ -194,7 +212,7 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
     <div class="card frag"><div class="em">🔄</div><h4>倒油與檢視</h4><p>手轉驅動盤、禁用氣槍<br>Y 過低改用手冊規範<br>見<b class="red">金屬粉必先沖洗</b></p></div>
     <div class="card frag"><div class="em">⚙️</div><h4>安裝要領</h4><p>分次倒油手轉盤無積油<br>依原向擺放、塞緊接口<br>固定螺栓<b class="acc">交叉對稱</b>鎖緊</p></div>
   </div>
-  <p class="frag" style="margin-top:20px"><a class="btn" href="Q5_第5次隨堂測驗.html?v=11302321" target="_blank">📝 Q5 個人隨堂測驗</a><a class="btn sec" href="T_教師大螢幕.html?lesson=AC-Q5" target="_blank">🏆 教師大螢幕（Q5）</a></p>
+  <p class="frag" style="margin-top:20px"><a class="btn" href="Q5_第5次隨堂測驗.html?v=12011316" target="_blank">📝 Q5 個人隨堂測驗</a><a class="btn sec" href="T_教師大螢幕.html?lesson=AC-Q5" target="_blank">🏆 教師大螢幕（Q5）</a></p>
   <p class="frag" style="margin-top:14px">🎉 <b class="green">單元 C（壓縮機更換）完成！</b> 下次（第 6 次）進入單元 D：<b class="acc">電磁離合器分解與間隙量測（V8）</b>。</p>
 </section>
 </div>
@@ -217,7 +235,7 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
     h.innerHTML = (tag ? `<span class="chip" style="background:${TAGC[tag] || '#9fb0cf'}">${tag}</span>` : '') + (time ? `<span class="tchip">⏱ ${time} 分鐘</span>` : '') + `<span class="lesson">${LESSON}</span>`;
     if (!s.classList.contains('nohead')) s.prepend(h);
     const f = document.createElement('div'); f.className = 'sfoot'; f.innerHTML = `<span>${i + 1} / ${slides.length}</span><span class="prog"><i style="width:${(i + 1) / slides.length * 100}%"></i></span>`; s.append(f);
-    if (s.querySelector('.embed')) s.classList.add('embedslide');
+    if (s.querySelector('.embed,.embed-box,.embed-wrap,.frame')) s.classList.add('embedslide');
     if (s.dataset.timer) { s.classList.add('hastimer'); const tm = document.createElement('div'); tm.className = 'timer'; tm.dataset.sec = s.dataset.timer; s.append(tm); setupTimer(tm); }
   });
   function setupTimer(el) {

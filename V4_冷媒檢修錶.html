@@ -40,6 +40,17 @@ body.haspanel .stage canvas{max-height:calc(100vh - 210px)}
 .side li .n{width:20px;height:20px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:11px;flex:none}
 .side li.ok .n{background:var(--ok);color:#002010}
 .side .tips{color:var(--mut);font-size:12px;line-height:1.5;margin:8px 4px 2px;border-top:1px solid var(--line);padding-top:6px}
+@media(max-height:620px){
+  .wrap{padding:4px 10px 6px}
+  header{margin-bottom:4px}
+  .stage canvas{max-height:calc(100vh - 138px)}
+  body.haspanel .stage canvas{max-height:calc(100vh - 190px)}
+  .caption{padding:5px 10px;font-size:14.5px;margin-top:4px}
+  .controls{margin-top:4px;padding:3px 8px}
+  .bar{margin-top:4px}
+  .side{max-height:calc(100vh - 46px);overflow-y:auto}
+  .side .tips{display:none}
+}
 .panel{margin-top:5px}
 .panel:empty{display:none}
 .panel .box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
@@ -521,7 +532,10 @@ function Player(cfg) {
     $('#actbtn').onclick = () => wrap.style.display === 'block' ? close() : open(); const ae = $('#actend'); if (ae) ae.onclick = open;
     if (new URLSearchParams(location.search).has('act')) setTimeout(open, 0);
   }
-  go(0, false); score(); requestAnimationFrame(frame);
+  if (window.parent !== window) document.querySelectorAll('a.home').forEach(a => { a.target = '_top'; });
+  const sp = new URLSearchParams(location.search);
+  const initCh = clamp((+(sp.get('part') || sp.get('ch')) || 1) - 1, 0, chs.length - 1);
+  go(initCh, false); score(); requestAnimationFrame(frame);
   if (window.speechSynthesis) speechSynthesis.getVoices();
   if (new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');
   /* 嵌入簡報時：自動縮放畫面，讓說明、操作面板與「完成本段」按鈕都不必捲動就看得到 */
@@ -1191,6 +1205,276 @@ const QFIG = (() => {
     `, 'wide');
   }
 
+  function swashPump() {
+    return wrap(460, 185, `
+      <rect width="460" height="185" rx="10" fill="#0d1526"/>
+      <rect x="34" y="34" width="392" height="114" rx="12" fill="#16223a" stroke="#5c6f8a" stroke-width="2.5"/>
+      <rect x="34" y="83" width="392" height="16" fill="#8ea3bf"/>
+      <!-- 傾斜圓盤（斜板） -->
+      <line x1="204" y1="138" x2="256" y2="44" stroke="#ffb020" stroke-width="12" stroke-linecap="round"/>
+      <!-- 上方雙頭活塞 -->
+      <rect x="86" y="42" width="44" height="28" rx="4" fill="#38c6ff" stroke="#e8eef9" stroke-width="2"/>
+      <rect x="310" y="42" width="44" height="28" rx="4" fill="#38c6ff" stroke="#e8eef9" stroke-width="2"/>
+      <line x1="130" y1="56" x2="310" y2="56" stroke="#c3d1e4" stroke-width="8"/>
+      <circle cx="248" cy="56" r="8" fill="#3ddc84" stroke="#0d1526" stroke-width="2"/>
+      <!-- 左右汽缸箭頭 -->
+      <text x="60" y="61" text-anchor="middle" fill="#ff7070" font-size="13" font-weight="700" ${F}>壓出</text>
+      <text x="390" y="61" text-anchor="middle" fill="#7cd8ff" font-size="13" font-weight="700" ${F}>吸入</text>
+      <text x="108" y="25" text-anchor="middle" fill="#ffb020" font-size="12" font-weight="700" ${F}>前汽缸</text>
+      <text x="230" y="25" text-anchor="middle" fill="#3ddc84" font-size="12" font-weight="700" ${F}>雙向活塞＋滑塊</text>
+      <text x="352" y="25" text-anchor="middle" fill="#38c6ff" font-size="12" font-weight="700" ${F}>後汽缸</text>
+      <text x="230" y="172" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>驅動軸轉 1 圈 → 每支雙向活塞前／後各泵送 1 次</text>
+    `, 'wide');
+  }
+
+  function reedValve() {
+    return wrap(440, 175, `
+      <rect width="440" height="175" rx="10" fill="#0d1526"/>
+      <rect x="115" y="108" width="210" height="22" rx="3" fill="#4b5a72" stroke="#8ea3bf" stroke-width="2"/>
+      <rect x="195" y="108" width="50" height="22" fill="#0d1526"/>
+      <text x="220" y="152" text-anchor="middle" fill="#9fb0cf" font-size="13" font-weight="700" ${F}>閥板（冷媒孔道）</text>
+      <!-- 彈簧鋼簧片閥（受壓差頂開） -->
+      <path d="M145 106 Q205 98 258 72" fill="none" stroke="#3ddc84" stroke-width="6" stroke-linecap="round"/>
+      <!-- 彎曲背板（止動板） -->
+      <path d="M145 96 Q205 80 264 46" fill="none" stroke="#ffb020" stroke-width="7" stroke-linecap="round"/>
+      <rect x="132" y="90" width="18" height="22" rx="3" fill="#c3d1e4"/>
+      <path d="M220 134 L220 96" stroke="#38c6ff" stroke-width="4"/>
+      <polygon points="220,90 214,100 226,100" fill="#38c6ff"/>
+      <text x="350" y="54" text-anchor="middle" fill="#ffb020" font-size="13" font-weight="700" ${F}>背板（限制行程）</text>
+      <text x="350" y="84" text-anchor="middle" fill="#3ddc84" font-size="13" font-weight="700" ${F}>彈簧鋼單向閥瓣</text>
+      <text x="86" y="70" text-anchor="middle" fill="#38c6ff" font-size="13" font-weight="700" ${F}>壓差推開</text>
+    `, 'wide');
+  }
+
+  function shaftSealProtector() {
+    return wrap(460, 175, `
+      <rect width="460" height="175" rx="10" fill="#0d1526"/>
+      <!-- 驅動軸＋前端銳利齒槽 -->
+      <rect x="30" y="70" width="210" height="34" rx="4" fill="#8ea3bf" stroke="#c3d1e4" stroke-width="2"/>
+      <line x1="170" y1="77" x2="236" y2="77" stroke="#1f2933" stroke-width="2.5"/>
+      <line x1="170" y1="87" x2="236" y2="87" stroke="#1f2933" stroke-width="2.5"/>
+      <line x1="170" y1="97" x2="236" y2="97" stroke="#1f2933" stroke-width="2.5"/>
+      <!-- 錐形軸封保護器套住齒槽 -->
+      <path d="M162 64 L244 64 L296 76 L296 98 L244 110 L162 110 Z" fill="rgba(56,198,255,0.28)" stroke="#38c6ff" stroke-width="2.5"/>
+      <!-- 新軸封滑入 -->
+      <rect x="316" y="54" width="34" height="22" rx="4" fill="#ffb020" stroke="#fff" stroke-width="1.5"/>
+      <rect x="316" y="98" width="34" height="22" rx="4" fill="#ffb020" stroke="#fff" stroke-width="1.5"/>
+      <path d="M376 87 L312 87" stroke="#3ddc84" stroke-width="3.5"/>
+      <polygon points="308,87 318,81 318,93" fill="#3ddc84"/>
+      <text x="98" y="50" text-anchor="middle" fill="#c3d1e4" font-size="13" font-weight="700" ${F}>驅動軸（含齒槽）</text>
+      <text x="235" y="42" text-anchor="middle" fill="#38c6ff" font-size="13" font-weight="700" ${F}>軸封保護器（潤滑）</text>
+      <text x="394" y="64" text-anchor="middle" fill="#ffb020" font-size="13" font-weight="700" ${F}>新軸封</text>
+      <text x="230" y="156" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>組合前端蓋前，為何必須先套上錐形保護器蓋住軸齒槽？</text>
+    `, 'wide');
+  }
+
+  function wobbleVariable() {
+    return wrap(460, 188, `
+      <rect width="460" height="188" rx="10" fill="#0d1526"/>
+      <!-- 壓縮機外殼 -->
+      <rect x="26" y="34" width="234" height="114" rx="10" fill="#16223a" stroke="#5c6f8a" stroke-width="2.5"/>
+      <!-- 搖板室 -->
+      <rect x="34" y="42" width="124" height="98" rx="6" fill="#101b30" stroke="#38c6ff" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="96" y="60" text-anchor="middle" fill="#38c6ff" font-size="12" font-weight="700" ${F}>搖板室壓力 P</text>
+      <!-- 驅動軸 -->
+      <rect x="14" y="84" width="144" height="14" rx="3" fill="#8ea3bf"/>
+      <!-- 可變傾角搖板 -->
+      <line x1="76" y1="126" x2="122" y2="62" stroke="#ffb020" stroke-width="10" stroke-linecap="round"/>
+      <!-- 連桿與球頭 -->
+      <line x1="118" y1="68" x2="178" y2="68" stroke="#c3d1e4" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="118" cy="68" r="5.5" fill="#3ddc84"/>
+      <circle cx="178" cy="68" r="5.5" fill="#3ddc84"/>
+      <!-- 單向活塞＋汽缸 -->
+      <rect x="166" y="50" width="84" height="36" rx="4" fill="#1d2f4e" stroke="#8ea3bf" stroke-width="1.5"/>
+      <rect x="176" y="56" width="38" height="24" rx="3" fill="#38c6ff" stroke="#e8eef9" stroke-width="1.5"/>
+      <text x="208" y="106" text-anchor="middle" fill="#e8eef9" font-size="12" font-weight="700" ${F}>單向活塞</text>
+      <text x="96" y="136" text-anchor="middle" fill="#ffb020" font-size="12" font-weight="700" ${F}>可調傾角搖板</text>
+      <!-- 右側說明卡 -->
+      <rect x="276" y="34" width="164" height="114" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="358" y="58" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>調節閥控制邏輯</text>
+      <text x="358" y="84" text-anchor="middle" fill="#e8eef9" font-size="12.5" ${F}>搖板室壓力 ↓ 或 ↑</text>
+      <text x="358" y="106" text-anchor="middle" fill="#3ddc84" font-size="12.5" font-weight="700" ${F}>→ 搖板傾角改變</text>
+      <text x="358" y="130" text-anchor="middle" fill="#38c6ff" font-size="12.5" font-weight="700" ${F}>→ 活塞行程 5%～100%</text>
+      <text x="230" y="172" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>車廂冷氣負荷變大時，調節閥如何改變搖板室壓力與傾角？</text>
+    `, 'wide');
+  }
+
+  function regValveCompare() {
+    return wrap(460, 178, `
+      <rect width="460" height="178" rx="10" fill="#0d1526"/>
+      <!-- 左側：機械式 -->
+      <rect x="18" y="20" width="202" height="122" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="119" y="44" text-anchor="middle" fill="#38c6ff" font-size="14" font-weight="700" ${F}>機械式調節閥</text>
+      <!-- 波紋管圖示 -->
+      <path d="M52 68 L66 60 L80 68 L94 60 L108 68 L122 60 L136 68" fill="none" stroke="#ffb020" stroke-width="3.5"/>
+      <path d="M52 88 L66 96 L80 88 L94 96 L108 88 L122 96 L136 88" fill="none" stroke="#ffb020" stroke-width="3.5"/>
+      <rect x="142" y="64" width="46" height="28" rx="4" fill="#2c3f63" stroke="#8ea3bf" stroke-width="1.5"/>
+      <text x="165" y="83" text-anchor="middle" fill="#e8eef9" font-size="11.5" font-weight="700" ${F}>閥針</text>
+      <text x="119" y="124" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>靠蒸發器壓力感測「？」伸縮</text>
+      <!-- 右側：電子式 -->
+      <rect x="240" y="20" width="202" height="122" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="341" y="44" text-anchor="middle" fill="#3ddc84" font-size="14" font-weight="700" ${F}>電子式調節閥</text>
+      <!-- 方波 PWM 圖示 -->
+      <path d="M262 90 H276 V64 H298 V90 H314 V64 H336 V90 H352" fill="none" stroke="#3ddc84" stroke-width="3"/>
+      <rect x="364" y="62" width="58" height="30" rx="4" fill="#b86b2a" stroke="#ffb020" stroke-width="1.5"/>
+      <text x="393" y="82" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700" ${F}>電磁閥</text>
+      <text x="341" y="124" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>空調電腦以「？」信號驅動</text>
+      <text x="230" y="164" text-anchor="middle" fill="#ffd166" font-size="12.5" font-weight="700" ${F}>比較兩類調節閥的驅動元件與控制特性</text>
+    `, 'wide');
+  }
+
+  function scrollInvolute() {
+    return wrap(460, 188, `
+      <rect width="460" height="188" rx="10" fill="#0d1526"/>
+      <!-- 渦卷外圓 -->
+      <circle cx="118" cy="92" r="68" fill="#16223a" stroke="#5c6f8a" stroke-width="3"/>
+      <!-- 固定渦卷（藍） -->
+      <path d="M118 92 C126 84 134 90 134 100 C134 116 112 124 98 112 C80 96 86 66 112 58 C144 48 168 78 158 114 C148 144 106 156 78 134" fill="none" stroke="#38c6ff" stroke-width="6" stroke-linecap="round"/>
+      <!-- 可動渦卷（橘，偏心） -->
+      <path d="M112 96 C104 104 96 98 96 88 C96 72 118 64 132 76 C150 92 144 122 118 130 C86 140 62 110 72 74 C82 44 124 32 152 54" fill="none" stroke="#ffb020" stroke-width="6" stroke-linecap="round"/>
+      <!-- 中心排氣口 -->
+      <circle cx="115" cy="94" r="7" fill="#ff5d5d" stroke="#fff" stroke-width="1.5"/>
+      <!-- 右側說明 -->
+      <rect x="214" y="24" width="226" height="136" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="327" y="48" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>渦卷式壓縮機（動／靜渦卷）</text>
+      <circle cx="236" cy="72" r="5" fill="#38c6ff"/>
+      <text x="248" y="77" text-anchor="start" fill="#d6ecff" font-size="12.5" ${F}>固定渦卷（螺旋線型：？）</text>
+      <circle cx="236" cy="98" r="5" fill="#ffb020"/>
+      <text x="248" y="103" text-anchor="start" fill="#d6ecff" font-size="12.5" ${F}>可動渦卷（偏心公轉不自轉）</text>
+      <circle cx="236" cy="124" r="5" fill="#ff5d5d"/>
+      <text x="248" y="129" text-anchor="start" fill="#d6ecff" font-size="12.5" ${F}>月牙形空隙：外圍吸入→中心排出</text>
+      <text x="327" y="150" text-anchor="middle" fill="#3ddc84" font-size="12" font-weight="700" ${F}>十字軸驅動機構防自轉</text>
+      <text x="230" y="178" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>以渦卷公轉取代往復運動 → 振動低、噪音小、效率高</text>
+    `, 'wide');
+  }
+
+  function scrollBoltSafety() {
+    return wrap(460, 178, `
+      <rect width="460" height="178" rx="10" fill="#0d1526"/>
+      <!-- 外殼後端 -->
+      <rect x="34" y="44" width="166" height="92" rx="10" fill="#2c3f63" stroke="#8ea3bf" stroke-width="2.5"/>
+      <rect x="112" y="54" width="76" height="72" rx="6" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="150" y="95" text-anchor="middle" fill="#38c6ff" font-size="12.5" font-weight="700" ${F}>固定渦卷</text>
+      <!-- 幾乎拆鬆的螺栓（還留著幾牙） -->
+      <rect x="18" y="68" width="98" height="10" rx="2" fill="#ffb020"/>
+      <rect x="12" y="63" width="12" height="20" rx="2" fill="#ffd166"/>
+      <rect x="18" y="102" width="98" height="10" rx="2" fill="#ffb020"/>
+      <rect x="12" y="97" width="12" height="20" rx="2" fill="#ffd166"/>
+      <!-- 壓推方向箭頭 -->
+      <path d="M58 26 L98 26" stroke="#3ddc84" stroke-width="3.5"/>
+      <polygon points="104,26 94,20 94,32" fill="#3ddc84"/>
+      <text x="152" y="30" text-anchor="middle" fill="#3ddc84" font-size="12" font-weight="700" ${F}>用手壓螺栓推出</text>
+      <!-- 右側要點框 -->
+      <rect x="224" y="32" width="214" height="114" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="331" y="58" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>拆卸固定渦卷 4 支螺栓</text>
+      <text x="331" y="84" text-anchor="middle" fill="#e8eef9" font-size="12.5" ${F}>① 幾乎拆鬆（不可完全拆開）</text>
+      <text x="331" y="108" text-anchor="middle" fill="#e8eef9" font-size="12.5" ${F}>② 用手壓螺栓使固定渦卷脫離</text>
+      <text x="331" y="132" text-anchor="middle" fill="#3ddc84" font-size="12.5" font-weight="700" ${F}>③ 先用手支撐再拆下螺栓</text>
+      <text x="230" y="166" text-anchor="middle" fill="#ffb020" font-size="12.5" font-weight="700" ${F}>操作時為何嚴禁先將 4 支固定螺栓完全拆下？</text>
+    `, 'wide');
+  }
+
+  function rotaryVane() {
+    return wrap(460, 188, `
+      <rect width="460" height="188" rx="10" fill="#0d1526"/>
+      <!-- 圓形汽缸 -->
+      <circle cx="118" cy="92" r="66" fill="#16223a" stroke="#8ea3bf" stroke-width="3.5"/>
+      <!-- 吸入低壓（左藍）與排出高壓（右紅）月牙區 -->
+      <path d="M72 46 A62 62 0 0 0 72 138 A42 42 0 0 1 78 56 Z" fill="rgba(56,198,255,0.32)"/>
+      <path d="M158 46 A62 62 0 0 1 164 132 A42 42 0 0 0 148 58 Z" fill="rgba(255,93,93,0.38)"/>
+      <!-- 偏心圓形轉子（向下偏心） -->
+      <circle cx="118" cy="108" r="40" fill="#2c3f63" stroke="#c3d1e4" stroke-width="2.5"/>
+      <!-- 葉片槽底部高壓冷凍油（金黃） -->
+      <circle cx="118" cy="108" r="16" fill="rgba(255,176,32,0.45)" stroke="#ffb020" stroke-width="1.5"/>
+      <!-- 5 道放射滑出葉片 -->
+      <line x1="118" y1="94" x2="118" y2="28" stroke="#3ddc84" stroke-width="6" stroke-linecap="round"/>
+      <line x1="130" y1="102" x2="177" y2="68" stroke="#3ddc84" stroke-width="6" stroke-linecap="round"/>
+      <line x1="128" y1="118" x2="164" y2="142" stroke="#3ddc84" stroke-width="6" stroke-linecap="round"/>
+      <line x1="108" y1="118" x2="72" y2="142" stroke="#3ddc84" stroke-width="6" stroke-linecap="round"/>
+      <line x1="106" y1="102" x2="59" y2="68" stroke="#3ddc84" stroke-width="6" stroke-linecap="round"/>
+      <!-- 右側資訊框 -->
+      <rect x="210" y="22" width="232" height="138" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="326" y="46" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>迴轉葉片式壓縮機（5 葉片示意）</text>
+      <text x="326" y="74" text-anchor="middle" fill="#d6ecff" font-size="12.5" ${F}>偏心圓形轉子 ＋ 長方形槽葉片</text>
+      <text x="326" y="98" text-anchor="middle" fill="#3ddc84" font-size="12.5" font-weight="700" ${F}>離心力甩出貼壁・每圈泵送＝？次</text>
+      <text x="326" y="122" text-anchor="middle" fill="#ffb020" font-size="12.5" ${F}>高壓側油泵壓油至「？」助密封</text>
+      <text x="326" y="146" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>優點：結構簡單脈動小｜注意尖端磨損</text>
+      <text x="230" y="178" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>轉子葉片數愈多 → 冷媒壓力波動愈小</text>
+    `, 'wide');
+  }
+
+  function vaneReliefSpring() {
+    return wrap(460, 176, `
+      <rect width="460" height="176" rx="10" fill="#0d1526"/>
+      <!-- 後端蓋底座 -->
+      <rect x="34" y="114" width="176" height="30" rx="5" fill="#2c3f63" stroke="#8ea3bf" stroke-width="2"/>
+      <text x="122" y="134" text-anchor="middle" fill="#d6ecff" font-size="12" font-weight="700" ${F}>壓縮機後端蓋</text>
+      <!-- 中央釋壓閥彈簧（向上頂住固定座） -->
+      <path d="M108 112 L136 102 L108 92 L136 82 L108 72 L136 62" fill="none" stroke="#ff7070" stroke-width="4"/>
+      <!-- 彈簧固定座總成 -->
+      <rect x="48" y="48" width="148" height="16" rx="4" fill="#c3d1e4" stroke="#fff" stroke-width="1.5"/>
+      <!-- 左右兩支固定螺栓 -->
+      <rect x="60" y="34" width="14" height="86" rx="2" fill="#ffb020"/>
+      <rect x="55" y="28" width="24" height="10" rx="2" fill="#ffd166"/>
+      <rect x="170" y="34" width="14" height="86" rx="2" fill="#ffb020"/>
+      <rect x="165" y="28" width="24" height="10" rx="2" fill="#ffd166"/>
+      <!-- 右側說明 -->
+      <rect x="232" y="26" width="208" height="120" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="336" y="52" text-anchor="middle" fill="#ffd166" font-size="13.5" font-weight="700" ${F}>釋壓閥彈簧固定座總成</text>
+      <text x="336" y="80" text-anchor="middle" fill="#ff8a8a" font-size="12.5" font-weight="700" ${F}>⚠ 下方承受強大彈簧彈力</text>
+      <text x="336" y="106" text-anchor="middle" fill="#e8eef9" font-size="12.5" ${F}>拆卸與鎖回多支固定螺栓時</text>
+      <text x="336" y="130" text-anchor="middle" fill="#3ddc84" font-size="12.5" font-weight="700" ${F}>應如何操作才不會損壞螺紋？</text>
+      <text x="230" y="165" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>課本 4-5-2（p109、114）分解與組合重要注意事項</text>
+    `, 'wide');
+  }
+
+  function fourCompMatrix() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <rect x="16" y="16" width="206" height="72" rx="8" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="119" y="38" text-anchor="middle" fill="#38c6ff" font-size="13.5" font-weight="700" ${F}>① 斜板式（往復）</text>
+      <text x="119" y="60" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>雙向活塞＋滑塊｜轉 1 圈＝2N 次</text>
+      <text x="119" y="78" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>小型輕量、轉速快、效率高</text>
+
+      <rect x="238" y="16" width="206" height="72" rx="8" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="341" y="38" text-anchor="middle" fill="#ffb020" font-size="13.5" font-weight="700" ${F}>② 搖板／可變容積（往復）</text>
+      <text x="341" y="60" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>單向活塞＋連桿｜行程 5%～100%</text>
+      <text x="341" y="78" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>調節閥控搖板室壓力（波紋管/PWM）</text>
+
+      <rect x="16" y="98" width="206" height="72" rx="8" fill="#16223a" stroke="#c79bff" stroke-width="2"/>
+      <text x="119" y="120" text-anchor="middle" fill="#c79bff" font-size="13.5" font-weight="700" ${F}>③ 渦卷式（迴轉）</text>
+      <text x="119" y="142" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>漸開線渦卷｜十字軸偏心公轉</text>
+      <text x="119" y="160" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>振動低噪音小效率高｜需高精密加工</text>
+
+      <rect x="238" y="98" width="206" height="72" rx="8" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="341" y="120" text-anchor="middle" fill="#3ddc84" font-size="13.5" font-weight="700" ${F}>④ 迴轉葉片式（迴轉）</text>
+      <text x="341" y="142" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>偏心圓轉子＋葉片｜轉 1 圈＝N 次</text>
+      <text x="341" y="160" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>結構簡單脈動小｜葉片尖端易磨損</text>
+    `, 'wide');
+  }
+
+  function fuse10aBlown() {
+    return wrap(460, 176, `
+      <rect width="460" height="176" rx="10" fill="#0d1526"/>
+      <!-- 電瓶 12V -->
+      <rect x="22" y="58" width="66" height="54" rx="6" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="55" y="82" text-anchor="middle" fill="#38c6ff" font-size="13" font-weight="700" ${F}>+12V</text>
+      <text x="55" y="100" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>電源</text>
+      <!-- 10A 保險絲（燒斷） -->
+      <line x1="88" y1="85" x2="122" y2="85" stroke="#ffb020" stroke-width="3"/>
+      <rect x="122" y="62" width="90" height="46" rx="8" fill="#2a141c" stroke="#ff5d5d" stroke-width="2.5"/>
+      <text x="167" y="82" text-anchor="middle" fill="#ff7070" font-size="13" font-weight="700" ${F}>10A 保險絲</text>
+      <text x="167" y="100" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>⚡ 已燒斷！</text>
+      <!-- 線束往電磁離合器線圈 -->
+      <line x1="212" y1="85" x2="296" y2="85" stroke="#ffb020" stroke-width="3"/>
+      <text x="254" y="73" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>供電線束</text>
+      <rect x="296" y="48" width="136" height="74" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="364" y="76" text-anchor="middle" fill="#ffb020" font-size="13.5" font-weight="700" ${F}>電磁離合器線圈</text>
+      <text x="364" y="102" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>正常電阻約 3～5 Ω</text>
+      <text x="230" y="156" text-anchor="middle" fill="#ffd166" font-size="12.5" font-weight="700" ${F}>課本實務應用 2：冷氣突然不冷且 10A 保險絲燒斷，可能肇因與查修方式？</text>
+    `, 'wide');
+  }
+
   function ref(svgHtml, wide = false) {
     return el => {
       el.innerHTML = svgHtml;
@@ -1204,6 +1488,9 @@ const QFIG = (() => {
     valveTurn, vacBoil, scaleFill, beltSpec, beltWear, pipeSizes,
     torqueAngle, oringSpec, oilMeasure,
     clutchPower, clutchGap3pt, clutchCoilTest, snapRingBevel, compTypes,
+    swashPump, reedValve, shaftSealProtector,
+    wobbleVariable, regValveCompare, scrollInvolute, scrollBoltSafety,
+    rotaryVane, vaneReliefSpring, fourCompMatrix, fuse10aBlown,
     ref
   };
 })();

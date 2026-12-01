@@ -51,9 +51,17 @@ table.t td:first-child{font-weight:700;background:#1f2e4d}
 a.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#1a1200;font-weight:700;text-decoration:none;border-radius:12px;padding:12px 20px;font-size:22px;margin:6px 10px 6px 0}
 a.btn.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
 a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-events:none}
-/* 嵌入動畫 */
+/* 嵌入動畫／標記練習（本頁直接播放 ＋ 右上另開大視窗按鈕） */
 .embed{position:absolute;left:64px;right:64px;top:76px;bottom:44px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a1120}
 .embed iframe{width:100%;height:100%;border:0}
+.slide.embedslide{display:none;padding:60px 56px 40px}
+.slide.embedslide.on{display:flex;flex-direction:column;justify-content:flex-start}
+.embed-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 8px;flex:none}
+.embed-head h2{font-size:30px;margin:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.ext-btn{display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:#1a1200;font-weight:800;text-decoration:none;border-radius:10px;padding:7px 16px;font-size:18px;white-space:nowrap;flex:none;margin:0;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:filter .15s,transform .15s}
+a.ext-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.embed-box,.embed-wrap,.frame{flex:1;min-height:0;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a1120}
+.embed-box iframe,.embed-wrap iframe,.frame iframe{width:100%;height:100%;border:0;display:block}
 /* 逐步顯示 */
 .frag{transition:opacity .35s,transform .35s}
 .frag.hid{opacity:0;transform:translateY(6px)}
@@ -63,9 +71,9 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
 .cover{display:flex;flex-direction:column;justify-content:center;height:100%}
 .cover .tag{display:inline-block;background:var(--acc);color:#1a1200;font-weight:700;border-radius:8px;padding:6px 14px;font-size:22px;margin-bottom:18px;width:max-content}
 /* 計時器 */
-.timer{position:absolute;right:64px;top:10px;background:var(--panel);border:2px solid var(--acc2);border-radius:12px;padding:2px 14px;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;z-index:5;user-select:none}
+.timer{position:absolute;right:56px;top:8px;background:var(--panel);border:2px solid var(--acc2);border-radius:10px;padding:1px 12px 3px;font-size:21px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;z-index:5;user-select:none}
 .timer.run{border-color:var(--ok)}.timer.done{border-color:var(--bad);color:var(--bad);animation:blink 1s infinite}
-.timer small{display:block;font-size:12px;color:var(--mut);font-weight:400;text-align:center}
+.timer small{display:block;font-size:11px;line-height:1.1;color:var(--mut);font-weight:400;text-align:center}
 @keyframes blink{50%{opacity:.4}}
 /* 控制列與覆蓋層（不在 stage 內，不會被縮放） */
 #ctrl{position:fixed;right:14px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .3s;z-index:20}
@@ -81,7 +89,6 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
 #ov .it b{display:block;color:#9fb0cf;font-size:13px;margin-bottom:4px}
 #qr{display:grid;place-items:center;background:#fff;border-radius:12px;padding:12px;width:max-content}
 .hastimer .shead .lesson{margin-right:150px}
-.slide.embedslide{display:none}.slide.embedslide.on{display:block}
 .card > b{font-size:21px;display:block;margin-bottom:4px}
 </style></head><body>
 <div id="stage">
@@ -146,8 +153,12 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
 </section>
 
 <section class="slide" data-tag="自學" data-time="30" data-timer="1800" data-title="自學：V5 冷媒回收・抽真空・充填"
-  data-notes="各組用平板看 V5（12 段）。三個互動段：真空與沸點（試 4 種真空度＋切換溫度）、保壓測試（判斷 2 台）、看秤充填（成功 2 次）。完成後畫面會出現「前往下一段」。看完的組可以先開始 P2 練習 1（導引）。">
-  <div class="embed"><iframe data-src="V5_冷媒回收抽真空充填.html?embed=1&v=11302321" title="V5 冷媒回收・抽真空・充填"></iframe></div>
+  data-notes="各組用平板看 V5（12 段）。三個互動段：真空與沸點、保壓測試、看秤充填。老師可直接在本頁播放或切章節講解，也可點右上「另開視窗」大畫面教學。">
+  <div class="embed-head">
+    <h2>🎬 自學：V5 冷媒回收・抽真空・充填</h2>
+    <a class="ext-btn" href="V5_冷媒回收抽真空充填.html?v=12011316" target="_blank" rel="noopener">↗ 另開視窗（大畫面教學）</a>
+  </div>
+  <div class="embed-box"><iframe data-src="V5_冷媒回收抽真空充填.html?v=12011316" title="V5 冷媒回收・抽真空・充填"></iframe></div>
 </section>
 
 <section class="slide" data-tag="導學" data-time="10" data-title="教師示範：冷媒回收"
@@ -240,12 +251,21 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
     <div class="card hl"><h3>🎫 P2 虛擬實作</h3>
       <ol class="steps"><li>練習 1：<b class="acc">導引</b>（每步提示，可選手動／自動機）</li><li>練習 2：<b class="acc">工作單</b>（同檢定畫面）</li><li><b class="acc">檢定</b>：手動做法，15 分鐘，80 分及格</li></ol>
       <p class="small mut">每次情境不同：可能還有殘留冷媒、可能有洩漏</p>
-      <a class="btn" href="P2_虛擬實作_抽真空保壓充填.html?v=11302321" target="_blank">🎫 開啟 P2</a></div>
+      <a class="btn" href="P2_虛擬實作_抽真空保壓充填.html?v=12011316" target="_blank">🎫 開啟 P2</a></div>
     <div class="card"><h3>📝 等待時</h3>
       <ul class="clean"><li>V5 三個互動段再練一次</li><li>學習單：真空與沸點、電子秤計算</li><li>上一組交接的讀數抄到學習單</li></ul>
-      <a class="btn sec" href="V5_冷媒回收抽真空充填.html?v=11302321" target="_blank">▶ 開啟 V5</a>
-      <a class="btn sec" href="標記_第3次_抽真空與定量充填配置.html" target="_blank">🏷️ 標記：抽真空充填配置</a></div>
+      <a class="btn sec" href="V5_冷媒回收抽真空充填.html?v=12011316" target="_blank">▶ 開啟 V5</a>
+      <a class="btn sec" href="標記_第3次_抽真空與定量充填配置.html?v=12011316" target="_blank">🏷️ 標記：抽真空充填配置</a></div>
   </div>
+</section>
+
+<section class="slide" data-tag="共學" data-title="標記練習：抽真空與定量充填配置"
+  data-notes="數位站標記練習：辨識真空泵隔離閥、電子秤、倒置冷媒桶與檢修錶連接配置。可直接在本頁示範或點右上「另開視窗」大畫面教學。">
+  <div class="embed-head">
+    <h2>🏷️ 標記練習：抽真空與定量充填配置</h2>
+    <a class="ext-btn" href="標記_第3次_抽真空與定量充填配置.html?v=12011316" target="_blank" rel="noopener">↗ 另開視窗（大畫面教學）</a>
+  </div>
+  <div class="embed-box"><iframe data-src="標記_第3次_抽真空與定量充填配置.html?embed=1&v=12011316" title="標記：抽真空與定量充填配置"></iframe></div>
 </section>
 
 <section class="slide" data-tag="共學" data-title="車輛站：接力紀錄"
@@ -268,7 +288,7 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
     <li>選<b class="acc">班級＋組別</b>，兩人<b class="acc">輪流操作</b></li>
     <li>四關：排序・分類・配對・計算，討論出共識再按</li>
   </ol>
-  <a class="btn" href="V5_冷媒回收抽真空充填.html?act&v=11302321" target="_blank">V5 互學挑戰</a><a class="btn sec" href="T_教師大螢幕.html" target="_blank">🏆 教師大螢幕</a>
+  <a class="btn" href="V5_冷媒回收抽真空充填.html?act&v=12011316" target="_blank">V5 互學挑戰</a><a class="btn sec" href="T_教師大螢幕.html" target="_blank">🏆 教師大螢幕</a>
 </section>
 
 <section class="slide" data-tag="評量" data-time="10" data-title="收尾：今天學到什麼"
@@ -279,7 +299,7 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
     <div class="card frag"><div class="em">🌀</div><h4>抽真空＋保壓</h4><p>真空讓水<b class="acc">低溫沸騰</b>被抽走<br>≥757 mmHg、≥15 分<br>保壓 5 分不變才充填</p></div>
     <div class="card frag"><div class="em">⚖️</div><h4>定量充填</h4><p>高壓側液態充填<br>看秤到量就關閥<br>OFF→ON→OFF 防液擠</p></div>
   </div>
-  <p class="frag" style="margin-top:20px"><a class="btn" href="Q3_第3次隨堂測驗.html?v=11302321" target="_blank">📝 Q3 個人隨堂測驗</a><a class="btn sec" href="T_教師大螢幕.html?lesson=AC-Q3" target="_blank">🏆 教師大螢幕（Q3）</a></p>
+  <p class="frag" style="margin-top:20px"><a class="btn" href="Q3_第3次隨堂測驗.html?v=12011316" target="_blank">📝 Q3 個人隨堂測驗</a><a class="btn sec" href="T_教師大螢幕.html?lesson=AC-Q3" target="_blank">🏆 教師大螢幕（Q3）</a></p>
   <p class="frag" style="margin-top:16px">📣 下次（第 4 次）：<b class="acc">驅動皮帶與冷媒管路</b>；這次沒排到車的組<b class="acc">優先上車</b>。</p>
 </section>
 </div>
@@ -302,7 +322,7 @@ a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-eve
     h.innerHTML = (tag ? `<span class="chip" style="background:${TAGC[tag] || '#9fb0cf'}">${tag}</span>` : '') + (time ? `<span class="tchip">⏱ ${time} 分鐘</span>` : '') + `<span class="lesson">${LESSON}</span>`;
     if (!s.classList.contains('nohead')) s.prepend(h);
     const f = document.createElement('div'); f.className = 'sfoot'; f.innerHTML = `<span>${i + 1} / ${slides.length}</span><span class="prog"><i style="width:${(i + 1) / slides.length * 100}%"></i></span>`; s.append(f);
-    if (s.querySelector('.embed')) s.classList.add('embedslide');
+    if (s.querySelector('.embed,.embed-box,.embed-wrap,.frame')) s.classList.add('embedslide');
     if (s.dataset.timer) { s.classList.add('hastimer'); const tm = document.createElement('div'); tm.className = 'timer'; tm.dataset.sec = s.dataset.timer; s.append(tm); setupTimer(tm); }
   });
   function setupTimer(el) {

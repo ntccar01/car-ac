@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q7 第7次隨堂測驗｜車輛空調檢修實習</title><style>:root{--bg:#0d1526;--panel:#16223a;--panel2:#1d2c4a;--line:#2c3f63;--ink:#e8eef9;--mut:#9fb0cf;--acc:#ffb020;--acc2:#38c6ff;--ok:#3ddc84;--bad:#ff5d5d}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:14px 16px 60px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.home{display:inline-flex;align-items:center;gap:4px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;text-decoration:none;font-weight:700}
+.home:hover{border-color:var(--acc);color:var(--acc)}
+.tag{background:var(--acc);color:#1a1200;font-weight:700;border-radius:6px;padding:4px 10px;font-size:14px}
+header h1{font-size:22px;margin:0}
+.sub{color:var(--mut);font-size:14px;width:100%;margin-top:-4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:20px;color:var(--acc)}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.pill{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:14px;color:var(--mut)}
+.pill b{color:var(--ink)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+.field label{display:block;font-size:15px;color:var(--mut);margin-bottom:6px;font-weight:700}
+.field select,.field input{width:100%;background:#0a1120;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px;font-family:inherit}
+.field select:focus,.field input:focus{outline:none;border-color:var(--acc2)}
+.field .custom{margin-top:8px;display:none}
+.field .custom.show{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 18px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none}
+.btn:hover{border-color:var(--acc2)}
+.btn.pri{background:var(--acc);color:#1a1200;border:none}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.ok{background:var(--ok);color:#002010;border:none}
+.btn.big{width:100%;padding:14px;font-size:19px}
+.err-msg{color:#ffb3b3;background:#4a1d1d;border:1px solid var(--bad);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;display:none}
+.err-msg.show{display:block}
+.live-wait{background:#122a3a;border:1px solid var(--acc2);border-radius:12px;padding:14px 16px;margin-top:12px;text-align:center;color:#d6ecff;font-size:17px;display:none}
+.live-wait.show{display:block}
+
+/* Sticky quiz bar */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(13,21,38,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0 12px;margin:0 -16px 14px;padding-left:16px;padding-right:16px}
+.top-info{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.who-badge{background:var(--panel2);border:1px solid var(--acc);color:var(--acc);border-radius:8px;padding:3px 10px;font-weight:700}
+.timer{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--acc2);font-weight:700;font-size:16px}
+.pbar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:8px 0}
+.pbar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .25s}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.navdot{width:32px;height:30px;border-radius:7px;background:var(--panel2);border:1px solid var(--line);color:var(--mut);font-size:14px;font-weight:700;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+.navdot.ans{background:#143a27;border-color:var(--ok);color:var(--ok)}
+.navdot.miss{border-color:var(--acc);color:var(--acc);animation:pulse 1s 2}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* Question cards */
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;scroll-margin-top:135px}
+.qcard.unanswered{border-color:var(--acc);box-shadow:0 0 0 2px rgba(255,176,32,.25)}
+.qcard.res-ok{border-color:var(--ok)}
+.qcard.res-bad{border-color:var(--bad)}
+.qhead{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.qnum{background:var(--acc);color:#1a1200;font-weight:800;border-radius:6px;padding:2px 8px;font-size:14px;flex:none}
+.qpts{margin-left:auto;font-size:13px;color:var(--mut);flex:none}
+.qtext{font-size:18px;font-weight:700;margin:0}
+.qsvg{margin:10px 0;text-align:center}
+.qsvg svg{max-width:100%;height:auto;border-radius:10px;background:#0a1120;border:1px solid var(--line)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:var(--panel2);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:11px 14px;font-size:16px;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--acc2)}
+.opt.sel{background:#173252;border-color:var(--acc2)}
+.opt .lbl{flex:none;width:26px;height:26px;border-radius:50%;background:var(--line);color:var(--ink);display:grid;place-items:center;font-size:14px;font-weight:700}
+.opt.sel .lbl{background:var(--acc2);color:#041826}
+.opt.right{background:#143a27;border-color:var(--ok);cursor:default}
+.opt.right .lbl{background:var(--ok);color:#002010}
+.opt.wrong{background:#4a1d1d;border-color:var(--bad);cursor:default}
+.opt.wrong .lbl{background:var(--bad);color:#fff}
+.opt .mark{margin-left:auto;font-size:13px;font-weight:700;flex:none;padding-left:8px}
+.exp{margin-top:12px;padding:10px 14px;border-radius:10px;background:#102238;border-left:4px solid var(--acc2);font-size:15px;color:#d6ecff}
+.exp b{color:var(--acc)}
+
+/* Result summary */
+.score-hero{text-align:center;padding:22px 16px}
+.score-num{font-size:56px;font-weight:900;color:var(--acc);line-height:1.1}
+.score-sub{font-size:18px;color:var(--mut);margin-top:6px}
+.badge{display:inline-block;padding:4px 14px;border-radius:20px;font-weight:800;font-size:16px;margin-top:10px}
+.badge.pass{background:#143a27;color:var(--ok);border:1px solid var(--ok)}
+.badge.fail{background:#4a1d1d;color:#ffb3b3;border:1px solid var(--bad)}
+.upload-box{margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--panel2);font-size:15px;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filter-bar button.on{background:var(--acc);color:#1a1200;border-color:var(--acc)}
+.act-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.hide{display:none!important}
+</style></head><body>
+<script src="firebase-config.js"></script><script src="score.js"></script>
+<script>
+/* 共用題目圖示 SVG 繪圖庫（供動畫小測驗 q.ref、互學挑戰、隨堂測驗 Q1～Q5 與後續單元共同使用）
+   原則：題目涉及符號辨識、量測距離／角度、管徑／O形環尺寸、錶壓／量筒計算時，優先以圖示輔助理解，且圖中絕不洩漏文字解答。 */
+const QFIG = (() => {
+  const F = 'font-family="Microsoft JhengHei,Noto Sans TC,sans-serif"';
+  const wrap = (w, h, body, cls = '') =>
+    `<svg class="qfig ${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+
+  function ghsInner(kind, cx, cy, sz) {
+    const k = sz / 50;
+    let sym = '';
+    if (kind === 'flame') {
+      sym = `<path d="M0 ${-26 * k} Q${20 * k} ${-4 * k} ${11 * k} ${18 * k} L${-11 * k} ${18 * k} Q${-20 * k} ${-4 * k} 0 ${-26 * k}Z" fill="#111827"/>
+        <rect x="${-18 * k}" y="${20 * k}" width="${36 * k}" height="${3.2 * k}" fill="#111827"/>`;
+    } else if (kind === 'ox') {
+      sym = `<circle cx="0" cy="${9 * k}" r="${11.5 * k}" fill="none" stroke="#111827" stroke-width="${3.4 * k}"/>
+        <path d="M0 ${-26 * k} Q${14 * k} ${-10 * k} ${7 * k} ${-2 * k} L${-7 * k} ${-2 * k} Q${-14 * k} ${-10 * k} 0 ${-26 * k}Z" fill="#111827"/>
+        <rect x="${-18 * k}" y="${22 * k}" width="${36 * k}" height="${3.2 * k}" fill="#111827"/>`;
+    } else if (kind === 'boom') {
+      const rays = [0, 1, 2, 3, 4, 5].map(i => {
+        const a = -1.2 + i * 0.52;
+        return `<line x1="0" y1="0" x2="${Math.cos(a) * 24 * k}" y2="${Math.sin(a) * 24 * k}" stroke="#111827" stroke-width="${2.5 * k}"/>`;
+      }).join('');
+      sym = `${rays}<circle cx="${-8 * k}" cy="${8 * k}" r="${9 * k}" fill="#111827"/>`;
+    } else if (kind === 'corr') {
+      sym = `<rect x="${-22 * k}" y="${8 * k}" width="${18 * k}" height="${6 * k}" fill="#111827"/>
+        <rect x="${4 * k}" y="${9 * k}" width="${18 * k}" height="${6 * k}" fill="#111827"/>
+        <path d="M${-13 * k} ${-18 * k} L${-13 * k} ${4 * k} M${13 * k} ${-18 * k} L${13 * k} ${5 * k}" stroke="#111827" stroke-width="${3 * k}"/>
+        <circle cx="${-13 * k}" cy="${-19 * k}" r="${3 * k}" fill="#111827"/>
+        <circle cx="${13 * k}" cy="${-19 * k}" r="${3 * k}" fill="#111827"/>`;
+    } else if (kind === 'gas') {
+      sym = `<g transform="rotate(-36)">
+        <rect x="${-21 * k}" y="${-7.5 * k}" width="${36 * k}" height="${15 * k}" rx="${7 * k}" fill="#111827"/>
+        <rect x="${15 * k}" y="${-3.5 * k}" width="${8 * k}" height="${7 * k}" rx="1.5" fill="#111827"/>
+      </g>`;
+    } else if (kind === 'skull') {
+      sym = `<circle cx="0" cy="${-8 * k}" r="${11 * k}" fill="#111827"/>
+        <circle cx="${-4 * k}" cy="${-9 * k}" r="${2.2 * k}" fill="#fff"/>
+        <circle cx="${4 * k}" cy="${-9 * k}" r="${2.2 * k}" fill="#fff"/>
+        <line x1="${-17 * k}" y1="${9 * k}" x2="${17 * k}" y2="${20 * k}" stroke="#111827" stroke-width="${3.4 * k}"/>
+        <line x1="${17 * k}" y1="${9 * k}" x2="${-17 * k}" y2="${20 * k}" stroke="#111827" stroke-width="${3.4 * k}"/>`;
+    } else if (kind === 'excl') {
+      sym = `<rect x="${-2.5 * k}" y="${-22 * k}" width="${5 * k}" height="${27 * k}" rx="2" fill="#111827"/>
+        <circle cx="0" cy="${14 * k}" r="${3.5 * k}" fill="#111827"/>`;
+    } else if (kind === 'health') {
+      sym = `<circle cx="0" cy="${-16 * k}" r="${6.5 * k}" fill="#111827"/>
+        <path d="M${-13 * k} ${21 * k} L${-10 * k} ${-5 * k} L${10 * k} ${-5 * k} L${13 * k} ${21 * k}Z" fill="#111827"/>
+        <polygon points="0,${-2 * k} ${2.5 * k},${4 * k} ${9 * k},${5 * k} ${3.5 * k},${8.5 * k} ${5.5 * k},${14 * k} 0,${10.5 * k} ${-5.5 * k},${14 * k} ${-3.5 * k},${8.5 * k} ${-9 * k},${5 * k} ${-2.5 * k},${4 * k}" fill="#fff"/>`;
+    } else if (kind === 'env') {
+      sym = `<path d="M${-10 * k} ${15 * k} L${-10 * k} ${-14 * k} M${-10 * k} ${-3 * k} L${-19 * k} ${-15 * k} M${-10 * k} ${0} L${-2 * k} ${-11 * k}" stroke="#111827" stroke-width="${2.6 * k}" fill="none"/>
+        <ellipse cx="${10 * k}" cy="${12 * k}" rx="${10 * k}" ry="${5 * k}" fill="#111827"/>
+        <polygon points="${18 * k},${12 * k} ${24 * k},${8 * k} ${24 * k},${16 * k}" fill="#111827"/>`;
+    }
+    return `<g transform="translate(${cx},${cy})">
+      <polygon points="0,${-sz} ${sz},0 0,${sz} ${-sz},0" fill="#f8fafc" stroke="#d32f2f" stroke-width="${Math.max(3, sz * 0.11)}"/>
+      ${sym}
+    </g>`;
+  }
+
+  function ghs(kind, size = 150, cap = '') {
+    const h = cap ? size + 24 : size;
+    const sz = size * 0.4;
+    const capEl = cap ? `<text x="${size / 2}" y="${size + 12}" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>${cap}</text>` : '';
+    return wrap(size, h, `${ghsInner(kind, size / 2, size / 2, sz)}${capEl}`, 'sq');
+  }
+
+  function ghsPair(k1, k2, t1 = '左圖', t2 = '右圖') {
+    return wrap(340, 175, `
+      <rect x="2" y="2" width="336" height="171" rx="10" fill="#0d1526"/>
+      ${ghsInner(k1, 92, 76, 56)}
+      ${ghsInner(k2, 248, 76, 56)}
+      <text x="92" y="156" text-anchor="middle" fill="#ffd166" font-size="16" font-weight="700" ${F}>${t1}</text>
+      <text x="248" y="156" text-anchor="middle" fill="#38c6ff" font-size="16" font-weight="700" ${F}>${t2}</text>
+    `, 'wide');
+  }
+
+  function irDist() {
+    return wrap(440, 185, `
+      <rect width="440" height="185" rx="10" fill="#0d1526"/>
+      <polygon points="105,74 345,56 345,98 105,80" fill="rgba(255,93,93,0.22)" stroke="#ff5d5d" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <rect x="28" y="58" width="76" height="38" rx="7" fill="#334563" stroke="#ffb020" stroke-width="2"/>
+      <rect x="40" y="94" width="22" height="32" rx="4" fill="#ffb020"/>
+      <text x="66" y="82" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" ${F}>測溫儀</text>
+      <rect x="342" y="42" width="24" height="72" rx="8" fill="#38c6ff" stroke="#7cd8ff" stroke-width="2"/>
+      <ellipse cx="345" cy="77" rx="6" ry="20" fill="none" stroke="#3ddc84" stroke-width="3"/>
+      <text x="398" y="72" text-anchor="middle" fill="#7cd8ff" font-size="13" font-weight="700" ${F}>冷媒管</text>
+      <text x="398" y="92" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>S = 20 mm</text>
+      <line x1="105" y1="145" x2="345" y2="145" stroke="#38c6ff" stroke-width="2.5"/>
+      <line x1="105" y1="138" x2="105" y2="152" stroke="#38c6ff" stroke-width="2.5"/>
+      <line x1="345" y1="138" x2="345" y2="152" stroke="#38c6ff" stroke-width="2.5"/>
+      <text x="225" y="168" text-anchor="middle" fill="#38c6ff" font-size="15" font-weight="700" ${F}>距離 D = 1000 mm（1 m）　｜　D：S = ?：1</text>
+    `, 'wide');
+  }
+
+  function vacValve() {
+    return wrap(460, 175, `
+      <rect width="460" height="175" rx="10" fill="#0d1526"/>
+      <rect x="16" y="42" width="115" height="74" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2.5"/>
+      <text x="73" y="73" text-anchor="middle" fill="#38c6ff" font-size="15" font-weight="700" ${F}>空調系統</text>
+      <text x="73" y="96" text-anchor="middle" fill="#9fb0cf" font-size="13" ${F}>（抽真空負壓）</text>
+      <line x1="131" y1="79" x2="300" y2="79" stroke="#e6c229" stroke-width="10"/>
+      <rect x="192" y="52" width="56" height="54" rx="8" fill="#2a1e10" stroke="#ffb020" stroke-width="2.5"/>
+      <text x="220" y="75" text-anchor="middle" fill="#ffb020" font-size="13" font-weight="700" ${F}>隔離閥</text>
+      <text x="220" y="94" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>？</text>
+      <rect x="300" y="34" width="142" height="90" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2.5"/>
+      <rect x="312" y="84" width="118" height="30" rx="5" fill="#a87528" opacity="0.8"/>
+      <text x="371" y="60" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" ${F}>真空泵（停機）</text>
+      <text x="371" y="104" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" ${F}>泵內潤滑油</text>
+      <path d="M294 64 L256 64" stroke="#ff5d5d" stroke-width="3" stroke-dasharray="4 3"/>
+      <polygon points="256,64 266,58 266,70" fill="#ff5d5d"/>
+      <text x="230" y="152" text-anchor="middle" fill="#ffb3b3" font-size="14" font-weight="700" ${F}>若無隔離閥阻斷，停機瞬間負壓會發生什麼事？</text>
+    `, 'wide');
+  }
+
+  function evapHeat() {
+    return wrap(430, 175, `
+      <rect width="430" height="175" rx="10" fill="#0d1526"/>
+      <rect x="150" y="28" width="130" height="106" rx="10" fill="#142d4a" stroke="#38c6ff" stroke-width="2.5"/>
+      <path d="M170 46 H260 V68 H170 V90 H260 V112 H170" fill="none" stroke="#38c6ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="215" y="154" text-anchor="middle" fill="#7cd8ff" font-size="14" font-weight="700" ${F}>蒸發器內低壓冷媒（約 5℃）</text>
+      <path d="M20 78 H135" stroke="#ff7a45" stroke-width="4"/>
+      <polygon points="135,78 123,71 123,85" fill="#ff7a45"/>
+      <text x="76" y="60" text-anchor="middle" fill="#ff9a6a" font-size="15" font-weight="700" ${F}>車內空氣 25℃</text>
+      <path d="M292 78 H406" stroke="#38c6ff" stroke-width="4"/>
+      <polygon points="406,78 394,71 394,85" fill="#38c6ff"/>
+      <text x="348" y="60" text-anchor="middle" fill="#7cd8ff" font-size="15" font-weight="700" ${F}>冷風吹出</text>
+    `, 'wide');
+  }
+
+  function superheat(tSat, tPipe) {
+    return wrap(440, 170, `
+      <rect width="440" height="170" rx="10" fill="#0d1526"/>
+      <rect x="24" y="34" width="120" height="72" rx="10" fill="#142d4a" stroke="#38c6ff" stroke-width="2.5"/>
+      <text x="84" y="75" text-anchor="middle" fill="#e8eef9" font-size="16" font-weight="700" ${F}>蒸發器</text>
+      <line x1="144" y1="70" x2="405" y2="70" stroke="#26507e" stroke-width="18" stroke-linecap="round"/>
+      <line x1="210" y1="70" x2="210" y2="112" stroke="#9fb0cf" stroke-width="3"/>
+      <circle cx="210" cy="126" r="24" fill="#16223a" stroke="#38c6ff" stroke-width="3"/>
+      <text x="210" y="131" text-anchor="middle" fill="#3ddc84" font-size="14" font-weight="700" ${F}>${tSat}℃</text>
+      <text x="210" y="162" text-anchor="middle" fill="#38c6ff" font-size="13" ${F}>低壓錶飽和溫度</text>
+      <circle cx="342" cy="70" r="9" fill="#ffb020"/>
+      <rect x="286" y="18" width="114" height="32" rx="7" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="343" y="39" text-anchor="middle" fill="#ffb020" font-size="14" font-weight="700" ${F}>出口實測 ${tPipe}℃</text>
+      <text x="342" y="128" text-anchor="middle" fill="#ffd166" font-size="17" font-weight="700" ${F}>過熱度 ＝ ？℃</text>
+    `, 'wide');
+  }
+
+  function manifoldState(mode) {
+    const isVac = mode === 'vac';
+    const cLabel = isVac ? '黃管 → 接真空泵（同時抽高低壓）' : '黃管 → 未接設備（僅測壓力）';
+    const cStroke = isVac ? '#3ddc84' : '#ffb020';
+    return wrap(440, 190, `
+      <rect width="440" height="190" rx="10" fill="#0d1526"/>
+      <circle cx="135" cy="48" r="28" fill="#101a2e" stroke="#38c6ff" stroke-width="3.5"/>
+      <text x="135" y="53" text-anchor="middle" fill="#38c6ff" font-size="13" font-weight="700" ${F}>低壓錶</text>
+      <circle cx="305" cy="48" r="28" fill="#101a2e" stroke="#ff5d5d" stroke-width="3.5"/>
+      <text x="305" y="53" text-anchor="middle" fill="#ff5d5d" font-size="13" font-weight="700" ${F}>高壓錶</text>
+      <rect x="85" y="84" width="270" height="44" rx="10" fill="#3a4a66" stroke="#8ea3bf" stroke-width="2"/>
+      <rect x="52" y="92" width="32" height="28" rx="6" fill="#2f8fe0"/>
+      <text x="68" y="111" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" ${F}>?</text>
+      <rect x="356" y="92" width="32" height="28" rx="6" fill="#e04848"/>
+      <text x="372" y="111" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" ${F}>?</text>
+      <text x="155" y="111" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>低壓閥 ?</text>
+      <text x="285" y="111" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>高壓閥 ?</text>
+      <line x1="135" y1="128" x2="135" y2="155" stroke="#2f8fe0" stroke-width="8"/>
+      <line x1="305" y1="128" x2="305" y2="155" stroke="#e04848" stroke-width="8"/>
+      <line x1="220" y1="128" x2="220" y2="155" stroke="#e6c229" stroke-width="8"/>
+      <text x="135" y="176" text-anchor="middle" fill="#38c6ff" font-size="13" font-weight="700" ${F}>車 L 端</text>
+      <text x="305" y="176" text-anchor="middle" fill="#ff7070" font-size="13" font-weight="700" ${F}>車 H 端</text>
+      <text x="220" y="176" text-anchor="middle" fill="${cStroke}" font-size="12" font-weight="700" ${F}>${isVac ? '真空泵' : '懸空'}</text>
+      <text x="220" y="16" text-anchor="middle" fill="${cStroke}" font-size="13" font-weight="700" ${F}>${cLabel}</text>
+    `, 'wide');
+  }
+
+  function valveTurn() {
+    return wrap(440, 175, `
+      <rect width="440" height="175" rx="10" fill="#0d1526"/>
+      <rect x="14" y="14" width="196" height="147" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="112" y="36" text-anchor="middle" fill="#38c6ff" font-size="15" font-weight="700" ${F}>歧管「手動閥」</text>
+      <rect x="30" y="66" width="24" height="36" rx="5" fill="#2f8fe0"/>
+      <line x1="54" y1="84" x2="112" y2="84" stroke="#c3d1e4" stroke-width="8"/>
+      <rect x="110" y="72" width="16" height="24" fill="#ffb020"/>
+      <rect x="128" y="56" width="12" height="56" fill="#5c6f8a"/>
+      <text x="112" y="132" text-anchor="middle" fill="#d6ecff" font-size="13" ${F}>旋入壓緊閥座 ＝ 關</text>
+      <text x="112" y="150" text-anchor="middle" fill="#9fb0cf" font-size="13" ${F}>旋出退開閥座 ＝ 開</text>
+
+      <rect x="230" y="14" width="196" height="147" rx="10" fill="#16223a" stroke="#ff5d5d" stroke-width="2"/>
+      <text x="328" y="36" text-anchor="middle" fill="#ff7070" font-size="15" font-weight="700" ${F}>快速接頭「切斷閥」</text>
+      <rect x="308" y="48" width="40" height="18" rx="4" fill="#e04848"/>
+      <line x1="328" y1="66" x2="328" y2="96" stroke="#c3d1e4" stroke-width="6"/>
+      <rect x="314" y="96" width="28" height="22" rx="4" fill="#5c6f8a"/>
+      <text x="328" y="132" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>頂針下壓頂開閥嘴 ＝ ？</text>
+      <text x="328" y="150" text-anchor="middle" fill="#9fb0cf" font-size="13" ${F}>（結構與手動閥相反）</text>
+    `, 'wide');
+  }
+
+  function vacBoil() {
+    return wrap(440, 175, `
+      <rect width="440" height="175" rx="10" fill="#0d1526"/>
+      <rect x="36" y="24" width="24" height="130" rx="12" fill="#1b2840" stroke="#8ea3bf" stroke-width="2"/>
+      <rect x="42" y="76" width="12" height="72" rx="6" fill="#38c6ff"/>
+      <line x1="64" y1="42" x2="115" y2="42" stroke="#ff5d5d" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <text x="122" y="47" fill="#ff8a8a" font-size="14" font-weight="700" ${F}>12.8℃：749 mmHg 時水的沸點</text>
+      <line x1="64" y1="80" x2="115" y2="80" stroke="#ffb020" stroke-width="3"/>
+      <text x="122" y="85" fill="#ffd166" font-size="15" font-weight="700" ${F}>10.0℃：目前陰雨天工場氣溫</text>
+      <line x1="64" y1="126" x2="115" y2="126" stroke="#3ddc84" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <text x="122" y="131" fill="#3ddc84" font-size="14" font-weight="700" ${F}>1.7℃：757 mmHg 時水的沸點</text>
+      <text x="235" y="162" text-anchor="middle" fill="#9fb0cf" font-size="13" ${F}>提示：環境溫度必須高於該真空度下的水沸點，水才會沸騰汽化</text>
+    `, 'wide');
+  }
+
+  function scaleFill(startKg, fillG) {
+    return wrap(430, 175, `
+      <rect width="430" height="175" rx="10" fill="#0d1526"/>
+      <rect x="46" y="118" width="130" height="28" rx="6" fill="#2c3f63" stroke="#38c6ff" stroke-width="2"/>
+      <rect x="64" y="123" width="94" height="18" rx="3" fill="#0a1120"/>
+      <text x="111" y="137" text-anchor="middle" fill="#3ddc84" font-size="13" font-weight="700" ${F}>${Number(startKg).toFixed(2)} kg</text>
+      <rect x="82" y="34" width="58" height="72" rx="12" fill="#3ddc84" stroke="#e8eef9" stroke-width="2"/>
+      <rect x="103" y="106" width="16" height="12" fill="#ffb020"/>
+      <text x="111" y="68" text-anchor="middle" fill="#04220f" font-size="13" font-weight="700" ${F}>倒置</text>
+      <text x="111" y="86" text-anchor="middle" fill="#04220f" font-size="12" font-weight="700" ${F}>冷媒桶</text>
+      <path d="M188 76 H260" stroke="#ffb020" stroke-width="4"/>
+      <polygon points="260,76 248,69 248,83" fill="#ffb020"/>
+      <text x="224" y="62" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>流出 ${fillG} g</text>
+      <rect x="272" y="42" width="136" height="92" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2.5"/>
+      <text x="340" y="72" text-anchor="middle" fill="#9fb0cf" font-size="13" ${F}>充填完成關閥時</text>
+      <text x="340" y="108" text-anchor="middle" fill="#ffb020" font-size="22" font-weight="700" ${F}>?.?? kg</text>
+    `, 'wide');
+  }
+
+  function beltSpec(code = '6PK1210', ribs = 6) {
+    const startX = 115, step = 34;
+    let pts = `M${startX - 18},112 L${startX - 18},74 L${startX + ribs * step - step + 18},74 L${startX + ribs * step - step + 18},112 `;
+    for (let i = ribs - 1; i >= 0; i--) {
+      const cx = startX + i * step;
+      pts += `L${cx + 12},112 L${cx},132 L${cx - 12},112 `;
+    }
+    pts += 'Z';
+    const nums = Array.from({ length: ribs }, (_, i) => {
+      const cx = startX + i * step;
+      return `<text x="${cx}" y="152" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>${i + 1}</text>`;
+    }).join('');
+    return wrap(430, 175, `
+      <rect width="430" height="175" rx="10" fill="#0d1526"/>
+      <rect x="135" y="16" width="160" height="32" rx="6" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="215" y="38" text-anchor="middle" fill="#ffb020" font-size="17" font-weight="700" ${F}>標示：${code}</text>
+      <path d="${pts}" fill="#3a4a66" stroke="#8ea3bf" stroke-width="2"/>
+      <line x1="${startX}" y1="62" x2="${startX + step}" y2="62" stroke="#38c6ff" stroke-width="2"/>
+      <text x="${startX + step / 2}" y="58" text-anchor="middle" fill="#38c6ff" font-size="12" font-weight="700" ${F}>P</text>
+      ${nums}
+      <text x="215" y="170" text-anchor="middle" fill="#9fb0cf" font-size="13" ${F}>多肋式 V 型皮帶橫剖面（PK 等級節距 P = 3.56 mm）</text>
+    `, 'wide');
+  }
+
+  function beltWear() {
+    return wrap(430, 170, `
+      <rect width="430" height="170" rx="10" fill="#0d1526"/>
+      <rect x="70" y="30" width="90" height="36" rx="5" fill="#4b5a72" stroke="#8ea3bf" stroke-width="2"/>
+      <text x="115" y="53" text-anchor="middle" fill="#e8eef9" font-size="13" ${F}>皮帶盤 A</text>
+      <rect x="275" y="48" width="90" height="36" rx="5" fill="#4b5a72" stroke="#ffb020" stroke-width="2"/>
+      <text x="320" y="71" text-anchor="middle" fill="#ffb020" font-size="13" ${F}>皮帶盤 B（偏斜）</text>
+      <line x1="160" y1="48" x2="275" y2="66" stroke="#ffb020" stroke-width="10"/>
+      <line x1="160" y1="48" x2="275" y2="48" stroke="#38c6ff" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <circle cx="275" cy="60" r="14" fill="rgba(255,93,93,0.28)" stroke="#ff5d5d" stroke-width="2.5"/>
+      <text x="220" y="122" text-anchor="middle" fill="#ff8a8a" font-size="15" font-weight="700" ${F}>皮帶側邊持續刮擦盤槽邊緣 → 異常磨耗・起毛邊</text>
+      <text x="220" y="146" text-anchor="middle" fill="#9fb0cf" font-size="13" ${F}>想一想：哪一項機械幾何關係出了問題？</text>
+    `, 'wide');
+  }
+
+  function pipeSizes() {
+    return wrap(440, 165, `
+      <rect width="440" height="165" rx="10" fill="#0d1526"/>
+      <circle cx="88" cy="68" r="34" fill="none" stroke="#38c6ff" stroke-width="8"/>
+      <text x="88" y="124" text-anchor="middle" fill="#38c6ff" font-size="14" font-weight="700" ${F}>① 外徑最粗</text>
+      <text x="88" y="146" text-anchor="middle" fill="#ffd166" font-size="13" ${F}>換新補 ? ml</text>
+
+      <circle cx="220" cy="68" r="24" fill="none" stroke="#ff5d5d" stroke-width="7"/>
+      <text x="220" y="124" text-anchor="middle" fill="#ff7070" font-size="14" font-weight="700" ${F}>② 外徑中等</text>
+      <text x="220" y="146" text-anchor="middle" fill="#ffd166" font-size="13" ${F}>換新補 ? ml</text>
+
+      <circle cx="352" cy="68" r="14" fill="none" stroke="#ffb020" stroke-width="6"/>
+      <text x="352" y="124" text-anchor="middle" fill="#ffb020" font-size="14" font-weight="700" ${F}>③ 外徑最細</text>
+      <text x="352" y="146" text-anchor="middle" fill="#ffd166" font-size="13" ${F}>換新補 ? ml</text>
+    `, 'wide');
+  }
+
+  function torqueAngle() {
+    return wrap(460, 200, `
+      <rect width="460" height="200" rx="10" fill="#0d1526"/>
+      <!-- 上：0° 直線延長 -->
+      <text x="16" y="28" fill="#ffb020" font-size="14" font-weight="700" ${F}>方式 A（0° 直線延長）</text>
+      <circle cx="52" cy="58" r="10" fill="#8ea3bf"/>
+      <line x1="52" y1="58" x2="112" y2="58" stroke="#ffb020" stroke-width="8"/>
+      <line x1="112" y1="58" x2="352" y2="58" stroke="#c3d1e4" stroke-width="10"/>
+      <circle cx="352" cy="58" r="7" fill="#38c6ff"/>
+      <line x1="52" y1="80" x2="112" y2="80" stroke="#ffb020" stroke-width="2"/>
+      <text x="82" y="95" text-anchor="middle" fill="#ffb020" font-size="12" ${F}>E=50</text>
+      <line x1="112" y1="80" x2="352" y2="80" stroke="#38c6ff" stroke-width="2"/>
+      <text x="232" y="95" text-anchor="middle" fill="#38c6ff" font-size="12" ${F}>扳手 L = 300 mm（力臂增加）</text>
+
+      <!-- 下：90° 夾角 -->
+      <text x="16" y="126" fill="#3ddc84" font-size="14" font-weight="700" ${F}>方式 B（90° 夾角）</text>
+      <circle cx="52" cy="144" r="10" fill="#8ea3bf"/>
+      <line x1="52" y1="144" x2="52" y2="180" stroke="#ffb020" stroke-width="8"/>
+      <line x1="52" y1="180" x2="292" y2="180" stroke="#c3d1e4" stroke-width="10"/>
+      <rect x="52" y="168" width="12" height="12" fill="none" stroke="#3ddc84" stroke-width="2"/>
+      <circle cx="292" cy="180" r="7" fill="#3ddc84"/>
+      <line x1="292" y1="144" x2="292" y2="180" stroke="#3ddc84" stroke-width="2" stroke-dasharray="4 3"/>
+      <line x1="52" y1="144" x2="292" y2="144" stroke="#3ddc84" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="172" y="164" text-anchor="middle" fill="#3ddc84" font-size="13" font-weight="700" ${F}>有效力臂仍為 L = 300 mm</text>
+    `, 'wide');
+  }
+
+  function oringSpec() {
+    return wrap(430, 175, `
+      <rect width="430" height="175" rx="10" fill="#0d1526"/>
+      <circle cx="135" cy="88" r="52" fill="none" stroke="#3ddc84" stroke-width="16"/>
+      <line x1="92" y1="88" x2="178" y2="88" stroke="#38c6ff" stroke-width="2.5"/>
+      <polygon points="92,88 100,83 100,93" fill="#38c6ff"/>
+      <polygon points="178,88 170,83 170,93" fill="#38c6ff"/>
+      <rect x="108" y="75" width="54" height="24" rx="5" fill="#0d1526"/>
+      <text x="135" y="92" text-anchor="middle" fill="#38c6ff" font-size="14" font-weight="700" ${F}>12 mm</text>
+      <line x1="187" y1="66" x2="187" y2="110" stroke="#ffb020" stroke-width="2"/>
+      <text x="228" y="92" text-anchor="middle" fill="#ffb020" font-size="14" font-weight="700" ${F}>粗細 1.5 mm</text>
+
+      <rect x="285" y="34" width="120" height="106" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="345" y="58" text-anchor="middle" fill="#ffd166" font-size="15" font-weight="700" ${F}>標示：12-1.5</text>
+      <rect x="305" y="76" width="80" height="28" fill="#3a4a66"/>
+      <ellipse cx="345" cy="90" rx="18" ry="12" fill="#3ddc84"/>
+      <text x="345" y="126" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>安裝壓縮變形示意</text>
+    `, 'wide');
+  }
+
+  function oilMeasure(x, y, a, n, showNums = true) {
+    const cyl = (cx, hFill, col, topTxt, botTxt) => `
+      <rect x="${cx}" y="38" width="54" height="92" rx="4" fill="#0a1120" stroke="#8ea3bf" stroke-width="2"/>
+      <rect x="${cx + 3}" y="${128 - hFill}" width="48" height="${hFill}" rx="2" fill="${col}"/>
+      <text x="${cx + 27}" y="28" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>${topTxt}</text>
+      <text x="${cx + 27}" y="149" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>${botTxt}</text>`;
+    return wrap(460, 175, `
+      <rect width="460" height="175" rx="10" fill="#0d1526"/>
+      ${cyl(18, 28, '#8d6e63', showNums ? `X=${x}ml` : 'X 回收', '分離廢油')}
+      <text x="86" y="88" text-anchor="middle" fill="#fff" font-size="18" font-weight="700" ${F}>+</text>
+      ${cyl(100, 46, '#a1887f', showNums ? `Y=${y}ml` : 'Y 舊機', '舊機倒出')}
+      <text x="172" y="88" text-anchor="middle" fill="#ffb020" font-size="14" font-weight="700" ${F}>+N(${n})</text>
+      ${cyl(202, 62, '#ffb020', 'C = B+N', '應加新油')}
+      <path d="M266 84 H296" stroke="#3ddc84" stroke-width="3"/>
+      <polygon points="296,84 287,79 287,89" fill="#3ddc84"/>
+      ${cyl(304, 78, '#e6c84f', showNums ? `A=${a}ml` : 'A 新機', '全油倒入量筒')}
+      <rect x="384" y="38" width="54" height="92" rx="4" fill="#0a1120" stroke="#8ea3bf" stroke-width="2"/>
+      <rect x="385" y="42" width="4" height="84" fill="#e6c84f" opacity="0.35"/>
+      <rect x="433" y="42" width="4" height="84" fill="#e6c84f" opacity="0.35"/>
+      <rect x="387" y="94" width="48" height="34" rx="2" fill="#3ddc84"/>
+      <text x="411" y="28" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>剩餘 R</text>
+      <text x="411" y="149" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>R = A − C</text>
+      <text x="230" y="168" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>倒回新機至量筒刻度剩 R ml 時停止（注意量筒內壁狀況）</text>
+    `, 'wide');
+  }
+
+  function clutchPower() {
+    return wrap(460, 185, `
+      <rect width="460" height="185" rx="10" fill="#0d1526"/>
+      <rect x="26" y="42" width="84" height="100" rx="8" fill="#2c3f63" stroke="#8ea3bf" stroke-width="2"/>
+      <text x="68" y="88" text-anchor="middle" fill="#e8eef9" font-size="13" font-weight="700" ${F}>壓縮機</text>
+      <text x="68" y="106" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>本體</text>
+      <rect x="110" y="83" width="235" height="18" rx="4" fill="#8ea3bf"/>
+      <text x="388" y="96" text-anchor="middle" fill="#c3d1e4" font-size="12" font-weight="700" ${F}>驅動軸</text>
+      <rect x="128" y="48" width="46" height="28" rx="4" fill="#b86b2a" stroke="#ffb020" stroke-width="2"/>
+      <rect x="128" y="108" width="46" height="28" rx="4" fill="#b86b2a" stroke="#ffb020" stroke-width="2"/>
+      <text x="151" y="38" text-anchor="middle" fill="#ffb020" font-size="12" font-weight="700" ${F}>電磁線圈</text>
+      <path d="M188 30 H242 V72 H222 V44 H188 Z" fill="#4b5a72" stroke="#38c6ff" stroke-width="2"/>
+      <path d="M188 154 H242 V112 H222 V140 H188 Z" fill="#4b5a72" stroke="#38c6ff" stroke-width="2"/>
+      <rect x="190" y="68" width="28" height="14" rx="2" fill="#9fb0cf"/>
+      <rect x="190" y="102" width="28" height="14" rx="2" fill="#9fb0cf"/>
+      <text x="206" y="20" text-anchor="middle" fill="#38c6ff" font-size="12" font-weight="700" ${F}>皮帶盤＋軸承</text>
+      <line x1="252" y1="36" x2="252" y2="148" stroke="#ffd166" stroke-width="2" stroke-dasharray="4 3"/>
+      <rect x="262" y="34" width="16" height="116" rx="3" fill="#3ddc84"/>
+      <rect x="278" y="72" width="38" height="40" rx="5" fill="#5c6f8a" stroke="#e8eef9" stroke-width="2"/>
+      <line x1="270" y1="34" x2="288" y2="24" stroke="#3ddc84" stroke-width="1.5"/>
+      <text x="294" y="20" text-anchor="middle" fill="#3ddc84" font-size="12" font-weight="700" ${F}>離合器片</text>
+      <text x="322" y="64" text-anchor="middle" fill="#e8eef9" font-size="12" font-weight="700" ${F}>離合器轂</text>
+      <text x="230" y="174" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>電磁線圈通電吸合後，皮帶動力如何依序傳進壓縮機？</text>
+    `, 'wide');
+  }
+
+  function clutchGap3pt() {
+    return wrap(440, 185, `
+      <rect width="440" height="185" rx="10" fill="#0d1526"/>
+      <circle cx="115" cy="92" r="64" fill="#16223a" stroke="#38c6ff" stroke-width="4"/>
+      <circle cx="115" cy="92" r="22" fill="#4b5a72" stroke="#e8eef9" stroke-width="2"/>
+      <circle cx="115" cy="28" r="7" fill="#ffb020"/><text x="115" y="16" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>① 0°</text>
+      <circle cx="170" cy="124" r="7" fill="#ffb020"/><text x="179" y="142" text-anchor="start" fill="#ffd166" font-size="12" font-weight="700" ${F}>② 120°</text>
+      <circle cx="60" cy="124" r="7" fill="#ffb020"/><text x="51" y="142" text-anchor="end" fill="#ffd166" font-size="12" font-weight="700" ${F}>③ 240°</text>
+      <line x1="115" y1="92" x2="115" y2="35" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <line x1="115" y1="92" x2="164" y2="120" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <line x1="115" y1="92" x2="66" y2="120" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <rect x="224" y="28" width="202" height="128" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="325" y="52" text-anchor="middle" fill="#3ddc84" font-size="14" font-weight="700" ${F}>厚薄規量測 3 點（隔 120°）</text>
+      <text x="325" y="80" text-anchor="middle" fill="#e8eef9" font-size="13" ${F}>間隙過大 → 減少填隙片</text>
+      <text x="325" y="104" text-anchor="middle" fill="#e8eef9" font-size="13" ${F}>間隙過小 → 增加填隙片</text>
+      <text x="325" y="134" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>新片 = 原片 − (量測 − 規範)</text>
+    `, 'wide');
+  }
+
+  function clutchCoilTest() {
+    return wrap(460, 175, `
+      <rect width="460" height="175" rx="10" fill="#0d1526"/>
+      <rect x="20" y="34" width="106" height="106" rx="10" fill="#1b2840" stroke="#ffb020" stroke-width="2.5"/>
+      <rect x="34" y="48" width="78" height="34" rx="5" fill="#0b2a1a" stroke="#3ddc84" stroke-width="1.5"/>
+      <text x="73" y="70" text-anchor="middle" fill="#3ddc84" font-size="15" font-weight="700" ${F}>Ω 檔</text>
+      <text x="73" y="114" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>數位電錶</text>
+      <circle cx="250" cy="88" r="46" fill="none" stroke="#b86b2a" stroke-width="14"/>
+      <circle cx="250" cy="88" r="46" fill="none" stroke="#ffb020" stroke-width="2"/>
+      <text x="250" y="93" text-anchor="middle" fill="#e8eef9" font-size="13" font-weight="700" ${F}>電磁線圈</text>
+      <path d="M126 64 L188 64 L208 74" fill="none" stroke="#ff5d5d" stroke-width="3"/>
+      <path d="M126 112 L188 112 L208 102" fill="none" stroke="#38c6ff" stroke-width="3"/>
+      <text x="386" y="64" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>① 端子間</text>
+      <text x="386" y="84" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>(20℃ 正常？)</text>
+      <text x="386" y="114" text-anchor="middle" fill="#38c6ff" font-size="13" font-weight="700" ${F}>② 對外殼</text>
+      <text x="386" y="134" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>(絕緣正常？)</text>
+    `, 'wide');
+  }
+
+  function snapRingBevel() {
+    return wrap(430, 165, `
+      <rect width="430" height="165" rx="10" fill="#0d1526"/>
+      <path d="M 90.3 117.1 A 42 42 0 1 1 129.7 117.1" fill="none" stroke="#c3d1e4" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="90.3" cy="117.1" r="9.5" fill="#c3d1e4"/>
+      <circle cx="129.7" cy="117.1" r="9.5" fill="#c3d1e4"/>
+      <circle cx="90.3" cy="117.1" r="4.2" fill="#0d1526" stroke="#ffb020" stroke-width="2"/>
+      <circle cx="129.7" cy="117.1" r="4.2" fill="#0d1526" stroke="#ffb020" stroke-width="2"/>
+      <text x="110" y="84" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>卡環</text>
+      <rect x="215" y="28" width="192" height="110" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="311" y="52" text-anchor="middle" fill="#38c6ff" font-size="14" font-weight="700" ${F}>卡環剖面方向性</text>
+      <polygon points="245,98 375,98 365,78 255,78" fill="#8ea3bf" stroke="#e8eef9" stroke-width="2"/>
+      <text x="311" y="72" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>斜面側（方向？）</text>
+      <text x="311" y="122" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>拆下後屬消耗品，不可重複使用</text>
+    `, 'wide');
+  }
+
+  function compTypes() {
+    return wrap(440, 165, `
+      <rect width="440" height="165" rx="10" fill="#0d1526"/>
+      <rect x="135" y="14" width="170" height="32" rx="8" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="220" y="35" text-anchor="middle" fill="#ffb020" font-size="14" font-weight="700" ${F}>冷媒壓縮機（依運動方式）</text>
+      <line x1="180" y1="46" x2="115" y2="74" stroke="#38c6ff" stroke-width="2.5"/>
+      <line x1="260" y1="46" x2="325" y2="74" stroke="#3ddc84" stroke-width="2.5"/>
+      <rect x="28" y="74" width="174" height="76" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="115" y="98" text-anchor="middle" fill="#38c6ff" font-size="15" font-weight="700" ${F}>往復式壓縮機</text>
+      <text x="115" y="126" text-anchor="middle" fill="#ffd166" font-size="13" ${F}>① ？式　／　② ？式</text>
+      <rect x="238" y="74" width="174" height="76" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="325" y="98" text-anchor="middle" fill="#3ddc84" font-size="15" font-weight="700" ${F}>迴轉式壓縮機</text>
+      <text x="325" y="126" text-anchor="middle" fill="#ffd166" font-size="13" ${F}>③ ？式　／　④ ？式</text>
+    `, 'wide');
+  }
+
+  function swashPump() {
+    return wrap(460, 185, `
+      <rect width="460" height="185" rx="10" fill="#0d1526"/>
+      <rect x="34" y="34" width="392" height="114" rx="12" fill="#16223a" stroke="#5c6f8a" stroke-width="2.5"/>
+      <rect x="34" y="83" width="392" height="16" fill="#8ea3bf"/>
+      <!-- 傾斜圓盤（斜板） -->
+      <line x1="204" y1="138" x2="256" y2="44" stroke="#ffb020" stroke-width="12" stroke-linecap="round"/>
+      <!-- 上方雙頭活塞 -->
+      <rect x="86" y="42" width="44" height="28" rx="4" fill="#38c6ff" stroke="#e8eef9" stroke-width="2"/>
+      <rect x="310" y="42" width="44" height="28" rx="4" fill="#38c6ff" stroke="#e8eef9" stroke-width="2"/>
+      <line x1="130" y1="56" x2="310" y2="56" stroke="#c3d1e4" stroke-width="8"/>
+      <circle cx="248" cy="56" r="8" fill="#3ddc84" stroke="#0d1526" stroke-width="2"/>
+      <!-- 左右汽缸箭頭 -->
+      <text x="60" y="61" text-anchor="middle" fill="#ff7070" font-size="13" font-weight="700" ${F}>壓出</text>
+      <text x="390" y="61" text-anchor="middle" fill="#7cd8ff" font-size="13" font-weight="700" ${F}>吸入</text>
+      <text x="108" y="25" text-anchor="middle" fill="#ffb020" font-size="12" font-weight="700" ${F}>前汽缸</text>
+      <text x="230" y="25" text-anchor="middle" fill="#3ddc84" font-size="12" font-weight="700" ${F}>雙向活塞＋滑塊</text>
+      <text x="352" y="25" text-anchor="middle" fill="#38c6ff" font-size="12" font-weight="700" ${F}>後汽缸</text>
+      <text x="230" y="172" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>驅動軸轉 1 圈 → 每支雙向活塞前／後各泵送 1 次</text>
+    `, 'wide');
+  }
+
+  function reedValve() {
+    return wrap(440, 175, `
+      <rect width="440" height="175" rx="10" fill="#0d1526"/>
+      <rect x="115" y="108" width="210" height="22" rx="3" fill="#4b5a72" stroke="#8ea3bf" stroke-width="2"/>
+      <rect x="195" y="108" width="50" height="22" fill="#0d1526"/>
+      <text x="220" y="152" text-anchor="middle" fill="#9fb0cf" font-size="13" font-weight="700" ${F}>閥板（冷媒孔道）</text>
+      <!-- 彈簧鋼簧片閥（受壓差頂開） -->
+      <path d="M145 106 Q205 98 258 72" fill="none" stroke="#3ddc84" stroke-width="6" stroke-linecap="round"/>
+      <!-- 彎曲背板（止動板） -->
+      <path d="M145 96 Q205 80 264 46" fill="none" stroke="#ffb020" stroke-width="7" stroke-linecap="round"/>
+      <rect x="132" y="90" width="18" height="22" rx="3" fill="#c3d1e4"/>
+      <path d="M220 134 L220 96" stroke="#38c6ff" stroke-width="4"/>
+      <polygon points="220,90 214,100 226,100" fill="#38c6ff"/>
+      <text x="350" y="54" text-anchor="middle" fill="#ffb020" font-size="13" font-weight="700" ${F}>背板（限制行程）</text>
+      <text x="350" y="84" text-anchor="middle" fill="#3ddc84" font-size="13" font-weight="700" ${F}>彈簧鋼單向閥瓣</text>
+      <text x="86" y="70" text-anchor="middle" fill="#38c6ff" font-size="13" font-weight="700" ${F}>壓差推開</text>
+    `, 'wide');
+  }
+
+  function shaftSealProtector() {
+    return wrap(460, 175, `
+      <rect width="460" height="175" rx="10" fill="#0d1526"/>
+      <!-- 驅動軸＋前端銳利齒槽 -->
+      <rect x="30" y="70" width="210" height="34" rx="4" fill="#8ea3bf" stroke="#c3d1e4" stroke-width="2"/>
+      <line x1="170" y1="77" x2="236" y2="77" stroke="#1f2933" stroke-width="2.5"/>
+      <line x1="170" y1="87" x2="236" y2="87" stroke="#1f2933" stroke-width="2.5"/>
+      <line x1="170" y1="97" x2="236" y2="97" stroke="#1f2933" stroke-width="2.5"/>
+      <!-- 錐形軸封保護器套住齒槽 -->
+      <path d="M162 64 L244 64 L296 76 L296 98 L244 110 L162 110 Z" fill="rgba(56,198,255,0.28)" stroke="#38c6ff" stroke-width="2.5"/>
+      <!-- 新軸封滑入 -->
+      <rect x="316" y="54" width="34" height="22" rx="4" fill="#ffb020" stroke="#fff" stroke-width="1.5"/>
+      <rect x="316" y="98" width="34" height="22" rx="4" fill="#ffb020" stroke="#fff" stroke-width="1.5"/>
+      <path d="M376 87 L312 87" stroke="#3ddc84" stroke-width="3.5"/>
+      <polygon points="308,87 318,81 318,93" fill="#3ddc84"/>
+      <text x="98" y="50" text-anchor="middle" fill="#c3d1e4" font-size="13" font-weight="700" ${F}>驅動軸（含齒槽）</text>
+      <text x="235" y="42" text-anchor="middle" fill="#38c6ff" font-size="13" font-weight="700" ${F}>軸封保護器（潤滑）</text>
+      <text x="394" y="64" text-anchor="middle" fill="#ffb020" font-size="13" font-weight="700" ${F}>新軸封</text>
+      <text x="230" y="156" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>組合前端蓋前，為何必須先套上錐形保護器蓋住軸齒槽？</text>
+    `, 'wide');
+  }
+
+  function wobbleVariable() {
+    return wrap(460, 188, `
+      <rect width="460" height="188" rx="10" fill="#0d1526"/>
+      <!-- 壓縮機外殼 -->
+      <rect x="26" y="34" width="234" height="114" rx="10" fill="#16223a" stroke="#5c6f8a" stroke-width="2.5"/>
+      <!-- 搖板室 -->
+      <rect x="34" y="42" width="124" height="98" rx="6" fill="#101b30" stroke="#38c6ff" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="96" y="60" text-anchor="middle" fill="#38c6ff" font-size="12" font-weight="700" ${F}>搖板室壓力 P</text>
+      <!-- 驅動軸 -->
+      <rect x="14" y="84" width="144" height="14" rx="3" fill="#8ea3bf"/>
+      <!-- 可變傾角搖板 -->
+      <line x1="76" y1="126" x2="122" y2="62" stroke="#ffb020" stroke-width="10" stroke-linecap="round"/>
+      <!-- 連桿與球頭 -->
+      <line x1="118" y1="68" x2="178" y2="68" stroke="#c3d1e4" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="118" cy="68" r="5.5" fill="#3ddc84"/>
+      <circle cx="178" cy="68" r="5.5" fill="#3ddc84"/>
+      <!-- 單向活塞＋汽缸 -->
+      <rect x="166" y="50" width="84" height="36" rx="4" fill="#1d2f4e" stroke="#8ea3bf" stroke-width="1.5"/>
+      <rect x="176" y="56" width="38" height="24" rx="3" fill="#38c6ff" stroke="#e8eef9" stroke-width="1.5"/>
+      <text x="208" y="106" text-anchor="middle" fill="#e8eef9" font-size="12" font-weight="700" ${F}>單向活塞</text>
+      <text x="96" y="136" text-anchor="middle" fill="#ffb020" font-size="12" font-weight="700" ${F}>可調傾角搖板</text>
+      <!-- 右側說明卡 -->
+      <rect x="276" y="34" width="164" height="114" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="358" y="58" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>調節閥控制邏輯</text>
+      <text x="358" y="84" text-anchor="middle" fill="#e8eef9" font-size="12.5" ${F}>搖板室壓力 ↓ 或 ↑</text>
+      <text x="358" y="106" text-anchor="middle" fill="#3ddc84" font-size="12.5" font-weight="700" ${F}>→ 搖板傾角改變</text>
+      <text x="358" y="130" text-anchor="middle" fill="#38c6ff" font-size="12.5" font-weight="700" ${F}>→ 活塞行程 5%～100%</text>
+      <text x="230" y="172" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>車廂冷氣負荷變大時，調節閥如何改變搖板室壓力與傾角？</text>
+    `, 'wide');
+  }
+
+  function regValveCompare() {
+    return wrap(460, 178, `
+      <rect width="460" height="178" rx="10" fill="#0d1526"/>
+      <!-- 左側：機械式 -->
+      <rect x="18" y="20" width="202" height="122" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="119" y="44" text-anchor="middle" fill="#38c6ff" font-size="14" font-weight="700" ${F}>機械式調節閥</text>
+      <!-- 波紋管圖示 -->
+      <path d="M52 68 L66 60 L80 68 L94 60 L108 68 L122 60 L136 68" fill="none" stroke="#ffb020" stroke-width="3.5"/>
+      <path d="M52 88 L66 96 L80 88 L94 96 L108 88 L122 96 L136 88" fill="none" stroke="#ffb020" stroke-width="3.5"/>
+      <rect x="142" y="64" width="46" height="28" rx="4" fill="#2c3f63" stroke="#8ea3bf" stroke-width="1.5"/>
+      <text x="165" y="83" text-anchor="middle" fill="#e8eef9" font-size="11.5" font-weight="700" ${F}>閥針</text>
+      <text x="119" y="124" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>靠蒸發器壓力感測「？」伸縮</text>
+      <!-- 右側：電子式 -->
+      <rect x="240" y="20" width="202" height="122" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="341" y="44" text-anchor="middle" fill="#3ddc84" font-size="14" font-weight="700" ${F}>電子式調節閥</text>
+      <!-- 方波 PWM 圖示 -->
+      <path d="M262 90 H276 V64 H298 V90 H314 V64 H336 V90 H352" fill="none" stroke="#3ddc84" stroke-width="3"/>
+      <rect x="364" y="62" width="58" height="30" rx="4" fill="#b86b2a" stroke="#ffb020" stroke-width="1.5"/>
+      <text x="393" y="82" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700" ${F}>電磁閥</text>
+      <text x="341" y="124" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>空調電腦以「？」信號驅動</text>
+      <text x="230" y="164" text-anchor="middle" fill="#ffd166" font-size="12.5" font-weight="700" ${F}>比較兩類調節閥的驅動元件與控制特性</text>
+    `, 'wide');
+  }
+
+  function scrollInvolute() {
+    return wrap(460, 188, `
+      <rect width="460" height="188" rx="10" fill="#0d1526"/>
+      <!-- 渦卷外圓 -->
+      <circle cx="118" cy="92" r="68" fill="#16223a" stroke="#5c6f8a" stroke-width="3"/>
+      <!-- 固定渦卷（藍） -->
+      <path d="M118 92 C126 84 134 90 134 100 C134 116 112 124 98 112 C80 96 86 66 112 58 C144 48 168 78 158 114 C148 144 106 156 78 134" fill="none" stroke="#38c6ff" stroke-width="6" stroke-linecap="round"/>
+      <!-- 可動渦卷（橘，偏心） -->
+      <path d="M112 96 C104 104 96 98 96 88 C96 72 118 64 132 76 C150 92 144 122 118 130 C86 140 62 110 72 74 C82 44 124 32 152 54" fill="none" stroke="#ffb020" stroke-width="6" stroke-linecap="round"/>
+      <!-- 中心排氣口 -->
+      <circle cx="115" cy="94" r="7" fill="#ff5d5d" stroke="#fff" stroke-width="1.5"/>
+      <!-- 右側說明 -->
+      <rect x="214" y="24" width="226" height="136" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="327" y="48" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>渦卷式壓縮機（動／靜渦卷）</text>
+      <circle cx="236" cy="72" r="5" fill="#38c6ff"/>
+      <text x="248" y="77" text-anchor="start" fill="#d6ecff" font-size="12.5" ${F}>固定渦卷（螺旋線型：？）</text>
+      <circle cx="236" cy="98" r="5" fill="#ffb020"/>
+      <text x="248" y="103" text-anchor="start" fill="#d6ecff" font-size="12.5" ${F}>可動渦卷（偏心公轉不自轉）</text>
+      <circle cx="236" cy="124" r="5" fill="#ff5d5d"/>
+      <text x="248" y="129" text-anchor="start" fill="#d6ecff" font-size="12.5" ${F}>月牙形空隙：外圍吸入→中心排出</text>
+      <text x="327" y="150" text-anchor="middle" fill="#3ddc84" font-size="12" font-weight="700" ${F}>十字軸驅動機構防自轉</text>
+      <text x="230" y="178" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>以渦卷公轉取代往復運動 → 振動低、噪音小、效率高</text>
+    `, 'wide');
+  }
+
+  function scrollBoltSafety() {
+    return wrap(460, 178, `
+      <rect width="460" height="178" rx="10" fill="#0d1526"/>
+      <!-- 外殼後端 -->
+      <rect x="34" y="44" width="166" height="92" rx="10" fill="#2c3f63" stroke="#8ea3bf" stroke-width="2.5"/>
+      <rect x="112" y="54" width="76" height="72" rx="6" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="150" y="95" text-anchor="middle" fill="#38c6ff" font-size="12.5" font-weight="700" ${F}>固定渦卷</text>
+      <!-- 幾乎拆鬆的螺栓（還留著幾牙） -->
+      <rect x="18" y="68" width="98" height="10" rx="2" fill="#ffb020"/>
+      <rect x="12" y="63" width="12" height="20" rx="2" fill="#ffd166"/>
+      <rect x="18" y="102" width="98" height="10" rx="2" fill="#ffb020"/>
+      <rect x="12" y="97" width="12" height="20" rx="2" fill="#ffd166"/>
+      <!-- 壓推方向箭頭 -->
+      <path d="M58 26 L98 26" stroke="#3ddc84" stroke-width="3.5"/>
+      <polygon points="104,26 94,20 94,32" fill="#3ddc84"/>
+      <text x="152" y="30" text-anchor="middle" fill="#3ddc84" font-size="12" font-weight="700" ${F}>用手壓螺栓推出</text>
+      <!-- 右側要點框 -->
+      <rect x="224" y="32" width="214" height="114" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="331" y="58" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>拆卸固定渦卷 4 支螺栓</text>
+      <text x="331" y="84" text-anchor="middle" fill="#e8eef9" font-size="12.5" ${F}>① 幾乎拆鬆（不可完全拆開）</text>
+      <text x="331" y="108" text-anchor="middle" fill="#e8eef9" font-size="12.5" ${F}>② 用手壓螺栓使固定渦卷脫離</text>
+      <text x="331" y="132" text-anchor="middle" fill="#3ddc84" font-size="12.5" font-weight="700" ${F}>③ 先用手支撐再拆下螺栓</text>
+      <text x="230" y="166" text-anchor="middle" fill="#ffb020" font-size="12.5" font-weight="700" ${F}>操作時為何嚴禁先將 4 支固定螺栓完全拆下？</text>
+    `, 'wide');
+  }
+
+  function rotaryVane() {
+    return wrap(460, 188, `
+      <rect width="460" height="188" rx="10" fill="#0d1526"/>
+      <!-- 圓形汽缸 -->
+      <circle cx="118" cy="92" r="66" fill="#16223a" stroke="#8ea3bf" stroke-width="3.5"/>
+      <!-- 吸入低壓（左藍）與排出高壓（右紅）月牙區 -->
+      <path d="M72 46 A62 62 0 0 0 72 138 A42 42 0 0 1 78 56 Z" fill="rgba(56,198,255,0.32)"/>
+      <path d="M158 46 A62 62 0 0 1 164 132 A42 42 0 0 0 148 58 Z" fill="rgba(255,93,93,0.38)"/>
+      <!-- 偏心圓形轉子（向下偏心） -->
+      <circle cx="118" cy="108" r="40" fill="#2c3f63" stroke="#c3d1e4" stroke-width="2.5"/>
+      <!-- 葉片槽底部高壓冷凍油（金黃） -->
+      <circle cx="118" cy="108" r="16" fill="rgba(255,176,32,0.45)" stroke="#ffb020" stroke-width="1.5"/>
+      <!-- 5 道放射滑出葉片 -->
+      <line x1="118" y1="94" x2="118" y2="28" stroke="#3ddc84" stroke-width="6" stroke-linecap="round"/>
+      <line x1="130" y1="102" x2="177" y2="68" stroke="#3ddc84" stroke-width="6" stroke-linecap="round"/>
+      <line x1="128" y1="118" x2="164" y2="142" stroke="#3ddc84" stroke-width="6" stroke-linecap="round"/>
+      <line x1="108" y1="118" x2="72" y2="142" stroke="#3ddc84" stroke-width="6" stroke-linecap="round"/>
+      <line x1="106" y1="102" x2="59" y2="68" stroke="#3ddc84" stroke-width="6" stroke-linecap="round"/>
+      <!-- 右側資訊框 -->
+      <rect x="210" y="22" width="232" height="138" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="326" y="46" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>迴轉葉片式壓縮機（5 葉片示意）</text>
+      <text x="326" y="74" text-anchor="middle" fill="#d6ecff" font-size="12.5" ${F}>偏心圓形轉子 ＋ 長方形槽葉片</text>
+      <text x="326" y="98" text-anchor="middle" fill="#3ddc84" font-size="12.5" font-weight="700" ${F}>離心力甩出貼壁・每圈泵送＝？次</text>
+      <text x="326" y="122" text-anchor="middle" fill="#ffb020" font-size="12.5" ${F}>高壓側油泵壓油至「？」助密封</text>
+      <text x="326" y="146" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>優點：結構簡單脈動小｜注意尖端磨損</text>
+      <text x="230" y="178" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>轉子葉片數愈多 → 冷媒壓力波動愈小</text>
+    `, 'wide');
+  }
+
+  function vaneReliefSpring() {
+    return wrap(460, 176, `
+      <rect width="460" height="176" rx="10" fill="#0d1526"/>
+      <!-- 後端蓋底座 -->
+      <rect x="34" y="114" width="176" height="30" rx="5" fill="#2c3f63" stroke="#8ea3bf" stroke-width="2"/>
+      <text x="122" y="134" text-anchor="middle" fill="#d6ecff" font-size="12" font-weight="700" ${F}>壓縮機後端蓋</text>
+      <!-- 中央釋壓閥彈簧（向上頂住固定座） -->
+      <path d="M108 112 L136 102 L108 92 L136 82 L108 72 L136 62" fill="none" stroke="#ff7070" stroke-width="4"/>
+      <!-- 彈簧固定座總成 -->
+      <rect x="48" y="48" width="148" height="16" rx="4" fill="#c3d1e4" stroke="#fff" stroke-width="1.5"/>
+      <!-- 左右兩支固定螺栓 -->
+      <rect x="60" y="34" width="14" height="86" rx="2" fill="#ffb020"/>
+      <rect x="55" y="28" width="24" height="10" rx="2" fill="#ffd166"/>
+      <rect x="170" y="34" width="14" height="86" rx="2" fill="#ffb020"/>
+      <rect x="165" y="28" width="24" height="10" rx="2" fill="#ffd166"/>
+      <!-- 右側說明 -->
+      <rect x="232" y="26" width="208" height="120" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="336" y="52" text-anchor="middle" fill="#ffd166" font-size="13.5" font-weight="700" ${F}>釋壓閥彈簧固定座總成</text>
+      <text x="336" y="80" text-anchor="middle" fill="#ff8a8a" font-size="12.5" font-weight="700" ${F}>⚠ 下方承受強大彈簧彈力</text>
+      <text x="336" y="106" text-anchor="middle" fill="#e8eef9" font-size="12.5" ${F}>拆卸與鎖回多支固定螺栓時</text>
+      <text x="336" y="130" text-anchor="middle" fill="#3ddc84" font-size="12.5" font-weight="700" ${F}>應如何操作才不會損壞螺紋？</text>
+      <text x="230" y="165" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>課本 4-5-2（p109、114）分解與組合重要注意事項</text>
+    `, 'wide');
+  }
+
+  function fourCompMatrix() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <rect x="16" y="16" width="206" height="72" rx="8" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="119" y="38" text-anchor="middle" fill="#38c6ff" font-size="13.5" font-weight="700" ${F}>① 斜板式（往復）</text>
+      <text x="119" y="60" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>雙向活塞＋滑塊｜轉 1 圈＝2N 次</text>
+      <text x="119" y="78" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>小型輕量、轉速快、效率高</text>
+
+      <rect x="238" y="16" width="206" height="72" rx="8" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="341" y="38" text-anchor="middle" fill="#ffb020" font-size="13.5" font-weight="700" ${F}>② 搖板／可變容積（往復）</text>
+      <text x="341" y="60" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>單向活塞＋連桿｜行程 5%～100%</text>
+      <text x="341" y="78" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>調節閥控搖板室壓力（波紋管/PWM）</text>
+
+      <rect x="16" y="98" width="206" height="72" rx="8" fill="#16223a" stroke="#c79bff" stroke-width="2"/>
+      <text x="119" y="120" text-anchor="middle" fill="#c79bff" font-size="13.5" font-weight="700" ${F}>③ 渦卷式（迴轉）</text>
+      <text x="119" y="142" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>漸開線渦卷｜十字軸偏心公轉</text>
+      <text x="119" y="160" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>振動低噪音小效率高｜需高精密加工</text>
+
+      <rect x="238" y="98" width="206" height="72" rx="8" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="341" y="120" text-anchor="middle" fill="#3ddc84" font-size="13.5" font-weight="700" ${F}>④ 迴轉葉片式（迴轉）</text>
+      <text x="341" y="142" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>偏心圓轉子＋葉片｜轉 1 圈＝N 次</text>
+      <text x="341" y="160" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>結構簡單脈動小｜葉片尖端易磨損</text>
+    `, 'wide');
+  }
+
+  function fuse10aBlown() {
+    return wrap(460, 176, `
+      <rect width="460" height="176" rx="10" fill="#0d1526"/>
+      <!-- 電瓶 12V -->
+      <rect x="22" y="58" width="66" height="54" rx="6" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="55" y="82" text-anchor="middle" fill="#38c6ff" font-size="13" font-weight="700" ${F}>+12V</text>
+      <text x="55" y="100" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>電源</text>
+      <!-- 10A 保險絲（燒斷） -->
+      <line x1="88" y1="85" x2="122" y2="85" stroke="#ffb020" stroke-width="3"/>
+      <rect x="122" y="62" width="90" height="46" rx="8" fill="#2a141c" stroke="#ff5d5d" stroke-width="2.5"/>
+      <text x="167" y="82" text-anchor="middle" fill="#ff7070" font-size="13" font-weight="700" ${F}>10A 保險絲</text>
+      <text x="167" y="100" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>⚡ 已燒斷！</text>
+      <!-- 線束往電磁離合器線圈 -->
+      <line x1="212" y1="85" x2="296" y2="85" stroke="#ffb020" stroke-width="3"/>
+      <text x="254" y="73" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>供電線束</text>
+      <rect x="296" y="48" width="136" height="74" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="364" y="76" text-anchor="middle" fill="#ffb020" font-size="13.5" font-weight="700" ${F}>電磁離合器線圈</text>
+      <text x="364" y="102" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>正常電阻約 3～5 Ω</text>
+      <text x="230" y="156" text-anchor="middle" fill="#ffd166" font-size="12.5" font-weight="700" ${F}>課本實務應用 2：冷氣突然不冷且 10A 保險絲燒斷，可能肇因與查修方式？</text>
+    `, 'wide');
+  }
+
+  function ref(svgHtml, wide = false) {
+    return el => {
+      el.innerHTML = svgHtml;
+      const card = el.closest('.card');
+      if (card) card.classList.toggle('wideref', !!wide);
+    };
+  }
+
+  return {
+    ghs, ghsPair, irDist, vacValve, evapHeat, superheat, manifoldState,
+    valveTurn, vacBoil, scaleFill, beltSpec, beltWear, pipeSizes,
+    torqueAngle, oringSpec, oilMeasure,
+    clutchPower, clutchGap3pt, clutchCoilTest, snapRingBevel, compTypes,
+    swashPump, reedValve, shaftSealProtector,
+    wobbleVariable, regValveCompare, scrollInvolute, scrollBoltSafety,
+    rotaryVane, vaneReliefSpring, fourCompMatrix, fuse10aBlown,
+    ref
+  };
+})();
+
+/* 車輛空調檢修實習：內建隨堂測驗引擎（個人班級＋座號、全部作答完交卷算分＋解析、同步教師大螢幕） */
+function QuizApp(cfg) {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const PASS = cfg.pass || 60;
+  const MAX_SEAT = 40;
+  const classes = (window.CLASS_LIST && window.CLASS_LIST.length) ? window.CLASS_LIST : ['汽車301', '汽車302'];
+
+  const state = {
+    cls: '', seat: 0, items: [], answers: {}, startAt: 0, timer: null, elapsed: 0, submitted: false, lastRec: null, liveState: null
+  };
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function buildShell() {
+    document.body.innerHTML = `<div class="wrap">
+      <header>
+        <a class="home" href="index.html">🏠 首頁</a>
+        <span class="tag">${esc(cfg.badge || '隨堂測驗')}</span>
+        <h1>${esc(cfg.title)}</h1>
+        ${cfg.sub ? `<div class="sub">${esc(cfg.sub)}</div>` : ''}
+      </header>
+      <div id="view"></div>
+    </div>`;
+  }
+
+  function renderStart() {
+    const savedCls = localStorage.getItem('ac_quiz_cls') || classes[0];
+    const savedSeat = localStorage.getItem('ac_quiz_seat') || '';
+    const isCustomCls = savedCls && !classes.includes(savedCls);
+    const isCustomSeat = savedSeat && (+savedSeat < 1 || +savedSeat > MAX_SEAT);
+    const totalPts = cfg.questions.reduce((s, q) => s + (q.pts || 10), 0);
+
+    $('#view').innerHTML = `<div class="card">
+      <h2>📝 測驗說明</h2>
+      <div class="meta-row">
+        <span class="pill">題數：<b>${cfg.questions.length} 題</b></span>
+        <span class="pill">滿分：<b>${totalPts} 分</b></span>
+        <span class="pill">及格標準：<b>${PASS} 分</b></span>
+        <span class="pill">模式：<b>全部寫完交卷算分＋解析</b></span>
+      </div>
+      <p style="color:var(--mut);margin:0 0 12px">本測驗為<b>個人作答</b>（不記姓名，只記班級與座號）。交卷後成績自動上傳教師大螢幕，並立即顯示每題正解與解析。</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="qCls">班級</label>
+          <select id="qCls">
+            ${classes.map(c => `<option value="${esc(c)}"${!isCustomCls && savedCls === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}
+            <option value="__custom__"${isCustomCls ? ' selected' : ''}>✏️ 手動輸入班級</option>
+          </select>
+          <input id="qClsCustom" class="custom${isCustomCls ? ' show' : ''}" type="text" maxlength="20" placeholder="請輸入班級（例如：汽車303）" value="${isCustomCls ? esc(savedCls) : ''}">
+        </div>
+        <div class="field">
+          <label for="qSeat">個人座號</label>
+          <select id="qSeat">
+            <option value="">— 請選擇座號 —</option>
+            ${Array.from({ length: MAX_SEAT }, (_, i) => i + 1).map(n => `<option value="${n}"${!isCustomSeat && +savedSeat === n ? ' selected' : ''}>${n} 號</option>`).join('')}
+            <option value="__custom__"${isCustomSeat ? ' selected' : ''}>✏️ 手動輸入座號</option>
+          </select>
+          <input id="qSeatCustom" class="custom${isCustomSeat ? ' show' : ''}" type="number" min="1" max="99" placeholder="請輸入座號（1～99）" value="${isCustomSeat ? esc(savedSeat) : ''}">
+        </div>
+      </div>
+      <div id="startErr" class="err-msg"></div>
+      <button id="btnStart" class="btn pri big">▶ 開始測驗</button>
+      <div id="liveWait" class="live-wait"></div>
+    </div>`;
+
+    $('#qCls').onchange = () => {
+      const show = $('#qCls').value === '__custom__';
+      $('#qClsCustom').classList.toggle('show', show);
+      if (show) $('#qClsCustom').focus();
+    };
+    $('#qSeat').onchange = () => {
+      const show = $('#qSeat').value === '__custom__';
+      $('#qSeatCustom').classList.toggle('show', show);
+      if (show) $('#qSeatCustom').focus();
+    };
+    $('#btnStart').onclick = () => {
+      const cls = ($('#qCls').value === '__custom__' ? $('#qClsCustom').value : $('#qCls').value).trim();
+      const seatRaw = ($('#qSeat').value === '__custom__' ? $('#qSeatCustom').value : $('#qSeat').value).trim();
+      const seat = parseInt(seatRaw, 10);
+      const err = $('#startErr');
+      if (!cls) { err.textContent = '請選擇或輸入班級。'; err.classList.add('show'); return; }
+      if (!seat || seat < 1 || seat > 99) { err.textContent = '請選擇或輸入正確的個人座號（1～99）。'; err.classList.add('show'); return; }
+      err.classList.remove('show');
+      try { localStorage.setItem('ac_quiz_cls', cls); localStorage.setItem('ac_quiz_seat', String(seat)); } catch (e) { }
+      state.cls = cls; state.seat = seat;
+      startQuiz();
+    };
+
+    if (window.Score && Score.watchLive) {
+      Score.watchLive(cfg.code, d => {
+        state.liveState = d;
+        const box = $('#liveWait');
+        if (!box) return;
+        if (d && d.state === 'ready') {
+          box.textContent = `🔔 老師已開啟全班同步測驗（準備中${d.cls ? '：' + d.cls : ''}），請先選好班級與座號等待開始！`;
+          box.classList.add('show');
+        } else if (d && d.state === 'go') {
+          box.textContent = '🚀 全班同步測驗已開始！請按上方「開始測驗」。';
+          box.classList.add('show');
+        } else {
+          box.classList.remove('show');
+        }
+      });
+    }
+  }
+
+  function startQuiz() {
+    state.submitted = false;
+    state.answers = {};
+    // 保留原題目順序（或依設定洗牌），選項預設洗牌讓鄰座順序不同
+    const base = cfg.questions.map((q, idx) => {
+      const pts = q.pts || 10;
+      const optList = q.o.map((text, oi) => ({ text, isAns: oi === q.a }));
+      const opts = q.noShuffle ? optList : shuffle(optList);
+      return {
+        idx,
+        tag: q.tag || `Q${idx + 1}`,
+        q: q.q,
+        svg: q.svg || '',
+        exp: q.exp || '',
+        pts,
+        opts
+      };
+    });
+    state.items = cfg.shuffleQuestions ? shuffle(base) : base;
+    state.startAt = Date.now();
+    state.elapsed = 0;
+    if (state.timer) clearInterval(state.timer);
+    renderQuiz();
+    state.timer = setInterval(() => {
+      state.elapsed = Math.floor((Date.now() - state.startAt) / 1000);
+      const t = $('#qTimer');
+      if (t) t.textContent = '⏱ ' + fmt(state.elapsed);
+    }, 500);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderQuiz() {
+    const n = state.items.length;
+    $('#view').innerHTML = `
+      <div class="topbar">
+        <div class="top-info">
+          <span class="who-badge">${esc(state.cls)} ${state.seat} 號</span>
+          <span id="qProg">已答 0 / ${n} 題</span>
+          <span id="qTimer" class="timer">⏱ 0:00</span>
+        </div>
+        <div class="pbar"><i id="qBar"></i></div>
+        <div class="navgrid" id="qNav">
+          ${state.items.map((_, i) => `<button type="button" class="navdot" data-jump="${i}">${i + 1}</button>`).join('')}
+        </div>
+      </div>
+      <div id="qList">
+        ${state.items.map((it, i) => `
+          <div class="qcard" id="qc_${i}">
+            <div class="qhead">
+              <span class="qnum">第 ${i + 1} 題</span>
+              <span class="qpts">${it.pts} 分</span>
+            </div>
+            <p class="qtext">${esc(it.q)}</p>
+            ${it.svg ? `<div class="qsvg">${it.svg}</div>` : ''}
+            <div class="opts">
+              ${it.opts.map((o, oi) => `
+                <button type="button" class="opt" data-q="${i}" data-o="${oi}">
+                  <span class="lbl">${LETTERS[oi]}</span>
+                  <span>${esc(o.text)}</span>
+                </button>`).join('')}
+            </div>
+          </div>`).join('')}
+      </div>
+      <div id="subErr" class="err-msg"></div>
+      <div class="card" style="text-align:center">
+        <p style="color:var(--mut);margin:0 0 12px">確認所有題目都已作答後，按下交卷即可立即算分與查看解析。</p>
+        <button id="btnSubmit" class="btn ok big">📮 交卷算分</button>
+      </div>`;
+
+    $('#qNav').onclick = e => {
+      const b = e.target.closest('[data-jump]');
+      if (!b) return;
+      const el = $(`#qc_${b.dataset.jump}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    $('#qList').onclick = e => {
+      const b = e.target.closest('.opt');
+      if (!b || state.submitted) return;
+      const qi = +b.dataset.q, oi = +b.dataset.o;
+      state.answers[qi] = oi;
+      const card = $(`#qc_${qi}`);
+      card.classList.remove('unanswered');
+      card.querySelectorAll('.opt').forEach((el, idx) => el.classList.toggle('sel', idx === oi));
+      const dot = $(`.navdot[data-jump="${qi}"]`);
+      if (dot) { dot.classList.add('ans'); dot.classList.remove('miss'); }
+      updateProgress();
+    };
+
+    $('#btnSubmit').onclick = handleSubmit;
+  }
+
+  function updateProgress() {
+    const n = state.items.length, done = Object.keys(state.answers).length;
+    $('#qProg').textContent = `已答 ${done} / ${n} 題`;
+    $('#qBar').style.width = Math.round(done / n * 100) + '%';
+    if (done === n) $('#subErr').classList.remove('show');
+  }
+
+  function handleSubmit() {
+    const missing = [];
+    state.items.forEach((_, i) => {
+      const miss = state.answers[i] === undefined;
+      $(`#qc_${i}`).classList.toggle('unanswered', miss);
+      const dot = $(`.navdot[data-jump="${i}"]`);
+      if (dot) dot.classList.toggle('miss', miss);
+      if (miss) missing.push(i + 1);
+    });
+    if (missing.length) {
+      const err = $('#subErr');
+      err.textContent = `還有 ${missing.length} 題尚未作答（第 ${missing.join('、')} 題），請先全部完成再交卷！`;
+      err.classList.add('show');
+      $(`#qc_${missing[0] - 1}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (!confirm('確定要交卷嗎？交卷後將立即算分並上傳成績。')) return;
+    finishQuiz();
+  }
+
+  function finishQuiz() {
+    state.submitted = true;
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+    state.elapsed = Math.max(1, Math.floor((Date.now() - state.startAt) / 1000));
+
+    let score = 0, total = 0, rightCnt = 0;
+    const detail = [];
+    state.items.forEach((it, i) => {
+      const pick = state.answers[i];
+      const ok = !!(it.opts[pick] && it.opts[pick].isAns);
+      total += it.pts;
+      if (ok) { score += it.pts; rightCnt++; }
+      detail.push({ round: it.tag, got: ok ? 1 : 0, of: 1 });
+    });
+    const pct = total ? Math.round(score / total * 100) : 0;
+    // Firestore engine_scores 規則限制 grp <= 30；座號超過 30 時編碼於 cls（如 汽車301#50），由教師大螢幕自動還原
+    const wireCls = state.seat > 30 ? `${state.cls.slice(0, 16)}#${state.seat}` : state.cls;
+    const wireGrp = state.seat > 30 ? 1 : state.seat;
+    const rec = {
+      lesson: cfg.code,
+      title: cfg.title,
+      cls: wireCls,
+      grp: wireGrp,
+      score,
+      total,
+      pct,
+      sec: state.elapsed,
+      detail,
+      at: new Date().toISOString()
+    };
+    state.lastRec = rec;
+    renderResult(rec, rightCnt);
+    uploadScore(rec);
+  }
+
+  function uploadScore(rec) {
+    const box = $('#uploadStatus');
+    if (!window.Score || !Score.submit) {
+      if (box) box.innerHTML = '⚠️ 離線模式（成績已暫存本機）';
+      return;
+    }
+    if (box) box.innerHTML = '⏳ 正在上傳成績至教師大螢幕…';
+    Score.submit(rec).then(r => {
+      if (!box) return;
+      if (r && r.ok) {
+        box.innerHTML = '✅ <b>成績已上傳至教師大螢幕！</b>';
+      } else {
+        box.innerHTML = `⚠️ 成績上傳失敗（${esc((r && r.err) || '網路異常')}） <button type="button" class="btn" id="btnRetry" style="padding:4px 10px;font-size:14px">重試上傳</button>`;
+        const rb = $('#btnRetry');
+        if (rb) rb.onclick = () => uploadScore(rec);
+      }
+    });
+  }
+
+  function renderResult(rec, rightCnt) {
+    const n = state.items.length, wrongCnt = n - rightCnt, passed = rec.pct >= PASS;
+    $('#view').innerHTML = `
+      <div class="card score-hero">
+        <div style="color:var(--mut);font-size:16px">${esc(state.cls)} <b>${state.seat} 號</b>｜${esc(cfg.title)}</div>
+        <div class="score-num">${rec.score} <span style="font-size:24px;color:var(--mut)">/ ${rec.total} 分</span></div>
+        <div class="score-sub">答對 <b>${rightCnt}</b> / ${n} 題（正確率 ${rec.pct}%）　｜　用時 ${fmt(rec.sec)}</div>
+        <div><span class="badge ${passed ? 'pass' : 'fail'}">${passed ? '🎉 測驗通過' : `💪 未達 ${PASS} 分，建議看解析後再練一次`}</span></div>
+        <div class="upload-box" id="uploadStatus">⏳ 準備上傳成績…</div>
+        <div class="act-row">
+          <button type="button" class="btn pri" id="btnAgain">🔄 重新測驗</button>
+          <a class="btn" href="index.html">🏠 回課程首頁</a>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <button type="button" class="btn on" id="fAll">顯示全部（${n}）</button>
+        <button type="button" class="btn" id="fWrong">只看錯題（${wrongCnt}）</button>
+      </div>
+      <div id="revList">
+        ${state.items.map((it, i) => {
+          const pick = state.answers[i];
+          const ok = !!(it.opts[pick] && it.opts[pick].isAns);
+          return `<div class="qcard ${ok ? 'res-ok' : 'res-bad'}" data-ok="${ok ? '1' : '0'}">
+            <div class="qhead">
+              <span class="qnum" style="background:${ok ? 'var(--ok)' : 'var(--bad)'};color:${ok ? '#002010' : '#fff'}">${ok ? '✓' : '✗'} 第 ${i + 1} 題</span>
+              <span class="qpts">${ok ? '+' + it.pts : '0'} / ${it.pts} 分</span>
+            </div>
+            <p class="qtext">${esc(it.q)}</p>
+            ${it.svg ? `<div class="qsvg">${it.svg}</div>` : ''}
+            <div class="opts">
+              ${it.opts.map((o, oi) => {
+                const isPick = oi === pick;
+                const cls = o.isAns ? 'right' : (isPick ? 'wrong' : '');
+                const mark = o.isAns ? (isPick ? '✅ 你的答案（正確）' : '✅ 正確答案') : (isPick ? '❌ 你的答案' : '');
+                return `<div class="opt ${cls}">
+                  <span class="lbl">${LETTERS[oi]}</span>
+                  <span>${esc(o.text)}</span>
+                  ${mark ? `<span class="mark">${mark}</span>` : ''}
+                </div>`;
+              }).join('')}
+            </div>
+            ${it.exp ? `<div class="exp"><b>💡 解析：</b>${esc(it.exp)}</div>` : ''}
+          </div>`;
+        }).join('')}
+      </div>`;
+
+    $('#fAll').onclick = () => {
+      $('#fAll').classList.add('on'); $('#fWrong').classList.remove('on');
+      document.querySelectorAll('#revList .qcard').forEach(el => el.classList.remove('hide'));
+    };
+    $('#fWrong').onclick = () => {
+      $('#fWrong').classList.add('on'); $('#fAll').classList.remove('on');
+      document.querySelectorAll('#revList .qcard').forEach(el => el.classList.toggle('hide', el.dataset.ok === '1'));
+    };
+    $('#btnAgain').onclick = () => renderStart();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  buildShell();
+  renderStart();
+}
+
+// 第 7 次隨堂測驗：斜板式壓縮機分解組合（AC-Q7，對應 V9、S7）
+const Q7 = {
+  code: 'AC-Q7',
+  badge: '第 7 次隨堂測驗',
+  title: '斜板式壓縮機分解組合',
+  sub: '對應範圍：課本第 4 章 4-2（p85–92）｜動畫 V9',
+  pass: 60,
+  questions: [
+    {
+      tag: 'Q1 雙向活塞泵送次數',
+      q: '一只 5 缸雙向活塞的斜板式壓縮機，驅動軸旋轉一圈會產生幾次的冷媒泵送？（對照下圖）',
+      svg: QFIG.swashPump(),
+      o: ['10 次', '5 次', '2.5 次', '1 次'],
+      a: 0,
+      exp: '課本學後評量第 5 題：雙向活塞每轉 1 圈會在前、後汽缸各自完成 1 次泵送，因此 5 缸 × 2 ＝ 10 次。'
+    },
+    {
+      tag: 'Q2 簧片閥構造與背板',
+      q: '關於壓縮機內部的「簧片閥（Reed Valve）」（對照下圖），下列敘述何者正確？',
+      svg: QFIG.reedValve(),
+      o: [
+        '固定在閥板上由彈簧鋼製成的單向閥瓣，開啟行程受背板限制',
+        '由橡膠製成的雙向閥門，不須任何背板限位',
+        '前後簧片閥板總成完全相同，組裝時可以任意互換',
+        '若組裝時不慎折彎，用鉗子夾平後可繼續裝回使用'
+      ],
+      a: 0,
+      exp: '課本 p86、90：簧片閥為彈簧鋼單向閥瓣，開啟行程受背板限制；前後簧片閥板不可互換，且折彎或疲乏必換新以免密閉不良。'
+    },
+    {
+      tag: 'Q3 端蓋螺栓拆裝原則',
+      q: '拆卸或安裝壓縮機前後端蓋等平面加工裝配之固定螺栓（帽）時，正確的做法為何？',
+      o: [
+        '以交叉對稱方式，分 2～3 次平均鬆開或鎖緊至規範扭力',
+        '從同一側依序一次鬆到底或直接一次鎖死',
+        '不需扭力扳手，用氣動扳手打到最緊最不會漏',
+        '先拆下其中半邊螺栓再直接用鐵鎚敲開端蓋'
+      ],
+      a: 0,
+      exp: '課本 p87、91：平面加工端蓋須採交叉對稱方式分 2～3 次鬆開或鎖緊，避免內部應力不均造成端蓋變形而洩漏。'
+    },
+    {
+      tag: 'Q4 取出活塞組防散落技巧',
+      q: '自汽缸體取出斜板軸與雙向活塞組前，課本建議先做好哪些防呆準備？',
+      o: [
+        '用油性筆於汽缸外殼與各活塞做配合記號，並用彈性束帶固定活塞組、下方以乾淨零件盆盛接',
+        '不需做記號，全部拆下來混在一起清洗即可',
+        '直接用鋼絲捆緊活塞表面再硬拔出來',
+        '把冷凍油留在缸內當緩衝，拆完再倒掉'
+      ],
+      a: 0,
+      exp: '課本 p89：拆前先排油，取出斜板活塞組前用油性筆做配合記號並以彈性束帶固定防散開，下方放乾淨零件盆並依序擺放。'
+    },
+    {
+      tag: 'Q5 零件清洗與吹乾禁忌',
+      q: '有關冷媒壓縮機分解後內部零件清洗及檢查工作，下列敘述何者「不正確」？',
+      o: [
+        '零件清洗後應使用一般壓縮空氣直接吹乾',
+        '應注意使用相容清潔溶劑與軟質毛刷清洗',
+        '不可使用鋼刷刷洗零件及易燃溶劑',
+        '驅動斜板軸、活塞或汽缸體異常時，只能成套件更換'
+      ],
+      a: 0,
+      exp: '課本學後評量第 4 題：一般壓縮空氣含有水分與雜質，嚴禁使用！須用氮氣或經乾燥處理不含水分的壓縮空氣吹乾並戴護目鏡。'
+    },
+    {
+      tag: 'Q6 氧化與膠質處理',
+      q: '檢查斜板軸或接合面時，若發現表面有輕微氧化或膠質附著，課本建議使用何種工具磨除？',
+      o: ['#600 砂紙', '粗鋼刷', '#40 粗砂輪機', '一字起子用力刮除'],
+      a: 0,
+      exp: '課本 p90：若斜板軸或組合面有氧化或膠質附著，可使用細緻的 #600 砂紙輕輕將表面物質磨除，禁止使用鋼刷。'
+    },
+    {
+      tag: 'Q7 必換新消耗品 vs 軸承',
+      q: '有關分解組合冷媒壓縮機之零件更換規定，下列敘述何者「不正確」？',
+      o: [
+        '所有軸承一律必須換新',
+        '所有 O 形環密封材料應換新',
+        '所有卡環應換新',
+        '所有軸封應換新'
+      ],
+      a: 0,
+      exp: '課本學後評量第 8 題：卡環、軸封、墊片及 O 形環屬必換新消耗品；軸承則是檢查無磨損、異音與過熱變色即可續用，不必全部強制換新。'
+    },
+    {
+      tag: 'Q8 軸封保護器功用',
+      q: '組合斜板式壓縮機前端蓋前，如圖必須先在動力輸入軸前端套上並潤滑「軸封保護器」，主要目的為何？',
+      svg: QFIG.shaftSealProtector(),
+      o: [
+        '完全蓋住輸入軸銳利齒槽，避免組合時刮傷全新軸封',
+        '用來增加軸承的預壓緊度',
+        '用來固定前後端蓋的定位銷',
+        '用來測量壓縮機的排氣量'
+      ],
+      a: 0,
+      exp: '課本 p91：輸入軸前端齒槽邊緣銳利，組裝前端蓋前必先套上並潤滑軸封保護器，保護全新軸封唇口不被刮傷漏媒。'
+    },
+    {
+      tag: 'Q9 簧片閥折彎實務診斷',
+      q: '若組裝壓縮機時不慎將吸入側簧片閥折彎，未換新僅勉強整平後裝回上車，最可能產生什麼異常現象？',
+      o: [
+        '汽缸密閉不良、高壓冷媒漏回低壓側，造成冷媒吞吐量下降、高壓偏低、低壓偏高且冷氣不冷',
+        '冷媒排氣壓力大幅升高、冷氣變得太冷結冰',
+        '壓縮機完全不受影響，運轉與新品相同',
+        '只會讓引擎怠速升高，冷房效果完全正常'
+      ],
+      a: 0,
+      exp: '課本學後評量實務應用第 1 題：折彎整平後的簧片閥無法完全貼合閥板，壓縮行程冷媒漏回低壓側，導致壓縮效率驟降與高低壓差不足。'
+    },
+    {
+      tag: 'Q10 完工手轉與大修密封測試',
+      q: '壓縮機組合鎖緊端蓋並取下軸封保護器後，後續檢查與大修測試的正確步驟為何？',
+      o: [
+        '以手透過離合器轂轉動輸入軸確認滑順無卡滯 → 依規範填加冷凍油並轉軸 → 進行真空與壓力測試靜置確認密封',
+        '直接裝上車發動拉高轉速 4000 rpm 測試',
+        '不須填加冷凍油，直接鎖緊進出封塞即可',
+        '只做外觀目視即可，不需手轉輸入軸或測漏'
+      ],
+      a: 0,
+      exp: '課本 p88、92、117：組合後須手轉輸入軸確認滑順有適當阻力無卡滯，依規範填冷凍油並轉軸分布均勻，大修後須執行真空與壓力密封測試。'
+    }
+  ]
+};
+
+QuizApp(Q7);
+</script></body></html>
