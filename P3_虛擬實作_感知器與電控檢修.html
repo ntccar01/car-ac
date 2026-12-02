@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>虛擬實作檢定 P3｜感知器電錶單件檢查與控制面板無損拆裝</title>
+<style>
+:root{--bg:#0a1120;--panel:#121c30;--panel2:#18243d;--line:#2a3a5c;--ink:#e6ecf5;--mut:#9fb0cf;--acc:#ffb020;--acc2:#38c6ff;--ok:#3ad07a;--bad:#ff5d5d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line)}
+header h1{font-size:20px;margin:0}header .tag{background:var(--acc);color:#1a1200;font-weight:700;border-radius:8px;padding:2px 10px}
+header a{color:var(--acc2);margin-left:auto}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;padding:12px 16px}
+@media(max-width:980px){.main{grid-template-columns:1fr}}
+.stage{position:relative;background:#0d1526;border:1px solid var(--line);border-radius:14px;overflow:hidden;align-self:start}
+svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
+.side{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:16px;color:var(--acc)}
+.stat{display:flex;gap:10px;flex-wrap:wrap;font-size:15px}.stat b{font-size:20px}
+.steps{margin:0;padding-left:22px;font-size:14px;line-height:1.55;max-height:310px;overflow:auto}.steps li.done{color:var(--ok)}.steps li.now{color:var(--acc);font-weight:700}
+.log{font-size:13px;line-height:1.5;max-height:175px;overflow:auto;color:var(--mut)}.log .m{color:var(--bad);font-weight:700}.log .d{color:#ffb86b}.log .g{color:var(--ok)}
+button{font:inherit;font-size:15px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:7px 12px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#1a1200;font-weight:700}button:disabled{opacity:.45;cursor:default}
+select,input{font:inherit;font-size:14px;padding:5px 7px;border-radius:8px;border:1px solid var(--line);background:#0d1526;color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+#menu{position:absolute;display:none;z-index:5;background:#0b1424f4;border:2px solid var(--acc);border-radius:12px;padding:8px;min-width:240px;max-width:340px;box-shadow:0 8px 30px #000a}
+#menu .t{font-size:13px;color:var(--mut);margin:0 4px 6px}#menu button{display:block;width:100%;text-align:left;margin:4px 0;font-size:14.5px;line-height:1.4}
+#alert{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#000a;z-index:8}
+#alert .box{background:var(--panel);border:3px solid var(--bad);border-radius:16px;padding:20px 24px;max-width:560px;text-align:center}
+#alert h2{margin:0 0 8px;color:var(--bad)}#alert p{font-size:17px;line-height:1.6}
+.result{font-size:15px;line-height:1.6}.result table{width:100%;border-collapse:collapse;font-size:14px}.result td{border-bottom:1px solid var(--line);padding:4px 6px}
+.pass{color:var(--ok);font-size:26px;font-weight:800}.fail{color:var(--bad);font-size:26px;font-weight:800}
+.cert{border:3px double var(--ok);border-radius:12px;padding:10px;margin-top:8px;text-align:center}
+.hint{font-size:13px;color:var(--mut)}
+.steps .why{font-weight:400;color:#ffd23f;font-size:13px;margin:2px 0 4px}.steps li.wk{margin-bottom:6px}.steps li.blink{background:#ffb02033;border-radius:6px}
+</style></head><body>
+<script src="firebase-config.js"></script><script src="score.js"></script>
+<header><span class="tag">虛擬實作 P3</span><h1>感知器電錶單件檢查 ＆ 控制面板無損拆裝</h1><span class="hint">通過「檢定模式」取得電系實車操作資格（課本 5-3、5-5）</span><a href="index.html">← 課程首頁</a></header>
+<div class="main">
+  <div class="stage"><svg id="sv" viewBox="0 0 1000 620"></svg><div id="menu"></div>
+    <div id="alert"><div class="box"><h2 id="aT"></h2><p id="aP"></p><button class="pri" id="aB">知道了</button></div></div></div>
+  <div class="side">
+    <div class="card" id="setup"></div>
+    <div class="card"><div class="stat"><span>模式：<b id="sMode">—</b></span><span>⏱ <b id="sTime">0:00</b></span><span>分數 <b id="sScore">100</b></span></div>
+      <div class="row hint" id="sPpe"></div>
+      <div class="row"><button id="hintB" style="display:none">💡 提示</button></div><div id="hintMsg" style="color:#ffd23f;font-size:14.5px;font-weight:700"></div></div>
+
+    <div class="card" id="ntcRecCard" style="display:none"><h3>📝 紀錄①：NTC 溫度感知器</h3>
+      <div class="row">室溫（<span id="lblAmb">20</span>℃）<input id="rNtc1" type="number" step="0.01" style="width:84px"> kΩ</div>
+      <div class="row">溫水（50℃）<input id="rNtc2" type="number" step="0.01" style="width:84px"> kΩ</div>
+      <div class="row"><select id="rNtcJ" style="width:100%">
+        <option value="">判定結果…</option>
+        <option value="good">良品：符合標準且升溫電阻下降</option>
+        <option value="bad">不良品：電阻異常或加溫無變化（換新品）</option>
+      </select></div>
+      <div class="row"><button class="pri" id="bNtcGo">送出 NTC 紀錄</button><span class="hint" id="mNtc"></span></div></div>
+
+    <div class="card" id="sunRecCard" style="display:none"><h3>📝 紀錄②：陽光負荷感知器</h3>
+      <div class="row">室內遮光 <input id="rSun1" type="number" step="0.01" style="width:84px"> V</div>
+      <div class="row">照明燈近照 <input id="rSun2" type="number" step="0.01" style="width:84px"> V</div>
+      <div class="row"><select id="rSunJ" style="width:100%">
+        <option value="">判定結果…</option>
+        <option value="good">良品：強光照射時輸出電壓明顯降低</option>
+        <option value="bad">不良品：照光電壓無變化或異常（換新品）</option>
+      </select></div>
+      <div class="row"><button class="pri" id="bSunGo">送出陽光紀錄</button><span class="hint" id="mSun"></span></div></div>
+
+    <div class="card" id="stepCard"><h3 id="stepTitle">📋 工作單</h3><ol class="steps" id="steps"></ol></div>
+    <div class="card"><h3>操作紀錄</h3><div class="log" id="log"></div></div>
+  </div>
+</div>
+<script>
+/* ===== P3 虛擬實作檢定：溫度／陽光感知器電錶單件檢查 ＆ 控制面板・ECU 無損拆裝（課本 5-3、5-5，p128–146） ===== */
+function ntcKOhm(tempC) {
+  return 2.5 * Math.exp(3850 * (1 / (tempC + 273.15) - 1 / 293.15));
+}
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const LIMIT = 600, PASS = 80, HINT_MAX = 3, HINT_PASS = 2, IDLE = 45;
+const MODE = { guide: '練習 1：導引', mock: '練習 2：工作單', exam: '檢定' };
+
+/* ===== 評分規準（對齊第 12 次紙本實作檢核表） ===== */
+const MAJOR = {
+  keyOnPlug: '未關閉點火開關 OFF 即拔插接頭，或拆裝空調控制面板／控制單元前未先拆除電瓶負極線',
+  rawProbe: '未使用適當「電路端子測試線」，直接以粗電錶探棒硬插接頭母端子（撐壞端子造成接觸不良）',
+  ohmLive: '數位電錶在「Ω 歐姆檔」狀態下量測已通電（KEY ON）電路，有燒毀電錶風險',
+  pryHard: '未使用專用飾板拆卸工具，拿金屬一字起子硬撬中控塑膠飾板刮傷儀錶板',
+  faceDown: '拆下之中央飾板與控制面板「表面朝下」放置或與工具堆疊刮傷表面',
+  time: '超過檢定時間（10 分鐘）未完成',
+};
+const DED = {
+  acOff: ['關閉電門前未先關閉空調 A/C 開關', 5],
+  keyBeforeBat: ['拆電瓶負極線前未先關閉點火開關 OFF', 5],
+  noTape: ['拆卸中央飾板前未在接觸支撐邊緣預貼保護膠帶', 10],
+  pullOrder: ['中央飾板拉開順序錯誤（應先微拉開上方，再拉開下方）', 5],
+  noHeatCheck: ['NTC 溫度感知器未完成室溫與 50℃ 加溫對照量測即送出紀錄', 5],
+  ntcRecErr: ['NTC 溫度感知器電阻讀數或良否判定錯誤', 10],
+  noHose: ['安裝控制面板時漏接車廂溫度感知器背後的「吸氣裝置導管」', 10],
+  batEarly: ['尚未裝回控制面板與線束即提前接回電瓶負極通電', 5],
+  tapeLeft: ['飾板裝回後未撕除保護膠帶並清潔表面污漬', 5],
+  noLampCheck: ['陽光負荷感知器未以工作照明燈近距離照射確認電壓變化', 5],
+  sunRecErr: ['陽光負荷感知器電壓讀數或良否判定錯誤', 10],
+  obdFake: ['於診斷儀誤選非規範操作「設定空調系統效能」（課本 p158 第 9 題）', 5],
+  noObdData: ['完工未使用診斷儀檢查感知器數值合理性', 5],
+  noClearDtc: ['完工未使用診斷儀讀取並消除系統舊有故障碼', 10],
+  noInit: ['完工未執行空調控制單元「初始化參數設定」', 10],
+  notNtcRec: ['未完成 NTC 溫度感知器檢測紀錄', 10],
+  notSunRec: ['未完成陽光負荷感知器檢測紀錄', 10],
+  notReinst: ['完成作業時中央飾板與控制面板尚未裝回', 15],
+  dmmEnd: ['完成作業時數位電錶未轉回 OFF 關閉電源', 5],
+  keyEnd: ['完成作業時點火開關未關閉至 OFF', 5],
+  hint: ['使用提示卡', 5],
+};
+const CAT = {
+  斷電與拆裝防護: ['acOff', 'keyBeforeBat', 'noTape', 'pullOrder', 'noHose', 'batEarly', 'tapeLeft', 'notReinst'],
+  電錶操作與完工診斷: ['noHeatCheck', 'noLampCheck', 'obdFake', 'noObdData', 'noClearDtc', 'noInit', 'dmmEnd', 'keyEnd'],
+  數據紀錄與良否判讀: ['ntcRecErr', 'sunRecErr', 'notNtcRec', 'notSunRec'],
+  提示: ['hint'],
+};
+
+const STEPS = [
+  ['off', '關閉空調 A/C，並將點火開關切至 KEY OFF'],
+  ['batOff', '拆下 12V 電瓶負極線並絕緣隔離'],
+  ['leads', '為多功能數位電錶接上專用「電路端子測試線」'],
+  ['tape', '於中控台中央飾板周邊接觸支撐面預貼「保護膠帶」'],
+  ['trimOff', '以專用塑膠飾板工具拆開中央飾板（先微拉上方、再拉下方）'],
+  ['padUp', '將拆下之飾板與面板移至軟布墊「正面朝上」單獨放置'],
+  ['ntcOhm', '電錶轉至 Ω 電阻檔，量測 NTC 室溫電阻與 50℃ 加溫電阻變化'],
+  ['ntcRec', '於右側填寫並送出「紀錄①：NTC 溫度感知器」'],
+  ['reinst', '連接線束與吸氣導管、均勻壓回中央飾板，並撕除保護膠帶'],
+  ['powerOn', '接回電瓶負極線，並將點火開關開啟至 KEY ON'],
+  ['sunVolt', '電錶先轉至 DCV 電壓檔，量測陽光感知器遮光與「照明燈近照」電壓'],
+  ['sunRec', '於右側填寫並送出「紀錄②：陽光負荷感知器」'],
+  ['obdAll', '操作 OBD 診斷儀：查感知器數值 → 消舊故障碼 → 執行初始化設定'],
+  ['wrapUp', '電錶轉回 OFF、關閉點火開關 KEY OFF，按「完成作業 ✔」'],
+];
+
+const WORK = [
+  { t: '一、斷電準備與工具選配', d: '關空調與電門、拆電瓶負極線、電錶安裝端子測試線', k: ['off', 'batOff', 'leads'] },
+  { t: '二、中央飾板與面板無損拆卸', d: '預貼保護膠帶、專用工具拆卸、軟布墊正面朝上放置', k: ['tape', 'trimOff', 'padUp'] },
+  { t: '三、NTC 離車電阻檢測與面板復原', d: 'Ω 檔室溫／加溫量測紀錄 → 接線與吸氣管壓回飾板、撕膠帶', k: ['ntcOhm', 'ntcRec', 'reinst'] },
+  { t: '四、通電測陽光電壓與診斷儀初始化', d: '接回負極開 KEY ON → DCV 檔照光測電壓紀錄 → 診斷儀三步驟 → 關錶關電門完工', k: ['powerOn', 'sunVolt', 'sunRec', 'obdAll', 'wrapUp'] },
+];
+
+const WHY = {
+  off: '拆裝電系接頭前先關 A/C 與點火開關 OFF，防止突波電流損壞電子元件或記錄異常故障碼。',
+  batOff: '課本 5-5 規範：拆裝空調控制單元（ECU）與面板總成前，必須先拆除電瓶負極線確保完全斷電。',
+  leads: '汽車接頭母端子極細，必須搭配適當「電路端子測試線」，嚴禁拿粗探棒硬插以免端子鬆弛接觸不良。',
+  tape: '塑膠飾板撬動支撐處容易留壓痕，先預貼保護膠帶可保護儀錶板表面無刮傷。',
+  trimOff: '依課本 p143：使用專用塑膠飾板拆卸工具，先將中央飾板上方微往後拉脫開卡榫，再拉開下方。',
+  padUp: '拆下的飾板與面板須放在柔軟布墊上並維持「正面朝上」單獨放置，嚴禁表面朝下或與工具堆疊！',
+  ntcOhm: 'NTC 負溫度係數熱敏電阻（20℃ 約 2.50 kΩ）：溫度愈高、電阻愈小，必須同時驗證室溫基準與加溫下降趨勢。',
+  ntcRec: '對照手冊曲線填寫室溫與 50℃ 電阻值並判定良否（若為不良品系統將自動換裝新品）。',
+  reinst: '仍在斷電安全狀態下，接妥線束與車廂感知器「吸氣導管」、對準卡榫壓回飾板，並記得撕除保護膠帶。',
+  powerOn: '陽光負荷感知器輸出 0～5V 電壓訊號且診斷儀需通訊，須先鎖回電瓶負極並開至 KEY ON。',
+  sunVolt: '切記先把電錶從 Ω 轉到「DCV 電壓檔」再測通電電路！陽光愈強輸出電壓愈低（拿工作照明燈近照應明顯下降）。',
+  sunRec: '填寫室內遮光與強光近照兩組電壓，確認符合「光強電壓低」特性並送出判定。',
+  obdAll: '課本 p144–145 完工三步驟：① 檢查感知器數值合理性 → ② 消除舊有故障碼 → ③ 執行控制單元初始化參數設定。',
+  wrapUp: '養成良好工場習慣：收工前將數位電錶轉回 OFF 省電、關閉點火開關 KEY OFF，再按「完成作業 ✔」。',
+};
+
+const HINT = {
+  off: '看看右上角駕駛座的空調與點火開關。',
+  batOff: '看看左上角的 12V 電瓶負極樁頭。',
+  leads: '看看上方工具架或右側數位電錶的「端子測試線」。',
+  tape: '拆飾板前，看看上方工具架的黃色保護膠帶（或直接點中央飾板）。',
+  trimOff: '點選左側中控台的「中央飾板與控制面板」進行拆卸。',
+  padUp: '手上拿著拆下的飾板，點左下角的「工作台軟布保護墊」。',
+  ntcOhm: '先把右側電錶轉到 Ω 檔，再點下方的「NTC 溫度感知器測試杯」（記得也要測 50℃ 加溫！）。',
+  ntcRec: '看電錶讀數，填寫右側「📝 紀錄①：NTC 溫度感知器」並送出。',
+  reinst: '點左下角軟布墊上的飾板裝回中控台，裝好後記得點飾板把黃色保護膠帶撕掉！',
+  powerOn: '先點左上角電瓶接回負極線，再點右上角開啟 KEY ON。',
+  sunVolt: '⚠️ 先把右側電錶轉到「DCV 電壓檔」！再點儀錶板上方的「陽光負荷感知器」，並開上方「工作照明燈」照射觀察。',
+  sunRec: '填寫右側「📝 紀錄②：陽光負荷感知器」並送出。',
+  obdAll: '點右下角的「💻 OBD 空調診斷儀」，把三項完工必要操作都執行完畢。',
+  wrapUp: '把電錶轉回 OFF、右上角點火開關轉回 KEY OFF，最後按右下角「完成作業 ✔」。',
+};
+
+let S = null, timer = null, who = { cls: store.get('act_cls'), grp: store.get('act_grp'), op: store.get('p3_op') || '1' };
+
+function fresh(mode) {
+  const amb = mode === 'guide' ? 20 : (Math.random() < 0.5 ? 20 : 25);
+  // 練習 1 固定為良品；練習 2 與檢定有機率抽到單顆感知器異常，考驗真實判讀能力
+  const faultRoll = mode === 'guide' ? 0 : Math.random();
+  const ntcFault = faultRoll > 0.72;                     // 約 28% 抽到 NTC 老化定值異常
+  const sunFault = !ntcFault && faultRoll > 0.48;        // 約 24% 抽到陽光感知器照光無反應
+  const goodAmbR = +ntcKOhm(amb).toFixed(2);             // 20℃->2.50, 25℃->2.01
+  const goodHotR = +ntcKOhm(50).toFixed(2);              // 50℃->0.74
+  S = {
+    mode, amb, t0: Date.now(), sec: 0, end: false,
+    ac: true, key: true, bat: true,
+    leads: false, dial: 'OFF', probe: null,              // dial: 'OFF' | 'OHM' | 'DCV'; probe: null | 'ntc' | 'sun'
+    taped: false, tapeRemoved: false,
+    panel: 'onDash', hoseOk: false,                      // 'onDash' | 'hand' | 'padUp' | 'installed'
+    ntcFault, sunFault,
+    ntcAmbVal: ntcFault ? 9.85 : goodAmbR,
+    ntcHotVal: ntcFault ? 9.82 : goodHotR,
+    sunDarkVal: sunFault ? 4.95 : 4.80,
+    sunLightVal: sunFault ? 4.94 : 1.65,
+    ntcHot: false, ntcReadAmb: false, ntcReadHot: false, ntcRec: null,
+    lamp: false, sunReadDark: false, sunReadLight: false, sunRec: null,
+    obd: { data: false, dtc: false, init: false },
+    ded: {}, major: null, majors: [], log: [], done: new Set(),
+    hints: 0, lastAct: Date.now(), nudged: false, flash: 0, hintMsg: ''
+  };
+  $('#lblAmb').textContent = amb;
+  $('#rNtc1').value = ''; $('#rNtc2').value = ''; $('#rNtcJ').value = ''; $('#mNtc').textContent = '';
+  $('#rSun1').value = ''; $('#rSun2').value = ''; $('#rSunJ').value = ''; $('#mSun').textContent = '';
+  clearInterval(timer); timer = setInterval(tick, 500);
+  log(`開始${MODE[mode]}。廠房室溫 ${amb}℃，目前點火開關 KEY ON、空調開啟中。`, 'g');
+  render();
+}
+
+function tick() {
+  if (!S || S.end) return;
+  S.sec = (Date.now() - S.t0) / 1000;
+  $('#sTime').textContent = fmt(S.sec);
+  if (S.mode === 'exam' && S.sec > LIMIT) major('time');
+  if (S.mode !== 'guide' && !S.nudged && Date.now() - S.lastAct > IDLE * 1000) {
+    S.nudged = true; S.flash = Date.now();
+    const w = curWork();
+    if (w >= 0) { log(`⏳ 停頓提醒：目前在工作單「${WORK[w].t}」。`, 'd'); render(); }
+  }
+  if (S.flash && Date.now() - S.flash < 4500) {
+    const el = document.querySelector('.wk.now');
+    if (el) el.classList.toggle('blink');
+  }
+}
+
+const curWork = () => WORK.findIndex(w => w.k.some(k => !S.done.has(k)));
+const nextStep = () => STEPS.find(([k]) => !S.done.has(k));
+function log(s, c = '') { S.log.unshift(`<div class="${c}">[${fmt(S.sec || 0)}] ${s}</div>`); }
+function ded(k) {
+  if (S.ded[k]) return;
+  S.ded[k] = DED[k][1];
+  log(`扣分 −${DED[k][1]}：${DED[k][0]}`, 'd');
+}
+function major(k, extra = '') {
+  if (S.end) return;
+  log(`重大缺失：${MAJOR[k]}${extra}`, 'm');
+  if (S.mode === 'exam') { S.major = k; finish(); }
+  else {
+    S.majors.push(k);
+    showAlert('⚠ 重大缺失', `${MAJOR[k]}${extra}<br><br>檢定模式中，這一項會<b>直接不及格</b>。<br>（練習模式可繼續完成操作）`);
+  }
+}
+const score = () => Math.max(0, 100 - Object.values(S.ded).reduce((a, b) => a + b, 0));
+
+function showAlert(t, p) { $('#aT').textContent = t; $('#aP').innerHTML = p; $('#alert').style.display = 'flex'; }
+$('#aB').onclick = () => { $('#alert').style.display = 'none'; };
+
+function menu(x, y, title, items) {
+  const m = $('#menu'), st = $('.stage').getBoundingClientRect(), sv = $('#sv').getBoundingClientRect(), k = sv.width / 1000;
+  m.innerHTML = `<div class="t">${title}</div>` + items.map((it, i) => `<button data-i="${i}">${it[0]}</button>`).join('') + '<button data-i="x">✕ 取消</button>';
+  m.style.display = 'block';
+  let L = x * k + 10, T = y * k + 10;
+  if (L + 280 > st.width) L = Math.max(6, st.width - 290);
+  if (T + m.offsetHeight > st.height) T = Math.max(6, st.height - m.offsetHeight - 8);
+  m.style.left = L + 'px'; m.style.top = T + 'px';
+  m.querySelectorAll('button').forEach(b => b.onclick = e => {
+    e.stopPropagation(); m.style.display = 'none';
+    if (b.dataset.i !== 'x') { items[+b.dataset.i][1](); after(); }
+  });
+}
+
+function updateReadFlags() {
+  if (!S) return;
+  // 若電錶在歐姆檔且探針正接在通電的陽光感知器上 → 重大缺失！
+  if (S.dial === 'OHM' && S.probe === 'sun' && S.bat && S.key) {
+    major('ohmLive', '（陽光負荷感知器已通電 5V，歐姆檔帶電量測！）');
+    return;
+  }
+  if (S.probe === 'ntc' && S.dial === 'OHM') {
+    if (S.ntcHot) S.ntcReadHot = true;
+    else S.ntcReadAmb = true;
+  }
+  if (S.probe === 'sun' && S.dial === 'DCV' && S.bat && S.key) {
+    if (S.lamp) S.sunReadLight = true;
+    else S.sunReadDark = true;
+  }
+}
+
+function dmmDisplay() {
+  if (!S || S.dial === 'OFF') return { txt: 'OFF', sub: '電錶電源關閉', col: '#64748b' };
+  if (S.dial === 'OHM') {
+    if (S.probe === 'ntc') {
+      const v = S.ntcHot ? S.ntcHotVal : S.ntcAmbVal;
+      return { txt: `${v.toFixed(2)} kΩ`, sub: `量測中：NTC（${S.ntcHot ? '溫水 50℃' : '室溫 ' + S.amb + '℃'}）`, col: '#3ad07a' };
+    }
+    if (S.probe === 'sun') {
+      return { txt: S.bat && S.key ? 'ERR !' : 'OL MΩ', sub: S.bat && S.key ? '⚠ 嚴禁帶電測歐姆！' : '陽光感知器應於 KEY ON 測電壓', col: '#ff5d5d' };
+    }
+    return { txt: 'OL .  kΩ', sub: '測試線懸空：請點「NTC 測試杯」接線', col: '#ffd166' };
+  }
+  // DCV
+  if (S.probe === 'sun') {
+    if (!S.bat || !S.key) return { txt: '0.00 V', sub: '尚未供電：需接電瓶負極且開 KEY ON', col: '#ffd166' };
+    const v = S.lamp ? S.sunLightVal : S.sunDarkVal;
+    return { txt: `${v.toFixed(2)} V`, sub: `量測中：陽光感知器（${S.lamp ? '照明燈強光近照' : '室內廠房低照度'}）`, col: '#38c6ff' };
+  }
+  if (S.probe === 'ntc') {
+    return { txt: '0.00 V', sub: '測試線在 NTC：請點陽光感知器換接', col: '#ffd166' };
+  }
+  return { txt: '--.-- V', sub: '測試線懸空：請點「陽光感知器」接線！', col: '#ffd166' };
+}
+
+function after() {
+  updateReadFlags();
+  checkSteps();
+  if (S.hintMsg && S.hintStep !== nextStep()?.[0]) S.hintMsg = '';
+  S.hintStep = nextStep()?.[0];
+  render();
+}
+
+function act(obj, x, y) {
+  if (!S || S.end) return;
+  S.lastAct = Date.now(); S.nudged = false; S.flash = 0;
+
+  // 手上拿著拆下的飾板與面板時，引導先放置到軟布墊
+  if (S.panel === 'hand' && obj !== 'pad') {
+    return menu(x, y, '手上正拿著拆下的中央飾板與控制面板', [
+      ['移至左下角「工作台軟布保護墊」正面朝上單獨放置', () => { S.panel = 'padUp'; log('飾板與控制面板已置於軟布墊（正面朝上、不堆疊）。', 'g'); }],
+      ['直接把面板「表面朝下」疊放在工具箱上', () => { S.panel = 'padUp'; major('faceDown'); }]
+    ]);
+  }
+
+  switch (obj) {
+    case 'acsw':
+      return menu(x, y, `空調 A/C 開關（目前：${S.ac ? 'ON' : 'OFF'}）`, [
+        [S.ac ? '關閉空調 A/C' : '開啟空調 A/C', () => { S.ac = !S.ac; log(`空調 A/C 切至 ${S.ac ? 'ON' : 'OFF'}。`, 'g'); }]
+      ]);
+
+    case 'key':
+      return menu(x, y, `點火開關（目前：${S.key ? 'KEY ON' : 'KEY OFF'}）`, [
+        [S.key ? '轉至 KEY OFF（關閉電門）' : '轉至 KEY ON（通電不起動）', () => {
+          if (S.key && S.ac) { ded('acOff'); S.ac = false; }
+          S.key = !S.key;
+          if (S.key && S.panel !== 'onDash' && S.panel !== 'installed') {
+            major('keyOnPlug', '（控制面板與線束尚未裝回即開啟電門通電）');
+          }
+          log(`點火開關切至 ${S.key ? 'KEY ON' : 'KEY OFF'}。`, 'g');
+        }]
+      ]);
+
+    case 'bat':
+      return menu(x, y, `12V 電瓶負極樁頭（目前：${S.bat ? '已連接' : '已拆下隔離'}）`, [
+        S.bat
+          ? ['用 10mm 扳手拆下電瓶負極線並絕緣隔離', () => {
+              if (S.key) ded('keyBeforeBat');
+              S.bat = false;
+              log('拆下電瓶負極線並絕緣隔離，全車斷電。', 'g');
+            }]
+          : ['接回電瓶負極線並鎖緊', () => {
+              if (S.panel !== 'installed' && S.panel !== 'onDash') ded('batEarly');
+              S.bat = true;
+              log('已接回並鎖緊 12V 電瓶負極線。', 'g');
+            }]
+      ]);
+
+    case 'leads':
+      return menu(x, y, `專用電路端子測試線（目前：${S.leads ? '已接上電錶' : '尚未安裝'}）`, [
+        S.leads
+          ? ['已安裝專用電路端子測試線（防撐壞接頭母端子）', () => {}]
+          : ['將「專用電路端子測試線」安裝至多功能數位電錶', () => { S.leads = true; log('電錶已安裝專用電路端子測試線。', 'g'); }]
+      ]);
+
+    case 'tapeRoll':
+      if (S.panel === 'onDash' && !S.taped) {
+        return menu(x, y, '黃色保護膠帶（課本 5-5 防刮傷規範）', [
+          ['詳閱手冊內卡榫位置，在中央飾板周邊接觸支撐面預貼保護膠帶', () => { S.taped = true; log('已於中央飾板周邊預貼保護膠帶。', 'g'); }]
+        ]);
+      }
+      if (S.panel === 'installed' && S.taped && !S.tapeRemoved) {
+        return menu(x, y, '殘留的保護膠帶', [
+          ['撕除保護膠帶並擦拭清潔飾板表面', () => { S.tapeRemoved = true; log('已撕除保護膠帶並清潔面板表面。', 'g'); }]
+        ]);
+      }
+      log(S.taped ? '保護膠帶已處理。' : '目前飾板不在原位，無需貼膠帶。');
+      return;
+
+    case 'trimTool':
+      if (S.panel === 'onDash') return act('fascia', x, y);
+      log('中央飾板已拆下，專用工具請妥善置於工具架。');
+      return;
+
+    case 'fascia':
+      if (S.panel === 'onDash') {
+        const opts = [];
+        if (!S.taped) {
+          opts.push(['先在接觸支撐邊緣預貼「保護膠帶」', () => { S.taped = true; log('已於中央飾板周邊預貼保護膠帶。', 'g'); }]);
+        }
+        opts.push(
+          ['用專用塑膠飾板工具：先微往後拉開「上方」，再拉開下方並拔接頭', () => removeFascia('ok')],
+          ['用專用塑膠飾板工具：先用力硬拉「下方」，再拉上方', () => removeFascia('badOrder')],
+          ['直接拿金屬一字起子插入縫隙硬撬開', () => removeFascia('screwdriver')]
+        );
+        return menu(x, y, '中控台中央飾板與空調控制面板（含控制單元）', opts);
+      }
+      if (S.panel === 'padUp') return act('pad', x, y);
+      if (S.panel === 'installed' && S.taped && !S.tapeRemoved) {
+        return menu(x, y, '已裝回的中央飾板（邊緣尚有保護膠帶）', [
+          ['確認接縫密合，撕除保護膠帶並清潔表面污漬', () => { S.tapeRemoved = true; log('已撕除保護膠帶並清潔飾板表面。', 'g'); }]
+        ]);
+      }
+      log('中央飾板與空調控制面板已復原安裝完成。');
+      return;
+
+    case 'pad':
+      if (S.panel === 'hand') {
+        return menu(x, y, '放置拆下的中央飾板與控制面板', [
+          ['置於柔軟布墊上，維持「正面朝上」單獨放置（嚴禁堆疊）', () => { S.panel = 'padUp'; log('飾板與面板已正面朝上置於軟布墊，並取下待測 NTC 感知器至測試座。', 'g'); }],
+          ['直接將面板「表面朝下」疊放在工具箱上', () => { S.panel = 'padUp'; major('faceDown'); }]
+        ]);
+      }
+      if (S.panel === 'padUp') {
+        const opts = [
+          ['連接線束接頭與「吸氣裝置導管」，對準卡榫分數次均勻壓回中控台', () => installFascia(true)],
+          ['只插電線（不接背後吸氣導管），直接用力拍回飾板', () => installFascia(false)]
+        ];
+        return menu(x, y, '軟布墊上的中央飾板與控制面板', opts);
+      }
+      log('目前軟布保護墊上沒有零件。');
+      return;
+
+    case 'dmmDial':
+      return menu(x, y, `多功能數位電錶檔位（目前：${S.dial}）`, [
+        ['轉至 Ω（20kΩ 電阻檔：離車測 NTC 熱敏電阻）', () => { S.dial = 'OHM'; log('電錶轉至 Ω 電阻檔。', 'g'); }],
+        ['轉至 DCV（20V 直流電壓檔：通電測陽光負荷 0～5V）', () => { S.dial = 'DCV'; log('電錶轉至 DCV 直流電壓檔。', 'g'); }],
+        ['轉至 OFF（關閉電錶電源）', () => { S.dial = 'OFF'; S.probe = null; log('電錶已轉回 OFF 並收起測試線。', 'g'); }]
+      ]);
+
+    case 'ntcBench':
+      if (S.panel === 'onDash' || S.panel === 'hand') {
+        log('請先依程序拆下中央飾板與感知器，再於測試座進行單件檢查。', 'd');
+        return;
+      }
+      return menu(x, y, `NTC 溫度感知器單件測試杯（目前水溫：${S.ntcHot ? '50℃ 溫水' : S.amb + '℃ 室溫'}）`, [
+        ['連接測試線至 NTC 接腳量測電阻', () => {
+          if (!S.leads) { major('rawProbe'); return; }
+          S.probe = 'ntc';
+          if (S.dial !== 'OHM') log('提示：已接上 NTC 接腳，請將電錶轉至「Ω 電阻檔」讀取電阻值。', 'd');
+          else log(`量測 NTC（${S.ntcHot ? '50℃' : S.amb + '℃'}）：電錶顯示 ${(S.ntcHot ? S.ntcHotVal : S.ntcAmbVal).toFixed(2)} kΩ。`, 'g');
+        }],
+        [S.ntcHot ? `❄️ 移回室溫水（${S.amb}℃）` : '🔥 溫水加熱至 50℃（測試電阻隨溫度升高變化）', () => {
+          S.ntcHot = !S.ntcHot;
+          log(`測試杯水溫切換為 ${S.ntcHot ? '50℃ 溫水' : S.amb + '℃ 室溫'}。`, 'g');
+        }],
+        ['移開測試線', () => { if (S.probe === 'ntc') S.probe = null; log('已自 NTC 感知器移開測試線。'); }]
+      ]);
+
+    case 'sunSensor':
+      return menu(x, y, `陽光負荷感知器（${S.probe === 'sun' ? '🔌 測試線已接上' : '⚠ 尚未接上電錶測試線'}｜${S.lamp ? '強光近照中' : '室內低照度'}）`, [
+        [S.probe === 'sun' ? '✔ 測試線已連接中（重新讀值）' : '🔌 將電錶端子測試線跨接至陽光感知器（量 0～5V 電壓）', () => {
+          if (!S.leads) { major('rawProbe'); return; }
+          S.probe = 'sun';
+          if (S.dial === 'OHM' && S.bat && S.key) return; // updateReadFlags 會觸發 ohmLive
+          if (!S.bat || !S.key) log('提示：陽光負荷感知器需接回電瓶且開啟「KEY ON」才能量得 0～5V 訊號電壓。', 'd');
+          else if (S.dial !== 'DCV') log('提示：請將電錶轉至「DCV 直流電壓檔」讀取電壓。', 'd');
+          else log(`量測陽光感知器（${S.lamp ? '照明燈近照' : '室內遮光'}）：${(S.lamp ? S.sunLightVal : S.sunDarkVal).toFixed(2)} V。`, 'g');
+        }],
+        [S.lamp ? '關閉工作照明燈（恢復室內低照度）' : '🔦 拿工作照明燈近距離照射感知器（觀察電壓變化）', () => {
+          S.lamp = !S.lamp;
+          if (S.probe !== 'sun') {
+            log(`⚠ 照明燈已${S.lamp ? '開啟' : '關閉'}，但電錶測試線還沒接到陽光感知器上！請再點陽光感知器選「🔌 將電錶端子測試線跨接…」才讀得到電壓喔！`, 'd');
+          } else {
+            log(S.lamp ? `強光近照陽光感知器 → 電壓變化為 ${S.sunLightVal.toFixed(2)} V！` : `關閉工作照明燈 → 室內遮光電壓 ${S.sunDarkVal.toFixed(2)} V。`, 'g');
+          }
+        }],
+        ...(S.probe === 'sun' ? [['移開測試線', () => { S.probe = null; log('已自陽光負荷感知器移開測試線。'); }]] : [])
+      ]);
+
+    case 'lamp':
+      return menu(x, y, `工作照明燈（目前：${S.lamp ? '開啟照射中' : '關閉'}）`, [
+        [S.lamp ? '關閉工作照明燈' : '🔦 開啟照明燈近距離照射陽光負荷感知器', () => {
+          S.lamp = !S.lamp;
+          if (S.probe !== 'sun') {
+            log(`⚠ 照明燈已${S.lamp ? '開啟' : '關閉'}，但電錶測試線還沒接到「☀️ 陽光負荷感知器」上！請點選儀錶板上的陽光感知器接上測試線。`, 'd');
+          } else {
+            log(S.lamp ? `強光近照陽光感知器 → 電錶電壓顯示 ${S.sunLightVal.toFixed(2)} V！` : `關閉照明燈 → 室內遮光電壓顯示 ${S.sunDarkVal.toFixed(2)} V。`, 'g');
+          }
+        }]
+      ]);
+
+    case 'obd':
+      if (!S.bat || !S.key) {
+        log('診斷儀無法通訊：請先確認電瓶負極線已接回且點火開關切至 KEY ON！', 'd');
+        return;
+      }
+      if (S.panel !== 'installed') {
+        log('請先將中央飾板與空調控制面板裝回，再執行完工診斷設定！', 'd');
+        return;
+      }
+      return menu(x, y, '💻 OBD 空調診斷儀（課本 5-5 完工必要操作）', [
+        [`${S.obd.data ? '✔ ' : ''}① 檢查輸入／輸出感知器數值合理性`, () => {
+          S.obd.data = true;
+          log('診斷儀：各溫度與壓力感知器數值合理（室內低照度若見陽光感知器碼屬正常現象）。', 'g');
+        }],
+        [`${S.obd.dtc ? '✔ ' : ''}② 讀取並消除系統舊有故障碼（Clear DTC）`, () => {
+          S.obd.dtc = true;
+          log('診斷儀：已清除系統舊有歷史故障碼（0 個現存故障碼）。', 'g');
+        }],
+        [`${S.obd.init ? '✔ ' : ''}③ 執行空調控制單元「初始化參數設定」（含溫度修正）`, () => {
+          S.obd.init = true;
+          log('診斷儀：已完成控制單元初始化設定與風門定位學習！', 'g');
+        }],
+        ['④ 改寫設定空調系統超頻效能', () => {
+          ded('obdFake');
+          log('課本 p158 第 9 題提醒：診斷儀必要操作「不包括」設定空調系統效能！', 'd');
+        }]
+      ]);
+
+    case 'done':
+      return finishCheck();
+  }
+}
+
+function removeFascia(how) {
+  if (S.key) { major('keyOnPlug', '（點火開關仍在 KEY ON 即拆拔面板接頭）'); return; }
+  if (S.bat) { major('keyOnPlug', '（拆裝控制面板／控制單元前未先拆除電瓶負極線）'); return; }
+  if (how === 'screwdriver') { major('pryHard'); return; }
+  if (!S.taped) ded('noTape');
+  if (how === 'badOrder') ded('pullOrder');
+  S.panel = 'hand';
+  log('已拆開中央飾板並拔開線束接頭與吸氣導管 → 請點左下角軟布墊妥善放置！', 'g');
+}
+
+function installFascia(withHose) {
+  if (S.key) { major('keyOnPlug', '（KEY ON 通電狀態下插拔面板與控制單元接頭）'); return; }
+  if (!S.ntcRec) log('提醒：尚未送出 NTC 溫度感知器檢測紀錄！', 'd');
+  if (!withHose) ded('noHose');
+  S.hoseOk = withHose;
+  S.panel = 'installed';
+  if (S.probe === 'ntc') S.probe = null;
+  log(`中央飾板與控制面板已對準卡榫均勻壓回${withHose ? '（已接妥吸氣導管）' : '（漏接吸氣導管！）'}${S.taped && !S.tapeRemoved ? '，記得撕除保護膠帶！' : '。'}`, withHose ? 'g' : 'd');
+}
+
+/* 紀錄①：NTC 溫度感知器送出 */
+$('#bNtcGo').onclick = () => {
+  if (!S || S.end) return;
+  const r1 = parseFloat($('#rNtc1').value), r2 = parseFloat($('#rNtc2').value), j = $('#rNtcJ').value;
+  if (isNaN(r1) || isNaN(r2) || !j) { $('#mNtc').textContent = '請填完兩組電阻與判定！'; return; }
+  if (!S.ntcReadAmb || !S.ntcReadHot) ded('noHeatCheck');
+  const ok1 = Math.abs(r1 - S.ntcAmbVal) <= 0.25;
+  const ok2 = Math.abs(r2 - S.ntcHotVal) <= 0.25;
+  const okJ = j === (S.ntcFault ? 'bad' : 'good');
+  const ok = ok1 && ok2 && okJ;
+  if (!ok) ded('ntcRecErr');
+  S.ntcRec = { r1, r2, j, ok };
+  log(`紀錄① NTC：${S.amb}℃=${r1}kΩ、50℃=${r2}kΩ（${j === 'good' ? '良品' : '不良品→已換新品'}）${ok ? '✔' : '→ 判讀有誤'}`, ok ? 'g' : 'd');
+  $('#mNtc').textContent = ok ? '✔ 已記錄' : '已記錄（數值或判定有誤）';
+  after();
+};
+
+/* 紀錄②：陽光負荷感知器送出 */
+$('#bSunGo').onclick = () => {
+  if (!S || S.end) return;
+  const v1 = parseFloat($('#rSun1').value), v2 = parseFloat($('#rSun2').value), j = $('#rSunJ').value;
+  if (isNaN(v1) || isNaN(v2) || !j) { $('#mSun').textContent = '請填完兩組電壓與判定！'; return; }
+  if (!S.sunReadDark || !S.sunReadLight) ded('noLampCheck');
+  const ok1 = Math.abs(v1 - S.sunDarkVal) <= 0.25;
+  const ok2 = Math.abs(v2 - S.sunLightVal) <= 0.25;
+  const okJ = j === (S.sunFault ? 'bad' : 'good');
+  const ok = ok1 && ok2 && okJ;
+  if (!ok) ded('sunRecErr');
+  S.sunRec = { v1, v2, j, ok };
+  log(`紀錄② 陽光感知器：遮光=${v1}V、照光=${v2}V（${j === 'good' ? '良品' : '不良品→已換新品'}）${ok ? '✔' : '→ 判讀有誤'}`, ok ? 'g' : 'd');
+  $('#mSun').textContent = ok ? '✔ 已記錄' : '已記錄（數值或判定有誤）';
+  after();
+};
+
+/* 提示卡 */
+$('#hintB').onclick = () => {
+  if (!S || S.end) return;
+  const n = nextStep(); if (!n) return;
+  if (S.mode === 'exam') {
+    if (S.hints >= HINT_MAX) return;
+    S.hints++; S.ded['hint' + S.hints] = DED.hint[1];
+    log(`扣分 −5：使用提示卡（第 ${S.hints} 次）`, 'd');
+  } else S.hints++;
+  S.hintMsg = HINT[n[0]]; S.lastAct = Date.now(); S.nudged = false;
+  log('💡 提示：' + HINT[n[0]]); render();
+};
+
+function checkSteps() {
+  const d = S.done;
+  if (!S.ac && !S.key) d.add('off');
+  if (!S.bat) d.add('batOff');
+  if (S.leads) d.add('leads');
+  if (S.taped) d.add('tape');
+  if (S.panel !== 'onDash') d.add('trimOff');
+  if (S.panel === 'padUp' || S.panel === 'installed') d.add('padUp');
+  if ((S.ntcReadAmb && S.ntcReadHot) || S.ntcRec) d.add('ntcOhm');
+  if (S.ntcRec) d.add('ntcRec');
+  if (d.has('trimOff') && S.panel === 'installed' && (!S.taped || S.tapeRemoved)) d.add('reinst');
+  if (d.has('reinst') && S.bat && S.key) d.add('powerOn');
+  if ((S.sunReadDark && S.sunReadLight) || S.sunRec) d.add('sunVolt');
+  if (S.sunRec) d.add('sunRec');
+  if (S.obd.data && S.obd.dtc && S.obd.init) d.add('obdAll');
+  if (d.has('obdAll') && S.dial === 'OFF' && !S.key) d.add('wrapUp');
+}
+
+function finishCheck() {
+  if (!S.ntcRec) ded('notNtcRec');
+  if (!S.sunRec) ded('notSunRec');
+  if (S.panel !== 'installed') ded('notReinst');
+  if (S.taped && !S.tapeRemoved) ded('tapeLeft');
+  if (!S.obd.data) ded('noObdData');
+  if (!S.obd.dtc) ded('noClearDtc');
+  if (!S.obd.init) ded('noInit');
+  if (S.dial !== 'OFF') ded('dmmEnd');
+  if (S.key) ded('keyEnd');
+  S.done.add('wrapUp');
+  finish();
+}
+
+function finish() {
+  S.end = true; clearInterval(timer); S.sec = (Date.now() - S.t0) / 1000;
+  const sc = S.major ? 0 : score(), hintOk = S.mode !== 'exam' || S.hints <= HINT_PASS;
+  const pass = !S.major && sc >= PASS && hintOk && S.mode === 'exam';
+  const baseOf = k => k.replace(/\d$/, '');
+  const items = Object.entries(S.ded).map(([k, v]) => {
+    const base = baseOf(k);
+    return [DED[base] ? DED[base][0] + (/\d$/.test(k) ? `（第 ${k.slice(-1)} 次）` : '') : k, v, base];
+  });
+  const code = pass ? ('AC' + ((Date.now() / 1000 | 0) % 100000).toString(36).toUpperCase() + '-P3-' + who.grp + who.op) : '';
+  const okMock = S.mode !== 'exam' && !S.major && !S.majors.length && sc >= PASS;
+  const verdict = S.major ? '不及格（重大缺失）' : sc < PASS ? '未達 80 分' : !hintOk ? `不及格（提示用了 ${S.hints} 次，上限 ${HINT_PASS} 次）` : S.mode === 'exam' ? '及格 ✔' : S.majors.length ? '有重大缺失，還要再練' : '練習達標 ✔';
+  const cats = Object.entries(CAT).map(([c, ks]) => {
+    const its = items.filter(i => ks.includes(i[2])), sub = its.reduce((a, i) => a + i[1], 0);
+    return `<tr><td><b>${c}</b>${its.length ? '<br><span class="hint">' + its.map(i => esc(i[0])).join('、') + '</span>' : ''}</td><td>${sub ? '−' + sub : '✔'}</td></tr>`;
+  }).join('');
+  $('#ntcRecCard').style.display = 'none';
+  $('#sunRecCard').style.display = 'none';
+  $('#stepCard').innerHTML = `<h3>${S.mode === 'exam' ? '檢定結果' : MODE[S.mode] + ' 結果'}</h3><div class="result">
+    <div class="${pass || okMock ? 'pass' : 'fail'}">${verdict}</div>
+    <div>分數 <b>${sc}</b> / 100　用時 ${fmt(S.sec)}　提示 ${S.hints} 次</div>
+    <table><tr><td><b>安全／無損紅線</b>（重大缺失）</td><td>${S.major ? '✘ ' + esc(MAJOR[S.major]) : S.majors.length ? '✘ ' + S.majors.map(k => esc(MAJOR[k])).join('；') : '✔ 無'}</td></tr>${cats}</table>
+    ${pass ? `<div class="cert">🎫 <b>電控實車操作資格（P3）</b><br>${esc(who.cls)} 第 ${esc(who.grp)} 組・操作者 ${esc(who.op)}<br>檢定碼 <b>${code}</b><br>${new Date().toLocaleString('zh-TW')}<br><span class="hint">出示此畫面領取電錶、端子測試線與飾板工具上實車</span></div>` : ''}
+    <div class="row"><button class="pri" id="again">再做一次</button></div></div>`;
+  $('#again').onclick = () => location.reload();
+  if (S.mode === 'exam' && window.Score) {
+    Score.submit({
+      lesson: 'AC-P3',
+      title: `感知器與電控檢修｜操作者${who.op}｜${pass ? '及格' : '不及格'}${S.major ? '（重大缺失）' : ''}｜提示${S.hints}次`,
+      cls: who.cls, grp: +who.grp, score: sc, total: 100, pct: sc, sec: Math.round(S.sec),
+      detail: [{ round: '操作者' + who.op, got: sc, of: 100 }].concat(items.map(([a, b]) => ({ round: a.slice(0, 20), got: -b, of: 0 }))),
+      at: new Date().toISOString()
+    }).then(r => log(r.ok ? '成績已上傳至教師大螢幕（AC-P3）。' : '成績未上傳（離線），請給老師看畫面。', r.ok ? 'g' : 'd')).then(render);
+  }
+  render();
+}
+
+function render() {
+  if (!S) return;
+  const lcd = dmmDisplay();
+  const showTapeOnDash = S.taped && !S.tapeRemoved && (S.panel === 'onDash' || S.panel === 'installed');
+  const obdReady = S.bat && S.key && S.panel === 'installed';
+  $('#sv').innerHTML = `
+  <rect width="1000" height="620" fill="#0d1526"/>
+
+  <!-- 1. 左上：12V 電瓶室 -->
+  <rect x="16" y="14" width="248" height="92" rx="12" fill="#121c30" stroke="#2a3a5c"/>
+  <text x="28" y="34" fill="#9fb0cf" font-size="13">引擎室電源（拆 ECU／面板必斷負極）</text>
+  <g data-o="bat" style="cursor:pointer">
+    <rect x="30" y="44" width="122" height="50" rx="8" fill="#1e293b" stroke="${S.bat ? '#ff7070' : '#3ad07a'}" stroke-width="2.5"/>
+    <text x="91" y="66" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">🔋 12V 電瓶</text>
+    <text x="91" y="85" fill="${S.bat ? '#ff9a9a' : '#3ad07a'}" font-size="12.5" font-weight="700" text-anchor="middle">${S.bat ? '(-) 負極已連接' : '(-) 負極已隔離 ✔'}</text>
+    <circle cx="188" cy="69" r="18" fill="${S.bat ? '#7f1d1d' : '#143a27'}" stroke="#ffb020" stroke-width="2"/>
+    <text x="188" y="74" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">${S.bat ? '拆' : '接'}</text>
+  </g>
+
+  <!-- 2. 中上：專用工具與照明架 -->
+  <rect x="276" y="14" width="412" height="92" rx="12" fill="#121c30" stroke="#2a3a5c"/>
+  <text x="288" y="34" fill="#9fb0cf" font-size="13">無損檢修專用工具架</text>
+  <g data-o="tapeRoll" style="cursor:pointer">
+    <rect x="288" y="44" width="92" height="50" rx="8" fill="#1e293b" stroke="${S.taped ? '#3ad07a' : '#facc15'}" stroke-width="2"/>
+    <text x="334" y="67" fill="#facc15" font-size="14" font-weight="700" text-anchor="middle">🟨 保護膠帶</text>
+    <text x="334" y="85" fill="#9fb0cf" font-size="11.5" text-anchor="middle">${!S.taped ? '點此預貼' : S.tapeRemoved ? '已撕除✔' : '已貼妥'}</text>
+  </g>
+  <g data-o="trimTool" style="cursor:pointer">
+    <rect x="388" y="44" width="94" height="50" rx="8" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+    <text x="435" y="67" fill="#fb923c" font-size="14" font-weight="700" text-anchor="middle">🟧 飾板翹棒</text>
+    <text x="435" y="85" fill="#9fb0cf" font-size="11.5" text-anchor="middle">塑膠專用</text>
+  </g>
+  <g data-o="leads" style="cursor:pointer">
+    <rect x="490" y="44" width="96" height="50" rx="8" fill="#1e293b" stroke="${S.leads ? '#3ad07a' : '#ffb020'}" stroke-width="2"/>
+    <text x="538" y="67" fill="${S.leads ? '#3ad07a' : '#ffd166'}" font-size="13.5" font-weight="700" text-anchor="middle">🔌 端子測試線</text>
+    <text x="538" y="85" fill="#9fb0cf" font-size="11.5" text-anchor="middle">${S.leads ? '已裝電錶 ✔' : '點此安裝'}</text>
+  </g>
+  <g data-o="lamp" style="cursor:pointer">
+    <rect x="594" y="44" width="84" height="50" rx="8" fill="${S.lamp ? '#423310' : '#1e293b'}" stroke="${S.lamp ? '#ffd166' : '#64748b'}" stroke-width="2"/>
+    <text x="636" y="67" fill="#ffd166" font-size="13.5" font-weight="700" text-anchor="middle">🔦 照明燈</text>
+    <text x="636" y="85" fill="${S.lamp ? '#ffd166' : '#9fb0cf'}" font-size="11.5" text-anchor="middle">${S.lamp ? '強光ON' : '關閉'}</text>
+  </g>
+
+  <!-- 3. 右上：駕駛座開關與室溫 -->
+  <rect x="700" y="14" width="284" height="92" rx="12" fill="#121c30" stroke="#2a3a5c"/>
+  <text x="712" y="34" fill="#9fb0cf" font-size="13">駕駛座電源與空調</text>
+  <g data-o="acsw" style="cursor:pointer">
+    <rect x="714" y="44" width="82" height="50" rx="8" fill="${S.ac ? '#1f5f3c' : '#2a3448'}" stroke="#ffb020" stroke-width="2"/>
+    <text x="755" y="74" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">A/C ${S.ac ? 'ON' : 'OFF'}</text>
+  </g>
+  <g data-o="key" style="cursor:pointer">
+    <rect x="804" y="44" width="106" height="50" rx="8" fill="${S.key ? '#5f3a1f' : '#2a3448'}" stroke="#ffb020" stroke-width="2"/>
+    <text x="857" y="74" fill="#fff" font-size="14.5" font-weight="700" text-anchor="middle">🔑 KEY ${S.key ? 'ON' : 'OFF'}</text>
+  </g>
+  <text x="948" y="57" fill="#ffd23f" font-size="12" text-anchor="middle">室溫</text>
+  <text x="948" y="84" fill="#ffd23f" font-size="17" font-weight="700" text-anchor="middle">${S.amb}℃</text>
+
+  <!-- 4. 左中：實車儀錶板中控台（陽光負荷感知器 ＋ 中央飾板與控制面板） -->
+  <rect x="16" y="120" width="476" height="256" rx="12" fill="#121c30" stroke="#2a3a5c"/>
+  <text x="30" y="143" fill="#9fb0cf" font-size="13.5" font-weight="700">🚘 實車儀錶板上方除霧口 ＆ 中央空調控制面板</text>
+
+  <!-- 除霧口與陽光負荷感知器 -->
+  <line x1="42" y1="196" x2="466" y2="196" stroke="#64748b" stroke-width="4"/>
+  ${S.lamp ? `
+    <circle cx="176" cy="156" r="13" fill="#ffd166"/>
+    <line x1="194" y1="162" x2="232" y2="180" stroke="#ffd166" stroke-width="3"/>
+    <line x1="190" y1="170" x2="226" y2="188" stroke="#ffd166" stroke-width="3"/>
+  ` : ''}
+  <g data-o="sunSensor" style="cursor:pointer">
+    <path d="M234 196 A22 18 0 0 1 278 196 Z" fill="rgba(199,155,255,0.7)" stroke="${S.probe === 'sun' ? '#ffb020' : '#e9d5ff'}" stroke-width="${S.probe === 'sun' ? 3.5 : 2}"/>
+    <rect x="249" y="186" width="14" height="10" rx="2" fill="#ffb020"/>
+    <text x="372" y="168" fill="#e9d5ff" font-size="13" font-weight="700" text-anchor="middle">☀️ 陽光負荷感知器（點此檢測）</text>
+    <text x="372" y="189" fill="${S.probe === 'sun' ? '#ffb020' : '#9fb0cf'}" font-size="11.5" text-anchor="middle">${S.probe === 'sun' ? '🔌 測試線已連接' : (S.lamp ? '強光照射中' : '室內廠房低照度')}</text>
+  </g>
+
+  <!-- 中央飾板與空調控制面板區 -->
+  ${showTapeOnDash ? `
+    <rect x="110" y="216" width="288" height="9" rx="3" fill="#facc15"/>
+    <rect x="106" y="216" width="9" height="144" rx="3" fill="#facc15"/>
+    <rect x="393" y="216" width="9" height="144" rx="3" fill="#facc15"/>
+    <text x="80" y="214" fill="#facc15" font-size="11.5" font-weight="700" text-anchor="middle">已貼膠帶</text>
+  ` : ''}
+  <g data-o="fascia" style="cursor:pointer">
+    ${S.panel === 'onDash' || S.panel === 'installed' ? `
+      <rect x="118" y="222" width="272" height="134" rx="10" fill="#243554" stroke="#94a3b8" stroke-width="2.5"/>
+      <rect x="142" y="238" width="224" height="44" rx="6" fill="#0d1b2a" stroke="#38c6ff" stroke-width="1.8"/>
+      <text x="254" y="265" fill="#7cd8ff" font-size="15" font-weight="700" text-anchor="middle">AUTO A/C 控制面板 ＆ ECU</text>
+      <circle cx="172" cy="316" r="18" fill="#16223a" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="336" cy="316" r="18" fill="#16223a" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="212" y="304" width="84" height="24" rx="5" fill="#16223a" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="254" y="321" fill="#ffd166" font-size="12" text-anchor="middle">${S.panel === 'installed' ? (S.taped && !S.tapeRemoved ? '點此撕除保護膠帶' : '已復原安裝 ✔') : '點此拆卸中央飾板'}</text>
+    ` : `
+      <rect x="118" y="222" width="272" height="134" rx="10" fill="#0b1322" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="254" y="264" fill="#9fb0cf" font-size="14" font-weight="700" text-anchor="middle">中控台安裝槽（已拆開）</text>
+      <text x="254" y="294" fill="#38c6ff" font-size="12.5" text-anchor="middle">🔌 主線束接頭 ＋ 🌀 車廂感知器吸氣導管</text>
+      <text x="254" y="326" fill="#ffb020" font-size="12.5" text-anchor="middle">${S.panel === 'hand' ? '請先點左下角「軟布保護墊」放置飾板！' : '完成 NTC 檢測後，點軟布墊裝回面板'}</text>
+    `}
+  </g>
+
+  <!-- 5. 左下：軟布保護墊（左） ＋ NTC 溫度感知器測試座（右） -->
+  <rect x="16" y="388" width="232" height="218" rx="12" fill="#121c30" stroke="#2a3a5c"/>
+  <text x="28" y="410" fill="#9fb0cf" font-size="13" font-weight="700">🧽 工作台軟布保護墊</text>
+  <g data-o="pad" style="cursor:pointer">
+    <rect x="28" y="422" width="208" height="168" rx="10" fill="#172b4d" stroke="${S.panel === 'hand' ? '#ffb020' : '#38c6ff'}" stroke-width="${S.panel === 'hand' ? 3 : 1.8}"/>
+    ${S.panel === 'padUp' ? `
+      <rect x="46" y="446" width="172" height="92" rx="8" fill="#243554" stroke="#3ad07a" stroke-width="2.5"/>
+      <rect x="64" y="460" width="136" height="30" rx="4" fill="#0d1b2a"/>
+      <text x="132" y="480" fill="#3ad07a" font-size="13" font-weight="700" text-anchor="middle">正面朝上・軟布保護 ✔</text>
+      <text x="132" y="520" fill="#ffd166" font-size="12" text-anchor="middle">（測完 NTC 點此裝回中控台）</text>
+      <text x="132" y="568" fill="#9fb0cf" font-size="12" text-anchor="middle">單獨放置・無堆疊</text>
+    ` : `
+      <text x="132" y="502" fill="${S.panel === 'hand' ? '#ffb020' : '#64748b'}" font-size="14" font-weight="700" text-anchor="middle">${S.panel === 'hand' ? '👉 點此正面朝上放置飾板' : '柔軟覆蓋布墊（空）'}</text>
+      <text x="132" y="528" fill="#9fb0cf" font-size="12" text-anchor="middle">嚴禁表面朝下或堆疊零件</text>
+    `}
+  </g>
+
+  <rect x="260" y="388" width="232" height="218" rx="12" fill="#121c30" stroke="#2a3a5c"/>
+  <text x="272" y="410" fill="#9fb0cf" font-size="13" font-weight="700">🌡️ NTC 溫度感知器測試杯</text>
+  <g data-o="ntcBench" style="cursor:pointer">
+    <rect x="274" y="422" width="204" height="168" rx="10" fill="#101a2e" stroke="${S.probe === 'ntc' ? '#ffb020' : '#2a3a5c'}" stroke-width="${S.probe === 'ntc' ? 3 : 1.8}"/>
+    <!-- 燒杯與水溫 -->
+    <rect x="304" y="462" width="86" height="84" rx="6" fill="${S.ntcHot ? 'rgba(255,100,80,0.42)' : 'rgba(56,198,255,0.32)'}" stroke="#94a3b8" stroke-width="2"/>
+    <!-- 溫度計 -->
+    <rect x="320" y="440" width="10" height="86" rx="5" fill="#e2e8f0"/>
+    <rect x="322" y="${S.ntcHot ? 454 : 486}" width="6" height="${S.ntcHot ? 70 : 38}" rx="3" fill="#ef4444"/>
+    <circle cx="325" cy="526" r="7" fill="#ef4444"/>
+    <!-- NTC 本體 -->
+    <rect x="352" y="442" width="22" height="26" rx="3" fill="#94a3b8"/>
+    <rect x="357" y="468" width="12" height="48" fill="#475569"/>
+    <circle cx="363" cy="518" r="5" fill="#ffb020"/>
+    <text x="434" y="476" fill="${S.ntcHot ? '#ff8a8a' : '#7cd8ff'}" font-size="15" font-weight="700" text-anchor="middle">${S.ntcHot ? '50℃' : S.amb + '℃'}</text>
+    <text x="434" y="498" fill="#9fb0cf" font-size="12" text-anchor="middle">${S.ntcHot ? '溫水加熱中' : '環境室溫'}</text>
+    <text x="376" y="572" fill="${S.probe === 'ntc' ? '#ffb020' : '#ffd166'}" font-size="12.5" font-weight="700" text-anchor="middle">${S.probe === 'ntc' ? '🔌 已接測試線（點此加熱/切換）' : '點此接電錶量測／加熱'}</text>
+  </g>
+
+  <!-- 6. 右中：多功能數位電錶（DMM） -->
+  <rect x="506" y="120" width="478" height="248" rx="12" fill="#121c30" stroke="#2a3a5c"/>
+  <text x="522" y="143" fill="#9fb0cf" font-size="13.5" font-weight="700">📟 多功能數位電錶（免用示波器｜必配專用端子測試線）</text>
+  <!-- LCD 顯示幕 -->
+  <rect x="524" y="156" width="276" height="110" rx="10" fill="#091512" stroke="${lcd.col}" stroke-width="3"/>
+  <text x="662" y="206" fill="${lcd.col}" font-size="34" font-weight="800" text-anchor="middle">${esc(lcd.txt)}</text>
+  <text x="662" y="246" fill="#cbd5e1" font-size="12" text-anchor="middle">${esc(lcd.sub)}</text>
+  <!-- 檔位切換鈕 -->
+  <g data-o="dmmDial" style="cursor:pointer">
+    <rect x="814" y="156" width="154" height="110" rx="10" fill="#1b2842" stroke="#ffb020" stroke-width="2.5"/>
+    <text x="891" y="182" fill="#ffd166" font-size="14" font-weight="700" text-anchor="middle">🔄 點此轉檔位</text>
+    <text x="891" y="214" fill="#fff" font-size="20" font-weight="800" text-anchor="middle">${S.dial === 'OHM' ? 'Ω 電阻檔' : S.dial === 'DCV' ? 'DCV 電壓' : 'OFF 關閉'}</text>
+    <text x="891" y="246" fill="${S.leads ? '#3ad07a' : '#ff8a8a'}" font-size="12" font-weight="700" text-anchor="middle">${S.leads ? '端子測試線：已接✔' : '端子測試線：未裝✘'}</text>
+  </g>
+  <!-- 維修手冊基準貼紙 -->
+  <rect x="524" y="278" width="444" height="74" rx="8" fill="#16223a" stroke="#334563"/>
+  <text x="536" y="300" fill="#ffd166" font-size="12.5" font-weight="700">📖 維修手冊標準值對照（課本圖 5-14、圖 5-16）：</text>
+  <text x="536" y="322" fill="#e6ecf5" font-size="12">• NTC 熱敏電阻：20℃≈2.50kΩ、25℃≈2.01kΩ、50℃≈0.74kΩ（越熱越小）</text>
+  <text x="536" y="343" fill="#e6ecf5" font-size="12">• 陽光感知器：0～5V，室內遮光≈4.8V，強光近照降至≈1.6～2.5V</text>
+
+  <!-- 7. 右下：OBD 空調診斷儀 ＋ 完成作業鈕 -->
+  <rect x="506" y="380" width="478" height="164" rx="12" fill="#121c30" stroke="#2a3a5c"/>
+  <text x="522" y="403" fill="#9fb0cf" font-size="13.5" font-weight="700">💻 OBD 空調診斷儀（更換控制組件完工必做三步驟）</text>
+  <g data-o="obd" style="cursor:pointer">
+    <rect x="524" y="414" width="444" height="116" rx="10" fill="#0d1729" stroke="${obdReady ? '#c79bff' : '#475569'}" stroke-width="2.5"/>
+    <text x="746" y="440" fill="${obdReady ? '#c79bff' : '#9fb0cf'}" font-size="15" font-weight="700" text-anchor="middle">${obdReady ? '🟢 已連線空調控制單元（點此選擇診斷操作）' : '⚪ 待連線（需裝回面板、接回電瓶負極且開啟 KEY ON）'}</text>
+    <text x="598" y="478" fill="${S.obd.data ? '#3ad07a' : '#9fb0cf'}" font-size="13.5" font-weight="700" text-anchor="middle">${S.obd.data ? '✔' : '☐'} ① 查感知器數值</text>
+    <text x="746" y="478" fill="${S.obd.dtc ? '#3ad07a' : '#9fb0cf'}" font-size="13.5" font-weight="700" text-anchor="middle">${S.obd.dtc ? '✔' : '☐'} ② 消除舊故障碼</text>
+    <text x="894" y="478" fill="${S.obd.init ? '#3ad07a' : '#9fb0cf'}" font-size="13.5" font-weight="700" text-anchor="middle">${S.obd.init ? '✔' : '☐'} ③ 初始化設定</text>
+    <text x="746" y="512" fill="#ffd166" font-size="12" text-anchor="middle">提醒：室內照度低若顯示陽光感知器故障碼屬正常現象，可拿照明燈近照確認</text>
+  </g>
+
+  <g data-o="done" style="cursor:pointer">
+    <rect x="826" y="556" width="158" height="48" rx="10" fill="#ffb020"/>
+    <text x="905" y="586" fill="#1a1200" font-size="17" font-weight="800" text-anchor="middle">完成作業 ✔</text>
+  </g>
+  <text x="658" y="585" fill="#9fb0cf" font-size="13" text-anchor="middle">收尾確認：電錶轉 OFF ・ 點火開關轉 OFF</text>
+
+  <!-- 紅黑測試線視覺連線（一眼看清電錶目前接在哪顆感知器上） -->
+  ${S.probe === 'sun' ? `
+    <g pointer-events="none">
+      <path d="M524 204 C 440 204, 340 132, 260 184" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M524 218 C 440 218, 340 148, 250 186" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="260" cy="184" r="4" fill="#ef4444"/><circle cx="250" cy="186" r="4" fill="#cbd5e1"/>
+    </g>
+  ` : S.probe === 'ntc' ? `
+    <g pointer-events="none">
+      <path d="M524 224 C 468 240, 430 390, 368 442" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M524 238 C 476 258, 440 400, 356 442" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="368" cy="442" r="4" fill="#ef4444"/><circle cx="356" cy="442" r="4" fill="#cbd5e1"/>
+    </g>
+  ` : ''}`;
+
+  // 側欄更新
+  $('#sMode').textContent = MODE[S.mode];
+  const hb = $('#hintB');
+  hb.style.display = S.mode === 'guide' || S.end ? 'none' : '';
+  hb.disabled = S.mode === 'exam' && S.hints >= HINT_MAX;
+  hb.textContent = S.mode === 'exam' ? `💡 提示（−5 分，剩 ${HINT_MAX - S.hints} 次）` : '💡 提示（練習不扣分）';
+  $('#sScore').textContent = S.major ? 0 : score();
+  $('#sPpe').innerHTML = `🔌 端子線 ${S.leads ? '✔' : '✘'}　🔋 負極 ${S.bat ? '已接' : '已拆'}　🔑 ${S.key ? 'ON' : 'OFF'}　📟 ${S.dial}`;
+
+  // 動態顯示檢測紀錄卡
+  $('#ntcRecCard').style.display = !S.end && (S.panel === 'padUp' || S.panel === 'installed') && !S.ntcRec ? '' : 'none';
+  $('#sunRecCard').style.display = !S.end && S.ntcRec && S.panel === 'installed' && !S.sunRec ? '' : 'none';
+
+  if (!S.end) {
+    if (S.mode === 'guide') {
+      const nowI = STEPS.findIndex(([k]) => !S.done.has(k));
+      $('#stepTitle').textContent = '作業程序（導引）';
+      $('#steps').innerHTML = STEPS.map(([k, s], i) => `<li class="${S.done.has(k) ? 'done' : i === nowI ? 'now' : ''}">${esc(s)}${i === nowI ? `<div class="why">💬 ${esc(WHY[k])}</div>` : ''}</li>`).join('');
+    } else {
+      const w = curWork();
+      $('#stepTitle').textContent = '📋 工作單';
+      $('#steps').innerHTML = WORK.map((x, i) => `<li class="wk ${x.k.every(k => S.done.has(k)) ? 'done' : i === w ? 'now' : ''}"><b>${esc(x.t)}</b>${x.k.every(k => S.done.has(k)) ? ' ✔' : ''}<br><span class="hint">${esc(x.d)}</span></li>`).join('');
+    }
+  }
+  $('#hintMsg').innerHTML = S.hintMsg && !S.end ? '💡 ' + esc(S.hintMsg) : '';
+  $('#log').innerHTML = S.log.join('');
+}
+
+$('#sv').addEventListener('click', e => {
+  const t = e.target.closest('[data-o]');
+  const b = $('#sv').getBoundingClientRect(), x = (e.clientX - b.left) * 1000 / b.width, y = (e.clientY - b.top) * 1000 / b.width;
+  $('#menu').style.display = 'none';
+  if (t) act(t.dataset.o, x, y);
+  else if (S && S.panel === 'hand') act('none', x, y);
+});
+
+/* ===== 開始畫面 ===== */
+function setup() {
+  const CLS = (window.CLASS_LIST && window.CLASS_LIST.length) ? window.CLASS_LIST : ['汽車301', '汽車302'];
+  $('#setup').innerHTML = `<h3>開始</h3>
+    <div class="row">班級 <select id="cS">${CLS.map(c => `<option ${c === who.cls ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+      組別 <input id="gS" type="number" min="1" max="30" value="${esc(who.grp || 1)}" style="width:64px">
+      操作者 <select id="oS">${[1, 2, 3].map(n => `<option ${String(n) === who.op ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    <div class="hint">組內每位同學各自通過檢定（操作者 1、2），取得檢定碼再領電錶與飾板工具上實車。不輸入姓名。</div>
+    <div class="row"><button id="bG">🧭 練習 1：導引</button><button id="bP">📋 練習 2：工作單</button><button class="pri" id="bE">🎫 檢定（10 分鐘）</button></div>
+    <div class="hint">練習 1：逐步提示與理由（固定良品）。練習 2：同檢定隨機抽題（可能抽到異常感知器），重大缺失不中止。<br>檢定：10 分鐘；💡 提示每次 −5 分、最多 3 次（超過 2 次不及格）；觸犯斷電／探棒／歐姆帶電／硬撬／面板朝下等重大缺失立即不及格；80 分以上及格上傳成績。</div>`;
+  const go = mode => {
+    who.cls = $('#cS').value;
+    who.grp = String(Math.min(30, Math.max(1, Math.round(+$('#gS').value || 1))));
+    who.op = $('#oS').value;
+    store.set('act_cls', who.cls); store.set('act_grp', who.grp); store.set('p3_op', who.op);
+    $('#setup').innerHTML = `<h3>${esc(who.cls)} 第 ${esc(who.grp)} 組・操作者 ${esc(who.op)}</h3><div class="hint">點畫面上的物件（電瓶、開關、工具架、飾板、電錶檔位、感知器、診斷儀）選擇動作。</div><div class="row"><button id="bR">↺ 重新開始</button></div>`;
+    $('#bR').onclick = () => location.reload();
+    fresh(mode);
+  };
+  $('#bG').onclick = () => go('guide');
+  $('#bP').onclick = () => go('mock');
+  $('#bE').onclick = () => go('exam');
+}
+setup();
+S = null;
+$('#sv').innerHTML = '<rect width="1000" height="620" fill="#0d1526"/><text x="500" y="275" fill="#e6ecf5" font-size="28" font-weight="700" text-anchor="middle">P3 感知器電錶單件檢查 ＆ 控制面板無損拆裝</text><text x="500" y="325" fill="#9fb0cf" font-size="18" text-anchor="middle">先在右側選擇班級、組別、操作者，再選練習或檢定模式</text>';
+$('#steps').innerHTML = WORK.map(x => `<li class="wk"><b>${esc(x.t)}</b><br><span class="hint">${esc(x.d)}</span></li>`).join('');
+window.__S = () => S;
+</script></body></html>

@@ -1475,6 +1475,591 @@ const QFIG = (() => {
     `, 'wide');
   }
 
+  function hvacBlendVsWater() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <!-- 左：冷暖空氣混合型（對照課本圖 5-2a Y 型分流風道＋擋板） -->
+      <rect x="16" y="16" width="206" height="134" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="119" y="36" text-anchor="middle" fill="#38c6ff" font-size="13.5" font-weight="700" ${F}>型式 A：冷暖空氣混合型</text>
+      <!-- 分流風道外殼 -->
+      <path d="M28 74 H82 L100 50 H164 L182 74 H210 M28 106 H82 L100 128 H164 L182 106 H210" fill="none" stroke="#8ea3bf" stroke-width="2.2"/>
+      <polygon points="108,90 120,76 158,76 168,90 158,102 120,102" fill="#243554" stroke="#8ea3bf" stroke-width="1.5"/>
+      <!-- 冷風旁通與下方暖氣芯子 -->
+      <path d="M40 90 H72" stroke="#38c6ff" stroke-width="3.5"/>
+      <path d="M104 63 H160" stroke="#38c6ff" stroke-width="3" stroke-dasharray="4 3"/>
+      <rect x="124" y="104" width="32" height="22" rx="2" fill="#dc2626" stroke="#ff9e9e" stroke-width="1.2"/>
+      <line x1="124" y1="104" x2="156" y2="126" stroke="#fff" stroke-width="1" opacity=".45"/>
+      <line x1="156" y1="104" x2="124" y2="126" stroke="#fff" stroke-width="1" opacity=".45"/>
+      <path d="M160 115 H176" stroke="#ff7070" stroke-width="3"/>
+      <path d="M180 90 H206" stroke="#ffb020" stroke-width="4"/>
+      <!-- 空氣混合風門擋板 -->
+      <line x1="108" y1="90" x2="80" y2="90" stroke="#ffb020" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="108" cy="90" r="3.5" fill="#ffd166"/>
+      <text x="140" y="142" text-anchor="middle" fill="#ff9e9e" font-size="11" ${F}>暖氣芯子</text>
+
+      <!-- 右：熱水流量調節型（對照課本圖 5-2b 單一風道＋下方熱水閥） -->
+      <rect x="238" y="16" width="206" height="134" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="341" y="36" text-anchor="middle" fill="#3ddc84" font-size="13.5" font-weight="700" ${F}>型式 B：熱水流量調節型</text>
+      <!-- 單一風道外殼 -->
+      <line x1="254" y1="58" x2="428" y2="58" stroke="#8ea3bf" stroke-width="2.5"/>
+      <line x1="254" y1="104" x2="428" y2="104" stroke="#8ea3bf" stroke-width="2.5"/>
+      <path d="M260 81 H308" stroke="#38c6ff" stroke-width="4"/>
+      <polygon points="314,81 305,76 305,86" fill="#38c6ff"/>
+      <!-- 暖氣芯子橫跨風道 -->
+      <rect x="320" y="61" width="40" height="40" rx="3" fill="#dc2626" stroke="#ff9e9e" stroke-width="1.5"/>
+      <line x1="320" y1="61" x2="360" y2="101" stroke="#fff" stroke-width="1" opacity=".45"/>
+      <line x1="360" y1="61" x2="320" y2="101" stroke="#fff" stroke-width="1" opacity=".45"/>
+      <path d="M368 81 H418" stroke="#ffb020" stroke-width="4"/>
+      <polygon points="424,81 415,76 415,86" fill="#ffb020"/>
+      <!-- 下方熱水管與熱水閥 -->
+      <line x1="331" y1="101" x2="331" y2="142" stroke="#ff5d5d" stroke-width="4"/>
+      <line x1="351" y1="101" x2="351" y2="142" stroke="#fb923c" stroke-width="4"/>
+      <circle cx="331" cy="124" r="8" fill="#ffb020" stroke="#fff" stroke-width="1.5"/>
+      <text x="292" y="130" text-anchor="middle" fill="#ffd166" font-size="11.5" font-weight="700" ${F}>熱水閥</text>
+
+      <text x="230" y="172" text-anchor="middle" fill="#ffd166" font-size="12.5" font-weight="700" ${F}>水冷式引擎暖氣系統以冷卻液為熱源，比較兩類調溫機制</text>
+    `, 'wide');
+  }
+
+  function condFlowTypes() {
+    return wrap(460, 178, `
+      <rect width="460" height="178" rx="10" fill="#0d1526"/>
+      <!-- 左：迴流式 -->
+      <rect x="20" y="20" width="198" height="122" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="119" y="42" text-anchor="middle" fill="#ffb020" font-size="14" font-weight="700" ${F}>迴流式冷凝器</text>
+      <path d="M46 60 H182 A10 10 0 0 1 182 80 H56 A10 10 0 0 0 56 100 H182 A10 10 0 0 1 182 120 H46" fill="none" stroke="#ff7070" stroke-width="5" stroke-linecap="round"/>
+      <text x="119" y="135" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>單一彎曲管道蛇行流動</text>
+
+      <!-- 右：平行流式 -->
+      <rect x="242" y="20" width="198" height="122" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="341" y="42" text-anchor="middle" fill="#38c6ff" font-size="14" font-weight="700" ${F}>平行流式冷凝器</text>
+      <rect x="268" y="54" width="14" height="68" rx="4" fill="#8ea3bf"/>
+      <rect x="400" y="54" width="14" height="68" rx="4" fill="#8ea3bf"/>
+      <line x1="282" y1="64" x2="400" y2="64" stroke="#38c6ff" stroke-width="4"/>
+      <line x1="282" y1="80" x2="400" y2="80" stroke="#38c6ff" stroke-width="4"/>
+      <line x1="282" y1="96" x2="400" y2="96" stroke="#38c6ff" stroke-width="4"/>
+      <line x1="282" y1="112" x2="400" y2="112" stroke="#38c6ff" stroke-width="4"/>
+      <text x="341" y="135" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>左右集液管＋多道平行扁管</text>
+
+      <text x="230" y="164" text-anchor="middle" fill="#ffd166" font-size="12.5" font-weight="700" ${F}>裝於水箱前方：高壓高溫氣態冷媒 → 散熱凝結為高壓液態冷媒</text>
+    `, 'wide');
+  }
+
+  function drierVsAccum() {
+    return wrap(460, 192, `
+      <rect width="460" height="192" rx="10" fill="#0d1526"/>
+      <!-- 左：儲液器 Receiver Drier -->
+      <rect x="18" y="16" width="202" height="142" rx="10" fill="#16223a" stroke="#ff7070" stroke-width="2"/>
+      <text x="119" y="38" text-anchor="middle" fill="#ff8a8a" font-size="13.5" font-weight="700" ${F}>儲液器（Receiver Drier）</text>
+      <rect x="52" y="52" width="56" height="92" rx="10" fill="#0f192d" stroke="#8ea3bf" stroke-width="2"/>
+      <rect x="54" y="104" width="52" height="38" rx="6" fill="rgba(56,198,255,0.45)"/>
+      <rect x="58" y="80" width="44" height="18" rx="2" fill="#ffb020"/>
+      <!-- 延伸至底部的吸液輸出管 -->
+      <path d="M88 46 V134" stroke="#c3d1e4" stroke-width="4"/>
+      <text x="160" y="70" text-anchor="middle" fill="#ffd166" font-size="11.5" font-weight="700" ${F}>傾斜角 ≤ ？°</text>
+      <text x="160" y="94" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>吸液管直通底部</text>
+      <text x="160" y="118" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>安裝端：？壓側</text>
+      <text x="160" y="140" text-anchor="middle" fill="#38c6ff" font-size="11.5" font-weight="700" ${F}>輸出：？態冷媒</text>
+
+      <!-- 右：蓄液器 Accumulator -->
+      <rect x="240" y="16" width="202" height="142" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="341" y="38" text-anchor="middle" fill="#7cd8ff" font-size="13.5" font-weight="700" ${F}>蓄液器（Accumulator）</text>
+      <rect x="266" y="52" width="66" height="92" rx="12" fill="#0f192d" stroke="#8ea3bf" stroke-width="2"/>
+      <rect x="268" y="114" width="62" height="28" rx="6" fill="rgba(56,198,255,0.38)"/>
+      <!-- U 型管＋底部吸油孔 -->
+      <path d="M284 66 V126 A12 12 0 0 0 308 126 V46" fill="none" stroke="#3ddc84" stroke-width="4"/>
+      <circle cx="296" cy="136" r="3.5" fill="#ffd166"/>
+      <text x="386" y="70" text-anchor="middle" fill="#3ddc84" font-size="11.5" font-weight="700" ${F}>U 型管上方進氣</text>
+      <text x="386" y="94" text-anchor="middle" fill="#ffd166" font-size="11.5" ${F}>底部吸油孔 1.0~1.5</text>
+      <text x="386" y="118" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>安裝端：？壓側</text>
+      <text x="386" y="140" text-anchor="middle" fill="#7cd8ff" font-size="11.5" font-weight="700" ${F}>輸出：？態冷媒</text>
+
+      <text x="230" y="178" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>比較儲液器（配膨脹閥）與蓄液器（配毛細管）之安裝位置與輸出相態</text>
+    `, 'wide');
+  }
+
+  function orificeLoopRoute() {
+    return wrap(460, 174, `
+      <rect width="460" height="174" rx="10" fill="#0d1526"/>
+      <text x="230" y="30" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700" ${F}>毛細管（限流管）式冷氣系統 5 大組件代號</text>
+      <rect x="20" y="54" width="76" height="58" rx="8" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="58" y="79" text-anchor="middle" fill="#ffb020" font-size="14" font-weight="700" ${F}>a</text>
+      <text x="58" y="100" text-anchor="middle" fill="#e8eef9" font-size="12.5" ${F}>壓縮機</text>
+
+      <rect x="108" y="54" width="76" height="58" rx="8" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="146" y="79" text-anchor="middle" fill="#38c6ff" font-size="14" font-weight="700" ${F}>b</text>
+      <text x="146" y="100" text-anchor="middle" fill="#e8eef9" font-size="12.5" ${F}>蓄液器</text>
+
+      <rect x="196" y="54" width="76" height="58" rx="8" fill="#16223a" stroke="#7cd8ff" stroke-width="2"/>
+      <text x="234" y="79" text-anchor="middle" fill="#7cd8ff" font-size="14" font-weight="700" ${F}>c</text>
+      <text x="234" y="100" text-anchor="middle" fill="#e8eef9" font-size="12.5" ${F}>蒸發器</text>
+
+      <rect x="284" y="54" width="76" height="58" rx="8" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="322" y="79" text-anchor="middle" fill="#3ddc84" font-size="14" font-weight="700" ${F}>d</text>
+      <text x="322" y="100" text-anchor="middle" fill="#e8eef9" font-size="12.5" ${F}>毛細管</text>
+
+      <rect x="372" y="54" width="70" height="58" rx="8" fill="#16223a" stroke="#ff7070" stroke-width="2"/>
+      <text x="407" y="79" text-anchor="middle" fill="#ff7070" font-size="14" font-weight="700" ${F}>e</text>
+      <text x="407" y="100" text-anchor="middle" fill="#e8eef9" font-size="12.5" ${F}>冷凝器</text>
+
+      <text x="230" y="148" text-anchor="middle" fill="#9fb0cf" font-size="12.5" ${F}>自壓縮機 (a) 出發再回到壓縮機 (a)，冷媒依序流經哪一條路線？</text>
+    `, 'wide');
+  }
+
+  function txvBulbBalance() {
+    return wrap(460, 188, `
+      <rect width="460" height="188" rx="10" fill="#0d1526"/>
+      <!-- 恆溫式膨脹閥閥體 -->
+      <rect x="42" y="32" width="124" height="122" rx="10" fill="#16223a" stroke="#8ea3bf" stroke-width="2.5"/>
+      <!-- 上方膜片室 -->
+      <ellipse cx="104" cy="48" rx="46" ry="14" fill="#2c3f63" stroke="#ffb020" stroke-width="2"/>
+      <line x1="60" y1="48" x2="148" y2="48" stroke="#ffd166" stroke-width="3"/>
+      <!-- 計量閥針與彈簧 -->
+      <line x1="104" y1="48" x2="104" y2="104" stroke="#c3d1e4" stroke-width="4"/>
+      <polygon points="104,88 92,108 116,108" fill="#38c6ff" stroke="#fff" stroke-width="1.2"/>
+      <path d="M94 114 L114 121 L94 128 L114 135 L94 142" fill="none" stroke="#3ddc84" stroke-width="3"/>
+      <!-- 外接毛細管連往蒸發器出口感溫球 -->
+      <path d="M148 44 H296 V66" fill="none" stroke="#c79bff" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <!-- 蒸發器與出口管 -->
+      <rect x="218" y="88" width="84" height="54" rx="6" fill="#132a46" stroke="#38c6ff" stroke-width="2"/>
+      <text x="260" y="120" text-anchor="middle" fill="#7cd8ff" font-size="13" font-weight="700" ${F}>蒸發器</text>
+      <line x1="166" y1="104" x2="218" y2="104" stroke="#38c6ff" stroke-width="5"/>
+      <line x1="302" y1="92" x2="418" y2="92" stroke="#7cd8ff" stroke-width="6"/>
+      <!-- 感溫球（充冷媒或 CO2，包絕熱材） -->
+      <rect x="316" y="66" width="56" height="20" rx="8" fill="#c79bff" stroke="#fff" stroke-width="1.5"/>
+      <text x="344" y="80" text-anchor="middle" fill="#0d1526" font-size="11.5" font-weight="700" ${F}>感溫球</text>
+      <text x="360" y="118" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>出口溫度升高或脫離？</text>
+      <text x="104" y="22" text-anchor="middle" fill="#ffb020" font-size="12" font-weight="700" ${F}>膜片下壓 vs 彈簧上推</text>
+      <text x="230" y="174" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>感溫球氣體熱脹冷縮傳至膜片上方，與下方彈簧力平衡調節閥門開度</text>
+    `, 'wide');
+  }
+
+  function blockTxvCut() {
+    return wrap(460, 184, `
+      <rect width="460" height="184" rx="10" fill="#0d1526"/>
+      <!-- H 型塊狀閥體 -->
+      <rect x="86" y="22" width="128" height="136" rx="10" fill="#1d2f4e" stroke="#8ea3bf" stroke-width="2.5"/>
+      <!-- 上通道（蒸發器流出 → 壓縮機） -->
+      <rect x="44" y="48" width="212" height="22" fill="#163c5e"/>
+      <text x="64" y="42" text-anchor="middle" fill="#7cd8ff" font-size="11" ${F}>往壓縮機</text>
+      <text x="238" y="42" text-anchor="middle" fill="#7cd8ff" font-size="11" ${F}>自蒸發器出</text>
+      <!-- 下通道（儲液器高壓液 → 節流球閥 → 蒸發器入） -->
+      <rect x="44" y="108" width="96" height="20" fill="#5e1f28"/>
+      <rect x="160" y="108" width="96" height="20" fill="#123858"/>
+      <text x="64" y="144" text-anchor="middle" fill="#ff8a8a" font-size="11" ${F}>自儲液器</text>
+      <text x="238" y="144" text-anchor="middle" fill="#38c6ff" font-size="11" ${F}>往蒸發器入</text>
+      <!-- 內建感溫裝置＋推桿＋球閥＋彈簧 -->
+      <ellipse cx="150" cy="36" rx="34" ry="10" fill="#c79bff" stroke="#fff" stroke-width="1.5"/>
+      <line x1="150" y1="46" x2="150" y2="112" stroke="#ffd166" stroke-width="4"/>
+      <circle cx="150" cy="118" r="9" fill="#ffb020" stroke="#fff" stroke-width="1.5"/>
+      <path d="M142 129 L158 135 L142 141 L158 147" fill="none" stroke="#3ddc84" stroke-width="2.5"/>
+      <!-- 右側說明框 -->
+      <rect x="282" y="24" width="160" height="132" rx="10" fill="#16223a" stroke="#c79bff" stroke-width="2"/>
+      <text x="362" y="48" text-anchor="middle" fill="#ffd166" font-size="13.5" font-weight="700" ${F}>H 型（塊狀）膨脹閥</text>
+      <text x="362" y="76" text-anchor="middle" fill="#d6ecff" font-size="12" ${F}>整體式雙通道設計</text>
+      <text x="362" y="100" text-anchor="middle" fill="#c79bff" font-size="12" font-weight="700" ${F}>直接接觸出口冷媒感溫</text>
+      <text x="362" y="124" text-anchor="middle" fill="#3ddc84" font-size="12" ${F}>省略外接感溫球＆毛細管</text>
+      <text x="362" y="145" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>靈敏精準、不怕脫落斷裂</text>
+      <text x="230" y="174" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>目前已廣泛使用於現代車輛空調系統（課本 p125–126）</text>
+    `, 'wide');
+  }
+
+  function orificeColorTube() {
+    return wrap(460, 176, `
+      <rect width="460" height="176" rx="10" fill="#0d1526"/>
+      <!-- 高壓冷媒鋁管剖面 -->
+      <rect x="26" y="48" width="248" height="68" rx="6" fill="#16223a" stroke="#8ea3bf" stroke-width="2.5"/>
+      <!-- 彩色塑膠本體與進出口濾網 -->
+      <rect x="52" y="64" width="196" height="36" rx="6" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+      <!-- 進出口網格濾網 -->
+      <rect x="58" y="68" width="44" height="28" rx="3" fill="#dbeafe" opacity="0.45"/>
+      <rect x="198" y="68" width="44" height="28" rx="3" fill="#dbeafe" opacity="0.45"/>
+      <!-- 中央銅質固定限流管 -->
+      <rect x="108" y="77" width="84" height="10" rx="2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+      <!-- O 形密封環 -->
+      <ellipse cx="136" cy="60" rx="5" ry="7" fill="#3ddc84"/>
+      <ellipse cx="136" cy="104" rx="5" ry="7" fill="#3ddc84"/>
+      <text x="150" y="36" text-anchor="middle" fill="#7cd8ff" font-size="13" font-weight="700" ${F}>毛細管（限流管 Orifice Tube）</text>
+      <text x="150" y="136" text-anchor="middle" fill="#ffd166" font-size="12" ${F}>兩端濾網 ＋ 中央固定孔徑銅管 ＋ O 形環</text>
+
+      <!-- 右側顏色識別說明 -->
+      <rect x="292" y="26" width="150" height="122" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="367" y="50" text-anchor="middle" fill="#ffd166" font-size="13.5" font-weight="700" ${F}>孔徑識別與搭配</text>
+      <circle cx="322" cy="76" r="8" fill="#3b82f6"/><circle cx="352" cy="76" r="8" fill="#f8fafc"/><circle cx="382" cy="76" r="8" fill="#f97316"/><circle cx="412" cy="76" r="8" fill="#eab308"/>
+      <text x="367" y="106" text-anchor="middle" fill="#e8eef9" font-size="12" ${F}>依「本體塑料顏色」</text>
+      <text x="367" y="128" text-anchor="middle" fill="#3ddc84" font-size="12" font-weight="700" ${F}>識別不同外徑與孔徑！</text>
+      <text x="230" y="164" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>裝於冷凝器至蒸發器間高壓管內，須搭配低壓端「蓄液器」防液擠</text>
+    `, 'wide');
+  }
+
+  function evapSuperheat3to5() {
+    return wrap(460, 178, `
+      <rect width="460" height="178" rx="10" fill="#0d1526"/>
+      <text x="230" y="28" text-anchor="middle" fill="#ffd166" font-size="13.5" font-weight="700" ${F}>蒸發器入口低壓 180～230 kPa（飽和溫度約 0℃）三種流量狀態</text>
+      <!-- 適宜 -->
+      <rect x="18" y="44" width="134" height="104" rx="8" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="85" y="66" text-anchor="middle" fill="#3ddc84" font-size="13" font-weight="700" ${F}>① 冷媒量適宜</text>
+      <rect x="30" y="78" width="110" height="18" rx="4" fill="#0284c7"/>
+      <text x="85" y="114" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>出口完全汽化</text>
+      <text x="85" y="134" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>輕微過熱 ？～？℃</text>
+      <!-- 過多 -->
+      <rect x="163" y="44" width="134" height="104" rx="8" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="230" y="66" text-anchor="middle" fill="#7cd8ff" font-size="13" font-weight="700" ${F}>② 冷媒量過多</text>
+      <rect x="175" y="78" width="110" height="18" rx="4" fill="#38bdf8"/>
+      <text x="230" y="114" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>出口仍含液態冷媒</text>
+      <text x="230" y="134" text-anchor="middle" fill="#ff8a8a" font-size="11.5" font-weight="700" ${F}>低壓管冰冷・易液擠</text>
+      <!-- 過少 -->
+      <rect x="308" y="44" width="134" height="104" rx="8" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="375" y="66" text-anchor="middle" fill="#ffb020" font-size="13" font-weight="700" ${F}>③ 冷媒量過少</text>
+      <rect x="320" y="78" width="44" height="18" rx="4" fill="#0284c7"/>
+      <rect x="364" y="78" width="66" height="18" rx="4" fill="#475569"/>
+      <text x="375" y="114" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>前段即完全汽化</text>
+      <text x="375" y="134" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>後段無潛熱・不冷</text>
+      <text x="230" y="168" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>蒸發器三大功能：降溫致冷 ・ 表面低於露點除濕 ・ 吸附雜質清淨空氣</text>
+    `, 'wide');
+  }
+
+  function ntcCurve25k() {
+    return wrap(460, 184, `
+      <rect width="460" height="184" rx="10" fill="#0d1526"/>
+      <!-- 左：NTC 熱敏電阻感知器剖面 -->
+      <rect x="20" y="20" width="172" height="134" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="106" y="40" text-anchor="middle" fill="#7cd8ff" font-size="13" font-weight="700" ${F}>溫度感知器構造（圖5-14）</text>
+      <!-- 電線接頭＋六角本體＋前端熱敏電阻 -->
+      <rect x="92" y="50" width="28" height="24" rx="3" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>
+      <polygon points="82,74 130,74 136,86 76,86" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5"/>
+      <rect x="90" y="86" width="32" height="24" fill="#475569"/>
+      <path d="M96 110 L100 138 H112 L116 110 Z" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle cx="106" cy="128" r="5" fill="#ffb020"/>
+      <text x="54" y="64" text-anchor="middle" fill="#9fb0cf" font-size="11" ${F}>2P接頭</text>
+      <text x="54" y="132" text-anchor="middle" fill="#ffd166" font-size="11" font-weight="700" ${F}>NTC元件</text>
+
+      <!-- 右：溫度—電阻特性座標軸 -->
+      <rect x="208" y="20" width="232" height="134" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="324" y="40" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>溫度 vs 電阻特性（kΩ）</text>
+      <line x1="246" y1="52" x2="246" y2="128" stroke="#9fb0cf" stroke-width="2"/>
+      <line x1="246" y1="128" x2="418" y2="128" stroke="#9fb0cf" stroke-width="2"/>
+      <path d="M256 58 Q304 106 406 122" fill="none" stroke="#38c6ff" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- 20℃ = 2.5 kΩ 基準虛線 -->
+      <line x1="246" y1="96" x2="312" y2="96" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <line x1="312" y1="96" x2="312" y2="128" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <circle cx="312" cy="96" r="4" fill="#ffb020"/>
+      <text x="238" y="99" text-anchor="end" fill="#ffd166" font-size="11" font-weight="700" ${F}>2.5</text>
+      <text x="312" y="143" text-anchor="middle" fill="#ffd166" font-size="11" font-weight="700" ${F}>20℃</text>
+      <text x="404" y="143" text-anchor="middle" fill="#9fb0cf" font-size="11" ${F}>80℃</text>
+      <text x="238" y="62" text-anchor="end" fill="#9fb0cf" font-size="10.5" ${F}>20</text>
+      <text x="230" y="172" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>自動空調設進氣、車廂、外氣等溫度感知器，經分壓電路轉為電壓訊號</text>
+    `, 'wide');
+  }
+
+  function sunloadCurve() {
+    return wrap(460, 184, `
+      <rect width="460" height="184" rx="10" fill="#0d1526"/>
+      <!-- 左：儀錶板上方除霧口附近安裝位置與光電晶體構造 -->
+      <rect x="18" y="20" width="206" height="134" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="121" y="40" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>陽光負荷感知器（圖5-15）</text>
+      <!-- 擋風玻璃斜線＋陽光箭頭 -->
+      <line x1="36" y1="118" x2="104" y2="54" stroke="#7cd8ff" stroke-width="3" opacity=".75"/>
+      <line x1="138" y1="54" x2="124" y2="82" stroke="#ffd166" stroke-width="2.5"/>
+      <line x1="154" y1="56" x2="138" y2="84" stroke="#ffd166" stroke-width="2.5"/>
+      <!-- 儀錶板台面＋半透明減光遮罩＋光電晶體 -->
+      <path d="M36 118 H206" stroke="#8ea3bf" stroke-width="4"/>
+      <path d="M110 118 A18 14 0 0 1 146 118 Z" fill="rgba(199,155,255,0.55)" stroke="#e9d5ff" stroke-width="2"/>
+      <rect x="122" y="110" width="12" height="8" rx="2" fill="#ffb020"/>
+      <text x="121" y="140" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>半透明減光遮罩＋光電晶體</text>
+
+      <!-- 右：0~5V 電壓訊號輸出與空調控制單元 -->
+      <rect x="240" y="20" width="202" height="134" rx="10" fill="#16223a" stroke="#c79bff" stroke-width="2"/>
+      <text x="341" y="40" text-anchor="middle" fill="#c79bff" font-size="13" font-weight="700" ${F}>訊號範圍 0V ～ 5V</text>
+      <rect x="262" y="58" width="158" height="40" rx="6" fill="#0f192d" stroke="#475569" stroke-width="1.5"/>
+      <text x="341" y="83" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>日照強弱 ➔ 電壓 ？V</text>
+      <text x="341" y="118" text-anchor="middle" fill="#3ddc84" font-size="11.5" ${F}>控制單元「時間平均」處理</text>
+      <text x="341" y="138" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>（短暫樹影不變・長隧道才調）</text>
+      <text x="230" y="172" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>安裝於儀錶板上方除霧風口附近，切勿被避光墊或雜物遮蔽！</text>
+    `, 'wide');
+  }
+
+  function pressureCapCut() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <!-- 左：可變電容式冷媒壓力感知器剖面（圖5-17） -->
+      <rect x="18" y="18" width="204" height="136" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="120" y="38" text-anchor="middle" fill="#7cd8ff" font-size="13" font-weight="700" ${F}>可變電容式構造（圖5-17）</text>
+      <!-- 陶瓷基體＋上下電極＋受壓彎曲陶瓷膜片 -->
+      <rect x="52" y="52" width="136" height="16" rx="3" fill="#d6b48a" stroke="#fef3c7" stroke-width="1.2"/>
+      <rect x="68" y="68" width="104" height="5" fill="#94a3b8"/>
+      <path d="M68 94 Q120 80 172 94" fill="none" stroke="#94a3b8" stroke-width="5"/>
+      <path d="M52 100 Q120 86 188 100 L188 112 Q120 98 52 112 Z" fill="#e2e8f0" stroke="#38c6ff" stroke-width="1.5"/>
+      <path d="M120 138 V112" stroke="#38c6ff" stroke-width="5"/>
+      <polygon points="120,106 113,116 127,116" fill="#38c6ff"/>
+      <text x="166" y="134" text-anchor="middle" fill="#7cd8ff" font-size="11.5" font-weight="700" ${F}>高壓冷媒推壓</text>
+      <text x="72" y="134" text-anchor="middle" fill="#ffd166" font-size="11" ${F}>間隙變小</text>
+
+      <!-- 右：線性電壓與壓縮機安全啟閉範圍（圖5-18） -->
+      <rect x="238" y="18" width="204" height="136" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="340" y="38" text-anchor="middle" fill="#3ddc84" font-size="13" font-weight="700" ${F}>壓力 vs 電壓線性輸出</text>
+      <line x1="268" y1="50" x2="268" y2="126" stroke="#9fb0cf" stroke-width="2"/>
+      <line x1="268" y1="126" x2="422" y2="126" stroke="#9fb0cf" stroke-width="2"/>
+      <!-- 過低壓區、安全區、過高壓區 -->
+      <rect x="268" y="54" width="22" height="72" fill="rgba(255,93,93,0.22)"/>
+      <rect x="290" y="54" width="102" height="72" fill="rgba(61,220,132,0.14)"/>
+      <rect x="392" y="54" width="28" height="72" fill="rgba(255,93,93,0.22)"/>
+      <line x1="270" y1="124" x2="416" y2="54" stroke="#38c6ff" stroke-width="3"/>
+      <text x="341" y="96" text-anchor="middle" fill="#3ddc84" font-size="11.5" font-weight="700" ${F}>A/C ON 安全區</text>
+      <text x="282" y="142" text-anchor="middle" fill="#ff8a8a" font-size="10.5" font-weight="700" ${F}>低壓切斷</text>
+      <text x="402" y="142" text-anchor="middle" fill="#ff8a8a" font-size="10.5" font-weight="700" ${F}>高壓切斷</text>
+      <text x="230" y="172" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>裝於壓縮機出口、儲液器或高壓管路，保護壓縮機並控制冷卻風扇高速運轉</text>
+    `, 'wide');
+  }
+
+  function trimPanelSafe() {
+    return wrap(460, 178, `
+      <rect width="460" height="178" rx="10" fill="#0d1526"/>
+      <!-- 左：飾板保護膠帶＋塑膠拆卸工具 -->
+      <rect x="18" y="18" width="204" height="128" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="120" y="40" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>內裝飾板與面板拆裝防護</text>
+      <rect x="44" y="56" width="116" height="58" rx="6" fill="#243554" stroke="#94a3b8" stroke-width="2"/>
+      <!-- 黃色保護膠帶貼於邊緣 -->
+      <rect x="40" y="52" width="124" height="8" rx="2" fill="#facc15"/>
+      <rect x="154" y="52" width="8" height="66" rx="2" fill="#facc15"/>
+      <!-- 塑膠翹棒 -->
+      <path d="M158 82 L198 62 L204 72 L162 90 Z" fill="#fb923c" stroke="#fff" stroke-width="1.2"/>
+      <text x="120" y="132" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>預貼保護膠帶 ＋ 飾板專用工具</text>
+
+      <!-- 右：電錶端子測試線＋診斷儀初始化 -->
+      <rect x="238" y="18" width="204" height="128" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="340" y="40" text-anchor="middle" fill="#3ddc84" font-size="13" font-weight="700" ${F}>單件檢查與完工診斷</text>
+      <rect x="262" y="54" width="64" height="54" rx="6" fill="#0f192d" stroke="#38c6ff" stroke-width="2"/>
+      <text x="294" y="76" text-anchor="middle" fill="#3ddc84" font-size="13" font-weight="700" ${F}>2.50</text>
+      <text x="294" y="96" text-anchor="middle" fill="#9fb0cf" font-size="10.5" ${F}>kΩ / V</text>
+      <rect x="348" y="54" width="72" height="54" rx="6" fill="#0f192d" stroke="#c79bff" stroke-width="2"/>
+      <text x="384" y="76" text-anchor="middle" fill="#c79bff" font-size="12" font-weight="700" ${F}>OBD 診斷</text>
+      <text x="384" y="96" text-anchor="middle" fill="#ffd166" font-size="10.5" ${F}>消碼・初始化</text>
+      <text x="340" y="132" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>專用端子測試線（防傷端子）</text>
+      <text x="230" y="164" text-anchor="middle" fill="#9fb0cf" font-size="12" ${F}>拆空調控制單元必先拆電瓶負極線；拆下飾板須軟布覆蓋、正面朝上禁堆疊</text>
+    `, 'wide');
+  }
+
+  function hvacAirboxFlow() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <text x="230" y="25" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>風箱總成模組化氣流路徑透視（圖 5-2、圖 5-21）</text>
+      <!-- 1. 進氣風門 -->
+      <rect x="16" y="42" width="66" height="98" rx="8" fill="#16223a" stroke="#94a3b8" stroke-width="1.8"/>
+      <text x="49" y="64" text-anchor="middle" fill="#e8eef9" font-size="11.5" font-weight="700" ${F}>進氣風門</text>
+      <line x1="34" y1="92" x2="64" y2="78" stroke="#ffb020" stroke-width="3" stroke-linecap="round"/>
+      <text x="49" y="122" text-anchor="middle" fill="#9fb0cf" font-size="11" ${F}>內/外氣</text>
+      <!-- 2. 鼓風機 -->
+      <rect x="90" y="42" width="68" height="98" rx="8" fill="#16223a" stroke="#38c6ff" stroke-width="1.8"/>
+      <text x="124" y="64" text-anchor="middle" fill="#7cd8ff" font-size="11.5" font-weight="700" ${F}>鼓風機</text>
+      <circle cx="124" cy="90" r="13" fill="none" stroke="#38c6ff" stroke-width="2.5"/>
+      <text x="124" y="122" text-anchor="middle" fill="#9fb0cf" font-size="11" ${F}>加壓送風</text>
+      <!-- 3. 濾清器 -->
+      <rect x="166" y="42" width="72" height="98" rx="8" fill="#16223a" stroke="#3ddc84" stroke-width="1.8"/>
+      <text x="202" y="64" text-anchor="middle" fill="#3ddc84" font-size="11.5" font-weight="700" ${F}>空調濾清器</text>
+      <path d="M182 82 L190 98 L198 82 L206 98 L214 82 L222 98" fill="none" stroke="#3ddc84" stroke-width="2"/>
+      <text x="202" y="122" text-anchor="middle" fill="#9fb0cf" font-size="11" ${F}>過濾異物</text>
+      <!-- 4. 蒸發器 -->
+      <rect x="246" y="42" width="70" height="98" rx="8" fill="#16223a" stroke="#0284c7" stroke-width="2"/>
+      <text x="281" y="64" text-anchor="middle" fill="#7cd8ff" font-size="11.5" font-weight="700" ${F}>蒸發器</text>
+      <rect x="266" y="74" width="30" height="28" rx="3" fill="#0369a1"/>
+      <circle cx="281" cy="88" r="4" fill="#ffb020"/>
+      <text x="281" y="122" text-anchor="middle" fill="#9fb0cf" font-size="11" ${F}>降溫除濕</text>
+      <!-- 5. 混合風門＋暖氣芯子＋出風 -->
+      <rect x="324" y="42" width="120" height="98" rx="8" fill="#16223a" stroke="#ff7070" stroke-width="1.8"/>
+      <text x="384" y="64" text-anchor="middle" fill="#ff9a9a" font-size="11.5" font-weight="700" ${F}>混合門＋暖氣芯</text>
+      <rect x="374" y="76" width="26" height="26" rx="3" fill="#b91c1c"/>
+      <line x1="348" y1="98" x2="368" y2="78" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+      <text x="384" y="122" text-anchor="middle" fill="#9fb0cf" font-size="11" ${F}>調溫➔出風口</text>
+      <text x="230" y="168" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>整合於儀錶板下方；蒸發器鰭片插有進氣溫度感知器（橘點）</text>
+    `, 'wide');
+  }
+
+  function blowerResistor4Spd() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <!-- 左：手動空調 4 檔串聯電阻器電路 -->
+      <rect x="16" y="18" width="252" height="130" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="142" y="38" text-anchor="middle" fill="#ffd166" font-size="12.5" font-weight="700" ${F}>手動鼓風機電阻器 1～4 檔電路</text>
+      <circle cx="50" cy="74" r="15" fill="#0f192d" stroke="#38c6ff" stroke-width="2.2"/>
+      <text x="50" y="79" text-anchor="middle" fill="#7cd8ff" font-size="13" font-weight="700" ${F}>M</text>
+      <line x1="65" y1="74" x2="88" y2="74" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="88" y="62" width="38" height="22" rx="4" fill="#243554" stroke="#ffd166" stroke-width="1.5"/>
+      <text x="107" y="77" text-anchor="middle" fill="#ffd166" font-size="11" font-weight="700" ${F}>R1</text>
+      <rect x="136" y="62" width="38" height="22" rx="4" fill="#243554" stroke="#ffd166" stroke-width="1.5"/>
+      <text x="155" y="77" text-anchor="middle" fill="#ffd166" font-size="11" font-weight="700" ${F}>R2</text>
+      <rect x="184" y="62" width="38" height="22" rx="4" fill="#243554" stroke="#ffd166" stroke-width="1.5"/>
+      <text x="203" y="77" text-anchor="middle" fill="#ffd166" font-size="11" font-weight="700" ${F}>R3</text>
+      <text x="142" y="109" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>1～3 檔：串聯電阻＋溫度保險絲</text>
+      <text x="142" y="133" text-anchor="middle" fill="#3ddc84" font-size="11.5" font-weight="700" ${F}>4 檔(HI)：旁通電阻直接搭鐵全速</text>
+
+      <!-- 右：自動空調功率晶體 -->
+      <rect x="282" y="18" width="162" height="130" rx="10" fill="#16223a" stroke="#c79bff" stroke-width="2"/>
+      <text x="363" y="38" text-anchor="middle" fill="#c79bff" font-size="12.5" font-weight="700" ${F}>自動空調功率晶體</text>
+      <rect x="316" y="52" width="94" height="10" rx="2" fill="#94a3b8"/>
+      <line x1="328" y1="62" x2="328" y2="88" stroke="#cbd5e1" stroke-width="4"/>
+      <line x1="346" y1="62" x2="346" y2="88" stroke="#cbd5e1" stroke-width="4"/>
+      <line x1="364" y1="62" x2="364" y2="88" stroke="#cbd5e1" stroke-width="4"/>
+      <line x1="382" y1="62" x2="382" y2="88" stroke="#cbd5e1" stroke-width="4"/>
+      <line x1="400" y1="62" x2="400" y2="88" stroke="#cbd5e1" stroke-width="4"/>
+      <text x="363" y="111" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>鋁合金散熱鰭片</text>
+      <text x="363" y="133" text-anchor="middle" fill="#ffd166" font-size="11.5" ${F}>ECU 無段連續調速</text>
+      <text x="230" y="170" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>電阻器與功率晶體皆伸入風箱風道內，利用鼓風機氣流冷卻散熱</text>
+    `, 'wide');
+  }
+
+  function blowerLockAndFilter() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <!-- 左：鼓風機與功率晶體拆裝卡榫方向 -->
+      <rect x="16" y="18" width="208" height="130" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="120" y="38" text-anchor="middle" fill="#7cd8ff" font-size="12.5" font-weight="700" ${F}>課本 5-6 卡榫拆裝方向</text>
+      <text x="120" y="65" text-anchor="middle" fill="#ffd166" font-size="11.5" font-weight="700" ${F}>● 鼓風機總成（手套箱後）</text>
+      <text x="120" y="86" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>按卡榫：順時針拆 ／ 逆時針裝</text>
+      <text x="120" y="112" text-anchor="middle" fill="#c79bff" font-size="11.5" font-weight="700" ${F}>● 功率晶體／電阻器（機柱下）</text>
+      <text x="120" y="133" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>按卡榫：往左滑拆 ／ 往右滑裝</text>
+
+      <!-- 右：空調濾清器更換要領 -->
+      <rect x="238" y="18" width="206" height="130" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="341" y="38" text-anchor="middle" fill="#3ddc84" font-size="12.5" font-weight="700" ${F}>空調濾清器更換要領</text>
+      <rect x="272" y="50" width="138" height="40" rx="4" fill="#0f192d" stroke="#94a3b8" stroke-width="1.8"/>
+      <path d="M282 56 L292 84 L302 56 L312 84 L322 56 L332 84 L342 56 L352 84" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="382" y="75" text-anchor="middle" fill="#ffd166" font-size="11.5" font-weight="700" ${F}>⬇ FLOW</text>
+      <text x="341" y="111" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>先用吸塵器清除風箱內塵土</text>
+      <text x="341" y="133" text-anchor="middle" fill="#ffd166" font-size="11.5" font-weight="700" ${F}>依 AIR FLOW 空氣流向裝入</text>
+      <text x="230" y="170" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>鼓風機、濾清器、功率晶體與暖氣芯子可車上局部拆換；蒸發器須拆儀錶板</text>
+    `, 'wide');
+  }
+
+  function heaterCoreEvapSop() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <!-- 左：暖氣芯子進出熱水管與 O 形環 -->
+      <rect x="16" y="18" width="208" height="130" rx="10" fill="#16223a" stroke="#ff7070" stroke-width="2"/>
+      <text x="120" y="38" text-anchor="middle" fill="#ff9a9a" font-size="12.5" font-weight="700" ${F}>暖氣芯子（熱水排）拆裝</text>
+      <rect x="54" y="52" width="76" height="36" rx="4" fill="#991b1b" stroke="#fca5a5" stroke-width="1.5"/>
+      <line x1="130" y1="62" x2="184" y2="62" stroke="#ef4444" stroke-width="6"/>
+      <line x1="130" y1="78" x2="184" y2="78" stroke="#fb7185" stroke-width="6"/>
+      <circle cx="146" cy="62" r="5" fill="none" stroke="#3ddc84" stroke-width="2.2"/>
+      <circle cx="146" cy="78" r="5" fill="none" stroke="#3ddc84" stroke-width="2.2"/>
+      <text x="120" y="111" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>拆油門踏板右側中控下飾板</text>
+      <text x="120" y="133" text-anchor="middle" fill="#3ddc84" font-size="11.5" font-weight="700" ${F}>換新水管 O 形環（塗冷卻液）</text>
+
+      <!-- 右：蒸發器與風箱分解組合三大防呆 -->
+      <rect x="238" y="18" width="206" height="130" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="341" y="38" text-anchor="middle" fill="#ffd166" font-size="12.5" font-weight="700" ${F}>風箱分解與蒸發器組裝</text>
+      <rect x="282" y="50" width="118" height="40" rx="5" fill="#0369a1" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 3"/>
+      <circle cx="341" cy="70" r="6" fill="#ffb020" stroke="#fff" stroke-width="1.5"/>
+      <text x="341" y="111" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>先斷負極拆儀錶板（含氣囊）</text>
+      <text x="341" y="133" text-anchor="middle" fill="#ffd166" font-size="11.5" font-weight="700" ${F}>確認泡棉密封條・線束・防漏風</text>
+      <text x="230" y="170" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>拆裝進氣感知器勿傷鰭片；更換冷媒組件補冷凍油以「蒸發器」最多</text>
+    `, 'wide');
+  }
+
+  function coolantHeaterLoop() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <text x="230" y="24" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>暖氣冷卻液循環與冷凝器電動風扇配置（圖 5-1、圖 5-3）</text>
+      <!-- 左：冷凝器＋水箱＋電動風扇 -->
+      <rect x="20" y="42" width="122" height="102" rx="8" fill="#16223a" stroke="#38c6ff" stroke-width="1.8"/>
+      <rect x="30" y="54" width="16" height="62" rx="3" fill="#0284c7"/>
+      <rect x="52" y="54" width="18" height="62" rx="3" fill="#475569"/>
+      <circle cx="96" cy="85" r="20" fill="#0f192d" stroke="#7cd8ff" stroke-width="2"/>
+      <line x1="96" y1="69" x2="96" y2="101" stroke="#7cd8ff" stroke-width="2.5"/>
+      <line x1="80" y1="85" x2="112" y2="85" stroke="#7cd8ff" stroke-width="2.5"/>
+      <text x="81" y="134" text-anchor="middle" fill="#d6ecff" font-size="11" ${F}>冷凝器＋水箱＋電扇</text>
+
+      <!-- 中：引擎水套＋皮帶警示 -->
+      <rect x="166" y="42" width="116" height="102" rx="8" fill="#16223a" stroke="#ffb020" stroke-width="1.8"/>
+      <rect x="190" y="58" width="68" height="44" rx="5" fill="#7f1d1d" stroke="#fca5a5" stroke-width="1.5"/>
+      <text x="224" y="85" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>引擎水套</text>
+      <text x="224" y="120" text-anchor="middle" fill="#ff9a9a" font-size="11" ${F}>高溫有壓禁開水箱蓋</text>
+      <text x="224" y="137" text-anchor="middle" fill="#9fb0cf" font-size="10.5" ${F}>先擠上水管判壓・護皮帶</text>
+
+      <!-- 右：熱水閥＋暖氣芯子（熱水排） -->
+      <rect x="306" y="42" width="134" height="102" rx="8" fill="#16223a" stroke="#ff7070" stroke-width="1.8"/>
+      <line x1="282" y1="66" x2="366" y2="66" stroke="#ef4444" stroke-width="4"/>
+      <circle cx="334" cy="66" r="9" fill="#ffb020" stroke="#fff" stroke-width="1.5"/>
+      <line x1="366" y1="96" x2="282" y2="96" stroke="#fb7185" stroke-width="4"/>
+      <rect x="366" y="56" width="54" height="50" rx="4" fill="#991b1b" stroke="#fca5a5" stroke-width="1.5"/>
+      <text x="393" y="85" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" ${F}>暖氣芯</text>
+      <text x="334" y="120" text-anchor="middle" fill="#ffd166" font-size="11" ${F}>熱水閥</text>
+      <text x="373" y="137" text-anchor="middle" fill="#d6ecff" font-size="10.5" ${F}>進出熱水管分流</text>
+      <text x="230" y="170" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>冷卻液若不慎滴落驅動皮帶，易造成皮帶材質變質與運轉異音</text>
+    `, 'wide');
+  }
+
+  function condFanCheck() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <!-- 左：電動風扇拆卸順序 -->
+      <rect x="16" y="18" width="212" height="130" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="122" y="38" text-anchor="middle" fill="#7cd8ff" font-size="12.5" font-weight="700" ${F}>冷凝器電動風扇拆卸順序</text>
+      <text x="122" y="64" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>① 拆儲水筒軟管並往上提起儲水筒</text>
+      <text x="122" y="86" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>② 拆水箱上水管 ➔ ③ 拔風扇接頭</text>
+      <text x="122" y="108" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>④ 拆固定螺栓小心取下風扇總成</text>
+      <text x="122" y="133" text-anchor="middle" fill="#ff9a9a" font-size="11.5" font-weight="700" ${F}>⚠ 切勿刮傷水箱芯散熱鰭片！</text>
+
+      <!-- 右：電動風扇單件檢查重點 -->
+      <rect x="242" y="18" width="202" height="130" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="343" y="38" text-anchor="middle" fill="#3ddc84" font-size="12.5" font-weight="700" ${F}>電動風扇檢查（5-7 三）</text>
+      <circle cx="343" cy="76" r="24" fill="#0f192d" stroke="#94a3b8" stroke-width="2.5"/>
+      <path d="M343 56 L349 76 L343 96 L337 76 Z" fill="#38c6ff"/>
+      <path d="M323 76 L343 70 L363 76 L343 82 Z" fill="#38c6ff"/>
+      <text x="343" y="116" text-anchor="middle" fill="#ffd166" font-size="11.5" font-weight="700" ${F}>目視葉片與遮罩無裂痕變形</text>
+      <text x="343" y="136" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>手轉葉片確認順暢無異音</text>
+      <text x="230" y="170" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>裝回依規範扭力鎖緊螺栓，確認上水管束夾位置與角度正確</text>
+    `, 'wide');
+  }
+
+  function heaterHoseTip() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <!-- 左：老舊黏住熱水管無損拆卸技巧 -->
+      <rect x="16" y="18" width="212" height="130" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="122" y="38" text-anchor="middle" fill="#ffd166" font-size="12.5" font-weight="700" ${F}>老舊黏住熱水管拆卸技巧</text>
+      <!-- 金屬接頭＋橡膠水管＋推入箭頭與專用勾 -->
+      <rect x="44" y="66" width="74" height="18" rx="3" fill="#94a3b8"/>
+      <rect x="96" y="61" width="96" height="28" rx="4" fill="#334155" stroke="#ef4444" stroke-width="2"/>
+      <path d="M180 50 H134" stroke="#3ddc84" stroke-width="3"/><polygon points="126,50 136,45 136,55" fill="#3ddc84"/>
+      <text x="122" y="111" text-anchor="middle" fill="#3ddc84" font-size="11.5" font-weight="700" ${F}>往「安裝方向推入」鬆動分離</text>
+      <text x="122" y="133" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>或用油管分離專用勾（禁硬扯！）</text>
+
+      <!-- 右：接頭除鏽與束夾預置 -->
+      <rect x="242" y="18" width="202" height="130" rx="10" fill="#16223a" stroke="#c79bff" stroke-width="2"/>
+      <text x="343" y="38" text-anchor="middle" fill="#c79bff" font-size="12.5" font-weight="700" ${F}>安裝前清潔與束夾定位</text>
+      <rect x="268" y="66" width="66" height="18" rx="3" fill="#e2e8f0"/>
+      <rect x="322" y="61" width="92" height="28" rx="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="334" y="57" width="10" height="36" rx="2" fill="#ffd166"/>
+      <text x="343" y="111" text-anchor="middle" fill="#ffd166" font-size="11.5" font-weight="700" ${F}>徹底清潔接頭氧化物保持光滑</text>
+      <text x="343" y="133" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>束夾先預置遠離處➔插妥再夾緊</text>
+      <text x="230" y="170" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>強拉老舊黏死水管極易拉斷暖氣芯子或控制閥塑鋼接頭！</text>
+    `, 'wide');
+  }
+
+  function coolantBleedTest() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <!-- 左：放氣螺塞注水＋水箱壓力測試器 -->
+      <rect x="16" y="18" width="212" height="130" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="122" y="38" text-anchor="middle" fill="#7cd8ff" font-size="12.5" font-weight="700" ${F}>① 注水排氣 ＋ ② 壓力測漏</text>
+      <rect x="48" y="62" width="56" height="44" rx="5" fill="#0f192d" stroke="#3ddc84" stroke-width="2"/>
+      <text x="76" y="88" text-anchor="middle" fill="#3ddc84" font-size="11.5" font-weight="700" ${F}>放氣螺塞</text>
+      <circle cx="164" cy="82" r="22" fill="#0f192d" stroke="#ffb020" stroke-width="2.2"/>
+      <line x1="164" y1="82" x2="176" y2="68" stroke="#fff" stroke-width="2.5"/>
+      <text x="122" y="124" text-anchor="middle" fill="#d6ecff" font-size="11.5" ${F}>注至放氣塞溢出鎖緊➔加壓測密封</text>
+
+      <!-- 右：熱車節溫器開啟循環排氣與冷車複查 -->
+      <rect x="242" y="18" width="202" height="130" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="343" y="38" text-anchor="middle" fill="#3ddc84" font-size="12.5" font-weight="700" ${F}>③ 熱車循環排氣 ＋ ④ 冷車補液</text>
+      <text x="343" y="66" text-anchor="middle" fill="#ffd166" font-size="11.5" font-weight="700" ${F}>發動開 A/C 最大負荷驗風扇</text>
+      <text x="343" y="88" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>關空調怠速達工作溫度排盡氣泡</text>
+      <text x="343" y="110" text-anchor="middle" fill="#7cd8ff" font-size="11.5" ${F}>熄火「等待冷卻後」檢查補滿液面</text>
+      <text x="343" y="132" text-anchor="middle" fill="#9fb0cf" font-size="11" ${F}>（技巧：撐開水箱蓋真空閥助排氣）</text>
+      <text x="230" y="170" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>管路殘留空氣會導致暖氣不熱與引擎局部過熱，務必排氣至液面穩定</text>
+    `, 'wide');
+  }
+
   function ref(svgHtml, wide = false) {
     return el => {
       el.innerHTML = svgHtml;
@@ -1491,6 +2076,11 @@ const QFIG = (() => {
     swashPump, reedValve, shaftSealProtector,
     wobbleVariable, regValveCompare, scrollInvolute, scrollBoltSafety,
     rotaryVane, vaneReliefSpring, fourCompMatrix, fuse10aBlown,
+    hvacBlendVsWater, condFlowTypes, drierVsAccum, orificeLoopRoute,
+    txvBulbBalance, blockTxvCut, orificeColorTube, evapSuperheat3to5,
+    ntcCurve25k, sunloadCurve, pressureCapCut, trimPanelSafe,
+    hvacAirboxFlow, blowerResistor4Spd, blowerLockAndFilter, heaterCoreEvapSop,
+    coolantHeaterLoop, condFanCheck, heaterHoseTip, coolantBleedTest,
     ref
   };
 })();
