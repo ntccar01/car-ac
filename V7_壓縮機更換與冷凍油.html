@@ -2060,6 +2060,114 @@ const QFIG = (() => {
     `, 'wide');
   }
 
+  function cyclePTGraph() {
+    return wrap(460, 188, `
+      <rect width="460" height="188" rx="10" fill="#0d1526"/>
+      <text x="230" y="24" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>R-134a 冷媒循環四區段壓力與溫度變化曲線（圖 6-2）</text>
+      <!-- 頂部四區段欄位 -->
+      <rect x="48" y="34" width="90" height="22" rx="4" fill="#1e293b"/><text x="93" y="49" text-anchor="middle" fill="#ff8a8a" font-size="11" font-weight="700" ${F}>① 壓縮機</text>
+      <rect x="142" y="34" width="112" height="22" rx="4" fill="#1e293b"/><text x="198" y="49" text-anchor="middle" fill="#ffd166" font-size="11" font-weight="700" ${F}>② 冷凝器/儲液器</text>
+      <rect x="258" y="34" width="84" height="22" rx="4" fill="#1e293b"/><text x="300" y="49" text-anchor="middle" fill="#c79bff" font-size="11" font-weight="700" ${F}>③ 膨脹閥</text>
+      <rect x="346" y="34" width="94" height="22" rx="4" fill="#1e293b"/><text x="393" y="49" text-anchor="middle" fill="#7cd8ff" font-size="11" font-weight="700" ${F}>④ 蒸發器</text>
+
+      <!-- 上半：壓力曲線（180 ↔ 1500 kPa） -->
+      <rect x="48" y="60" width="392" height="46" rx="5" fill="#131f38" stroke="#334155" stroke-width="1.2"/>
+      <text x="42" y="76" text-anchor="end" fill="#ff8a8a" font-size="10" font-weight="700" ${F}>1500</text>
+      <text x="42" y="101" text-anchor="end" fill="#7cd8ff" font-size="10" font-weight="700" ${F}>180</text>
+      <polyline points="58,98 82,98 118,68 286,68 312,98 430,98" fill="none" stroke="#ef4444" stroke-width="2.8" stroke-linejoin="round"/>
+      <text x="200" y="84" text-anchor="middle" fill="#fca5a5" font-size="10.5" ${F}>高壓區 kPa</text>
+      <text x="386" y="92" text-anchor="middle" fill="#7cd8ff" font-size="10.5" ${F}>低壓區 kPa</text>
+
+      <!-- 下半：溫度曲線（5℃ -> 70℃ -> 50℃ -> 0℃ -> 5℃） -->
+      <rect x="48" y="112" width="392" height="50" rx="5" fill="#131f38" stroke="#334155" stroke-width="1.2"/>
+      <text x="42" y="126" text-anchor="end" fill="#ffd166" font-size="10" font-weight="700" ${F}>70℃</text>
+      <text x="42" y="156" text-anchor="end" fill="#38c6ff" font-size="10" font-weight="700" ${F}>0℃</text>
+      <polyline points="58,150 82,150 118,120 176,120 206,134 286,134 312,155 412,155 430,150" fill="none" stroke="#ffb020" stroke-width="2.8" stroke-linejoin="round"/>
+      <text x="212" y="128" text-anchor="middle" fill="#ffd166" font-size="10" ${F}>-Q 散熱液化(50℃)</text>
+      <text x="378" y="146" text-anchor="middle" fill="#3ddc84" font-size="10" ${F}>+Q 吸熱氣化</text>
+      <text x="230" y="178" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>藉由膨脹閥節流與壓縮機泵壓，形成高低壓、高低溫與氣液相態循環</text>
+    `, 'wide');
+  }
+
+  function oilLeakInspect() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <!-- 左：管路 O 形環接頭冷凍油污漬與回收秤重 -->
+      <rect x="16" y="18" width="212" height="130" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="122" y="38" text-anchor="middle" fill="#ffd166" font-size="12.5" font-weight="700" ${F}>外觀洩漏污漬與冷媒量確認</text>
+      <rect x="42" y="62" width="70" height="16" rx="3" fill="#94a3b8"/>
+      <rect x="132" y="62" width="70" height="16" rx="3" fill="#94a3b8"/>
+      <rect x="108" y="56" width="28" height="28" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+      <!-- 黃褐色冷凍油污漬滴落 -->
+      <path d="M116 84 Q122 104 130 84 Z" fill="#f59e0b"/>
+      <ellipse cx="122" cy="96" rx="14" ry="5" fill="#d97706" opacity="0.75"/>
+      <text x="122" y="116" text-anchor="middle" fill="#ffd166" font-size="11.5" font-weight="700" ${F}>冷媒外洩夾帶少量「冷凍油污漬」</text>
+      <text x="122" y="136" text-anchor="middle" fill="#d6ecff" font-size="11" ${F}>回收機回收秤重➔快速判讀短缺量</text>
+
+      <!-- 右：引擎熄火靜態檢查（皮帶張力與壓縮機驅動板） -->
+      <rect x="242" y="18" width="202" height="130" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="343" y="38" text-anchor="middle" fill="#7cd8ff" font-size="12.5" font-weight="700" ${F}>引擎熄火靜態目視重點</text>
+      <line x1="266" y1="68" x2="420" y2="68" stroke="#475569" stroke-width="3" stroke-dasharray="4 3"/>
+      <path d="M266 68 Q343 86 420 68" fill="none" stroke="#3ddc84" stroke-width="4"/>
+      <line x1="343" y1="46" x2="343" y2="72" stroke="#ffd166" stroke-width="2.5"/>
+      <polygon points="343,77 338,68 348,68" fill="#ffd166"/>
+      <text x="343" y="98" text-anchor="middle" fill="#3ddc84" font-size="11.5" font-weight="700" ${F}>皮帶按壓約 10kg ➔ 位移約 1cm</text>
+      <text x="343" y="118" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>壓縮機無油污・空氣間隙適當</text>
+      <text x="343" y="136" text-anchor="middle" fill="#ffd166" font-size="11" ${F}>徒手轉動「驅動板」確認阻力正常</text>
+      <text x="230" y="170" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>嚴禁只補冷媒不查漏！原廠貼紙若標示已含螢光劑則勿重複添加</text>
+    `, 'wide');
+  }
+
+  function pipeTempZones() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <text x="230" y="24" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>離合器 ON 期間：三段冷媒管路測溫位置與車底排水檢視</text>
+      <!-- 三段管路卡片 -->
+      <rect x="16" y="40" width="136" height="104" rx="8" fill="#16223a" stroke="#ef4444" stroke-width="2"/>
+      <text x="84" y="62" text-anchor="middle" fill="#ff8a8a" font-size="12" font-weight="700" ${F}>區段 A（高壓氣）</text>
+      <text x="84" y="84" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>壓縮機 ➔ 冷凝器</text>
+      <line x1="36" y1="102" x2="132" y2="102" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+      <text x="84" y="128" text-anchor="middle" fill="#ffd166" font-size="11" font-weight="700" ${F}>⚠ 測溫槍量測防燙</text>
+
+      <rect x="162" y="40" width="136" height="104" rx="8" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="230" y="62" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>區段 B（高壓液）</text>
+      <text x="230" y="84" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>冷凝器 ➔ 膨脹閥</text>
+      <line x1="182" y1="102" x2="278" y2="102" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+      <text x="230" y="128" text-anchor="middle" fill="#d6ecff" font-size="11" ${F}>散熱液化後液態管</text>
+
+      <rect x="308" y="40" width="136" height="104" rx="8" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="376" y="62" text-anchor="middle" fill="#7cd8ff" font-size="12" font-weight="700" ${F}>區段 C（低壓氣）</text>
+      <text x="376" y="84" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>膨脹閥 ➔ 壓縮機</text>
+      <line x1="328" y1="102" x2="424" y2="102" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="356" cy="111" r="3" fill="#bae6fd"/><circle cx="396" cy="111" r="3" fill="#bae6fd"/>
+      <text x="376" y="128" text-anchor="middle" fill="#3ddc84" font-size="11" font-weight="700" ${F}>車底排水孔滴凝結水</text>
+
+      <text x="230" y="168" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>搭配紅外線測溫槍（或熱顯像儀）比對各段管路溫度是否符合循環相態</text>
+    `, 'wide');
+  }
+
+  function visualCheckTable() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <!-- 左：引擎熄火靜態 9 項 -->
+      <rect x="16" y="18" width="206" height="130" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="119" y="38" text-anchor="middle" fill="#7cd8ff" font-size="12.5" font-weight="700" ${F}>表 6-1：引擎熄火（靜態）</text>
+      <text x="119" y="62" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>• 皮帶狀況與張力（無龜裂硬化）</text>
+      <text x="119" y="84" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>• 管路・檢修口保護蓋・無油漬</text>
+      <text x="119" y="106" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>• 膨脹閥・儲液器・冷凝器鰭片</text>
+      <text x="119" y="128" text-anchor="middle" fill="#ffd166" font-size="11.2" font-weight="700" ${F}>• 壓縮機間隙・風扇與集風罩</text>
+
+      <!-- 右：引擎發動動態（車廂＋引擎室＋底盤） -->
+      <rect x="238" y="18" width="206" height="130" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="341" y="38" text-anchor="middle" fill="#3ddc84" font-size="12.5" font-weight="700" ${F}>表 6-1：引擎發動（動態）</text>
+      <text x="341" y="62" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>• 車廂：充電燈滅・面板・風速模式</text>
+      <text x="341" y="84" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>• A/C OFF 離合器無拖曳無異音</text>
+      <text x="341" y="106" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>• A/C ON 皮帶微拍・三段管路溫度</text>
+      <text x="341" y="128" text-anchor="middle" fill="#ffd166" font-size="11.2" font-weight="700" ${F}>• 底盤：蒸發器排水孔滴出凝結水</text>
+      <text x="230" y="170" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>空調檢修三大步驟順序：① 目視與作用檢查 ➔ ② 儀器檢漏 ➔ ③ 性能測試</text>
+    `, 'wide');
+  }
+
   function ref(svgHtml, wide = false) {
     return el => {
       el.innerHTML = svgHtml;
@@ -2081,6 +2189,7 @@ const QFIG = (() => {
     ntcCurve25k, sunloadCurve, pressureCapCut, trimPanelSafe,
     hvacAirboxFlow, blowerResistor4Spd, blowerLockAndFilter, heaterCoreEvapSop,
     coolantHeaterLoop, condFanCheck, heaterHoseTip, coolantBleedTest,
+    cyclePTGraph, oilLeakInspect, pipeTempZones, visualCheckTable,
     ref
   };
 })();
