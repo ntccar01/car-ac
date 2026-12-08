@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>虛擬實作檢定 P4｜電子式冷媒探漏儀 ＆ UV 螢光劑雙重檢漏</title>
+<style>
+:root{--bg:#0a1120;--panel:#121c30;--panel2:#18243d;--line:#2a3a5c;--ink:#e6ecf5;--mut:#9fb0cf;--acc:#ffb020;--acc2:#38c6ff;--ok:#3ad07a;--bad:#ff5d5d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line)}
+header h1{font-size:20px;margin:0}header .tag{background:var(--acc);color:#1a1200;font-weight:700;border-radius:8px;padding:2px 10px}
+header a{color:var(--acc2);margin-left:auto}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:12px;padding:12px 16px}
+@media(max-width:980px){.main{grid-template-columns:1fr}}
+.stage{position:relative;background:#0d1526;border:1px solid var(--line);border-radius:14px;overflow:hidden;align-self:start}
+svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
+.side{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:16px;color:var(--acc)}
+.stat{display:flex;gap:10px;flex-wrap:wrap;font-size:15px}.stat b{font-size:20px}
+.steps{margin:0;padding-left:22px;font-size:14px;line-height:1.55;max-height:310px;overflow:auto}.steps li.done{color:var(--ok)}.steps li.now{color:var(--acc);font-weight:700}
+.log{font-size:13px;line-height:1.5;max-height:175px;overflow:auto;color:var(--mut)}.log .m{color:var(--bad);font-weight:700}.log .d{color:#ffb86b}.log .g{color:var(--ok)}
+button{font:inherit;font-size:15px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:7px 12px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#1a1200;font-weight:700}button:disabled{opacity:.45;cursor:default}
+select,input{font:inherit;font-size:14px;padding:5px 7px;border-radius:8px;border:1px solid var(--line);background:#0d1526;color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+#menu{position:absolute;display:none;z-index:5;background:#0b1424f4;border:2px solid var(--acc);border-radius:12px;padding:8px;min-width:250px;max-width:356px;box-shadow:0 8px 30px #000a}
+#menu .t{font-size:13px;color:var(--mut);margin:0 4px 6px}#menu button{display:block;width:100%;text-align:left;margin:4px 0;font-size:14.5px;line-height:1.4}#menu button.checked{background:#123826;border-color:var(--ok);color:#86efac;font-weight:700}#menu button.checked:hover{background:#174a32}
+#alert{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#000a;z-index:8}
+#alert .box{background:var(--panel);border:3px solid var(--bad);border-radius:16px;padding:20px 24px;max-width:560px;text-align:center}
+#alert h2{margin:0 0 8px;color:var(--bad)}#alert p{font-size:17px;line-height:1.6}
+.result{font-size:15px;line-height:1.6}.result table{width:100%;border-collapse:collapse;font-size:14px}.result td{border-bottom:1px solid var(--line);padding:4px 6px}
+.pass{color:var(--ok);font-size:26px;font-weight:800}.fail{color:var(--bad);font-size:26px;font-weight:800}
+.cert{border:3px double var(--ok);border-radius:12px;padding:10px;margin-top:8px;text-align:center}
+.hint{font-size:13px;color:var(--mut)}
+.steps .why{font-weight:400;color:#ffd23f;font-size:13px;margin:2px 0 4px}.steps li.wk{margin-bottom:6px}.steps li.blink{background:#ffb02033;border-radius:6px}
+</style></head><body>
+<script src="firebase-config.js"></script><script src="score.js"></script>
+<header><span class="tag">虛擬實作 P4</span><h1>電子式探漏儀 ＆ UV 螢光劑雙重檢漏</h1><span class="hint">通過「檢定模式」取得儀器檢漏實車操作資格（課本 6-2，p174–179）</span><a href="index.html">← 課程首頁</a></header>
+<div class="main">
+  <div class="stage"><svg id="sv" viewBox="0 0 1000 620"></svg><div id="menu"></div>
+    <div id="alert"><div class="box"><h2 id="aT"></h2><p id="aP"></p><button class="pri" id="aB">知道了</button></div></div></div>
+  <div class="side">
+    <div class="card" id="setup"></div>
+    <div class="card"><div class="stat"><span>模式：<b id="sMode">—</b></span><span>⏱ <b id="sTime">0:00</b></span><span>分數 <b id="sScore">100</b></span></div>
+      <div class="row hint" id="sPpe"></div>
+      <div class="row"><button id="hintB" style="display:none">💡 提示</button></div><div id="hintMsg" style="color:#ffd23f;font-size:14.5px;font-weight:700"></div></div>
+
+    <div class="card" id="recCard" style="display:none"><h3>📝 雙重檢漏診斷紀錄單</h3>
+      <div class="row"><label style="font-size:13.5px">① 引擎室真實洩漏點（已吹淨複驗）：</label>
+        <select id="rJoint" style="width:100%">
+          <option value="">請選擇引擎室洩漏部位…</option>
+          <option value="1">① 壓縮機軸封與高低壓接頭</option>
+          <option value="2">② 冷凝器進出口與散熱管</option>
+          <option value="3">③ 儲液器與壓力感知器接頭</option>
+          <option value="4">④ 膨脹閥前後管路接頭</option>
+          <option value="5">⑤ 高低壓檢修閥接口</option>
+        </select></div>
+      <div class="row"><label style="font-size:13.5px">② 車底冷氣排水口（UV 照光判讀）：</label>
+        <select id="rEvap" style="width:100%">
+          <option value="">請選擇排水口／蒸發器狀態…</option>
+          <option value="leak">發現黃綠螢光反應 ➔ 判定「蒸發器」洩漏</option>
+          <option value="ok">無螢光反應 ➔ 蒸發器正常無洩漏</option>
+        </select></div>
+      <div class="row"><button class="pri" id="bRecGo">送出檢漏報告</button><span class="hint" id="mRec"></span></div></div>
+
+    <div class="card" id="stepCard"><h3 id="stepTitle">📋 工作單</h3><ol class="steps" id="steps"></ol></div>
+    <div class="card"><h3>操作紀錄</h3><div class="log" id="log"></div></div>
+  </div>
+</div>
+<script>
+/* ===== P4 虛擬實作檢定：電子式冷媒探漏儀 ＆ UV 螢光劑檢漏（課本 6-2，p174–179） ===== */
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const LIMIT = 600, PASS = 80, HINT_MAX = 3, HINT_PASS = 2, IDLE = 45;
+const MODE = { guide: '練習 1：導引', mock: '練習 2：工作單', exam: '檢定' };
+
+const SPOTS = {
+  1: '① 壓縮機軸封與接頭',
+  2: '② 冷凝器進出口接頭',
+  3: '③ 儲液器與壓力感知器',
+  4: '④ 膨脹閥前後接頭',
+  5: '⑤ 高低壓維修閥接口'
+};
+
+/* ===== 評分規準（對齊課本 6-2 與第 16 次實作檢核表） ===== */
+const MAJOR = {
+  noPpe: '未穿戴防油污手套與護目鏡即操作冷媒檢漏設備或接觸螢光劑化學品',
+  ventGas: '系統壓力不足時擅自按壓閥芯將冷媒直接排放至大氣，或灌入壓縮空氣加壓（爆炸與違法風險！）',
+  probeDirty: '將電子探漏儀前端「取樣探測頭」直接插入冷凍油泥或積水中，污染損壞感測器（課本 p175）',
+  uvBareEye: '使用紫外線（UV）燈照光時未配戴護目鏡，或拿 UV 燈直視照射眼睛傷眼（課本 p176）',
+  wrongDye: '混用不同冷媒種類（R-1234yf／不相容）之螢光劑套件造成系統交叉污染損壞（課本 p176、178）',
+  time: '超過檢定時間（10 分鐘）未完成',
+};
+const DED = {
+  skipVisual: ['使用儀器檢漏前未先執行全系統「目視油漬檢查」（課本 p175、177）', 5],
+  fanOn: ['使用電子探漏儀時未關閉工作區電風扇（空氣對流吹散冷媒，p177）', 10],
+  lowPress: ['系統冷媒壓力低於 350 kPa 未先回收抽真空重新定量充填即強行檢漏（p177）', 10],
+  noWarmup: ['電子探漏儀未完成開機溫機與歸零校準即直接探測（p177）', 5],
+  fastMove: ['檢查管路接頭時未切換為「< 6 mm/秒」慢速繞圈模式（移速過快漏判，p177）', 5],
+  notAll5: ['未由高壓側往低壓側徹底巡檢完全部 5 處部位即送出報告（p175 注意事項 6）', 10],
+  noAirRe: ['對警報響起處未以「壓縮空氣吹淨並重複探測」排除周邊化學殘氣假警報（p178）', 5],
+  dupDye: ['引擎室貼紙已標示含螢光劑卻重複添加，或未含螢光劑卻漏加／未貼標籤（p178–179）', 10],
+  wrongGog: ['UV 紫外線照光時未配戴「黃色」專用防 UV 護目鏡（誤戴透明鏡，p189 重點 14）', 10],
+  brightBay: ['未將工作區切換至「陰暗無強光環境」即實施 UV 照光檢漏（顯色不佳，p176）', 5],
+  noDrainCheck: ['未頂升照射「車底冷氣排水口」檢查蒸發器是否洩漏（p179 步驟 5）', 10],
+  recErr: ['檢漏診斷紀錄單之洩漏部位或蒸發器排水口判讀錯誤', 15],
+  notRec: ['未填寫送出雙重檢漏診斷紀錄單', 15],
+  noCleanCap: ['檢漏後未清洗殘留螢光劑，或未複測維修閥並裝回 H/L 保護蓋（p178–179）', 10],
+  devOnEnd: ['完成作業時電子探漏儀或 UV 紫外線燈電源未關閉', 5],
+  hint: ['使用提示卡', 5],
+};
+const CAT = {
+  環境與壓力準備: ['skipVisual', 'fanOn', 'lowPress', 'noWarmup'],
+  電子探漏儀操作: ['fastMove', 'notAll5', 'noAirRe'],
+  螢光劑與UV照光: ['dupDye', 'wrongGog', 'brightBay', 'noDrainCheck'],
+  判讀紀錄與收尾: ['recErr', 'notRec', 'noCleanCap', 'devOnEnd'],
+  提示: ['hint'],
+};
+
+const STEPS = [
+  ['ppeVisual', '穿戴防油污手套＋護目鏡，並先執行引擎室「目視油漬檢查」'],
+  ['envPress', '關閉廠房電風扇，並確認系統壓力 ≥ 350 kPa（不足則回收定量重填）'],
+  ['snifferCfg', '開啟電子探漏儀「溫機歸零」，設定距測點 5 mm ＆ 接頭慢速（< 6 mm/s）'],
+  ['sniffAll5', '由高壓往低壓徹底探測全部 5 處部位（壓縮機➔冷凝器➔儲液器➔膨脹閥➔維修閥）'],
+  ['airRecheck', '對警報響起處執行「壓縮空氣吹淨並複測」，排除化學殘氣假警報'],
+  ['dyePrep', '查閱引擎室貼紙：已含螢光劑則不重加；未含則由 L 口倒置加注 SAE J2297 運轉 20 分鐘並貼標籤'],
+  ['uvSetup', '換戴「🟡 黃色防 UV 護目鏡」，將工位切為「🌑 陰暗無強光區」並開 UV 燈'],
+  ['uvInspect', '以 UV 燈照射確認引擎室漏點，並頂升照射「車底冷氣排水口」檢查蒸發器'],
+  ['report', '於右側填寫並送出「📝 雙重檢漏診斷紀錄單」'],
+  ['cleanCap', '洗淨零件殘留螢光劑，以探漏儀複測維修閥無漏並裝回 H/L 保護蓋'],
+  ['wrapUp', '關閉電子探漏儀與 UV 燈電源，按「完成作業 ✔」'],
+];
+
+const WORK = [
+  { t: '一、防護・目視與環境壓力準備', d: '戴手套護目鏡＋目視查油漬、關風扇無對流、確認壓力 ≥ 350 kPa', k: ['ppeVisual', 'envPress'] },
+  { t: '二、電子式探漏儀全系統抓漏', d: '溫機歸零＋設 <6 mm/s 慢速 ➔ 5 處全測 ➔ 壓縮空氣吹淨複驗真漏點', k: ['snifferCfg', 'sniffAll5', 'airRecheck'] },
+  { t: '三、螢光劑確認與 UV 照光檢漏', d: '查貼紙（禁重複加／或 L 口倒置加 SAE J2297）➔ 戴黃色護目鏡＋陰暗區照引擎室與車底排水口', k: ['dyePrep', 'uvSetup', 'uvInspect'] },
+  { t: '四、診斷紀錄與清潔保護蓋收尾', d: '送出檢漏報告 ➔ 洗淨殘留螢光劑＋測維修閥蓋回保護蓋 ➔ 關閉儀器完工', k: ['report', 'cleanCap', 'wrapUp'] },
+];
+
+const WHY = {
+  ppeVisual: '課本 p175、177：操作任何檢漏儀器前必戴護具，並先目視檢查所有管路接頭有無冷凍油污漬以提高效率。',
+  envPress: '課本 p177：空氣對流會吹走微量冷媒須關風扇；且 20℃ 時系統至少須有 350 kPa 以上壓力，不足須先回收抽真空重新定量充填！',
+  snifferCfg: '探漏儀需數分鐘溫機歸零；取樣頭保持距測點約 5 mm（禁碰油水），繞接頭周圍須低於 6 mm/秒慢速移動。',
+  sniffAll5: '課本 p175 注意事項 6：應從壓力高的組件著手並「徹底檢漏全系統所有接頭」，不可一看到反應就停下漏抓其他漏點！',
+  airRecheck: '課本 p178 步驟 10：防凍劑、玻璃清洗液等殘氣會誤觸發探漏儀，須用壓縮空氣吹淨懷疑部位再複測確認真漏！',
+  dyePrep: '課本 p178–179：先看貼紙確認是否已含螢光劑（永久有效禁重複加！）；若無則用 SAE J2297 由低壓口倒置加注、開冷氣運轉 ≥20 分鐘並貼標籤。',
+  uvSetup: '課本 p176、p189 重點 14：停放陰暗工作區可提高螢光顯色對比，且必須配戴「黃色」專用防紫外線護目鏡保護眼睛！',
+  uvInspect: '課本 p179、p190 評量 4：除照射引擎室接頭外，頂升照射「車底冷氣排水口」若呈螢光色塊即代表風箱內「蒸發器」洩漏！',
+  report: '綜合電子探漏儀吹淨複驗結果與 UV 燈排水口照光反應，準確填報洩漏部位（雙重交叉驗證防誤判）。',
+  cleanCap: '課本 p178–179：務必洗淨殘留螢光劑防日後誤判，並用探漏儀確認高低壓維修閥無漏後裝回 H/L 保護蓋。',
+  wrapUp: '收工前關閉電子探漏儀與 UV 紫外線燈電源（長期不用應取出乾電池防漏液），完成檢定！',
+};
+
+const HINT = {
+  ppeVisual: '先點左上角穿戴「🧤 防護具（手套＋護目鏡）」，再點下方「🚘 引擎室巡檢區」選目視油漬檢查。',
+  envPress: '點中上方的「🌬️ 廠房風扇」關閉它；若右上角「系統壓力」低於 350 kPa，點它執行回收定量重填！',
+  snifferCfg: '點右側「📡 電子式冷媒探漏儀」完成開機溫機歸零，並確認探測移速設為「< 6 mm/秒（接頭慢速）」。',
+  sniffAll5: '依序點選左側引擎室 ①壓縮機 ➔ ②冷凝器 ➔ ③儲液器 ➔ ④膨脹閥 ➔ ⑤維修閥，選擇「📡 以探漏儀繞圈探測」。',
+  airRecheck: '對剛剛探漏儀響警報的部位再點一次，選擇「💨 以壓縮空氣吹淨後重複探測確認」！',
+  dyePrep: '點選車頭左上方的「🏷️ 引擎室冷媒貼紙」查看是否已含螢光劑，並選擇正確的處置方式。',
+  uvSetup: '點左上角防護具換戴「🟡 黃色防 UV 護目鏡」、點中上方切換「🌑 陰暗工作區」，再點右下開啟「🔦 UV 紫外線燈」。',
+  uvInspect: '開啟 UV 燈後，點選引擎室疑似漏點照射確認，並點左下角「🔧 頂升車底：冷氣排水口」照射檢查蒸發器！',
+  report: '在右側「📝 雙重檢漏診斷紀錄單」選出真實漏點與排水口判讀結果，按「送出檢漏報告」。',
+  cleanCap: '點右上工具架或引擎室執行「🧽 洗淨殘留螢光劑」與「🧢 複測維修閥並蓋回 H/L 保護蓋」。',
+  wrapUp: '點右側關閉「📡 電子探漏儀」與「🔦 UV 紫外線燈」電源，最後按右下角「完成作業 ✔」。',
+};
+
+let S = null, timer = null, who = { cls: store.get('act_cls'), grp: store.get('act_grp'), op: store.get('p4_op') || '1' };
+
+function fresh(mode) {
+  // 練習 1 固定情境：初始壓力不足(210 kPa)練回收重填、原廠貼紙已含螢光劑、真漏在 ③儲液器、假警報殘氣在 ②冷凝器、排水口有螢光(蒸發器微漏)
+  const realLeak = mode === 'guide' ? 3 : [1, 3, 4][Math.floor(Math.random() * 3)];
+  const fakeVapor = realLeak === 2 ? 1 : 2;
+  const initKpa = mode === 'guide' ? 210 : (Math.random() < 0.65 ? 205 : 490);
+  const preDyed = mode === 'guide' ? true : (Math.random() < 0.5);
+  const evapLeak = mode === 'guide' ? true : (Math.random() < 0.55);
+
+  S = {
+    mode, t0: Date.now(), sec: 0, end: false,
+    gloves: false, goggle: 'none',          // 'none' | 'clear' | 'yellow'
+    visualDone: false,
+    fan: true, darkBay: false,
+    kpa: initKpa,
+    preDyed, dyeHandled: false, dyeReady: preDyed, stickerApplied: preDyed,
+    realLeak, fakeVapor, evapLeak,
+    snifferOn: false, warmed: false, slowMode: false, activeSpot: null,
+    sniffed: new Set(), blown: new Set(), confirmedReal: false, clearedFake: false,
+    uvOn: false, uvEngineChecked: false, uvDrainChecked: false,
+    rec: null,
+    washed: false, capsOn: false,
+    ded: {}, major: null, majors: [], log: [], done: new Set(),
+    hints: 0, lastAct: Date.now(), nudged: false, flash: 0, hintMsg: ''
+  };
+  $('#rJoint').value = ''; $('#rEvap').value = ''; $('#mRec').textContent = '';
+  clearInterval(timer); timer = setInterval(tick, 500);
+  log(`開始${MODE[mode]}。廠房室溫 20℃，目前廠房風扇開啟、系統冷媒靜態壓力 ${S.kpa} kPa。`, 'g');
+  render();
+}
+
+function tick() {
+  if (!S || S.end) return;
+  S.sec = (Date.now() - S.t0) / 1000;
+  $('#sTime').textContent = fmt(S.sec);
+  if (S.mode === 'exam' && S.sec > LIMIT) major('time');
+  if (S.mode !== 'guide' && !S.nudged && Date.now() - S.lastAct > IDLE * 1000) {
+    S.nudged = true; S.flash = Date.now();
+    const w = curWork();
+    if (w >= 0) { log(`⏳ 停頓提醒：目前在工作單「${WORK[w].t}」。`, 'd'); render(); }
+  }
+  if (S.flash && Date.now() - S.flash < 4500) {
+    const el = document.querySelector('.wk.now');
+    if (el) el.classList.toggle('blink');
+  }
+}
+
+const curWork = () => WORK.findIndex(w => w.k.some(k => !S.done.has(k)));
+const nextStep = () => STEPS.find(([k]) => !S.done.has(k));
+function log(s, c = '') { S.log.unshift(`<div class="${c}">[${fmt(S.sec || 0)}] ${s}</div>`); }
+function ded(k) {
+  if (S.ded[k]) return;
+  S.ded[k] = DED[k][1];
+  log(`扣分 −${DED[k][1]}：${DED[k][0]}`, 'd');
+}
+function major(k, extra = '') {
+  if (S.end) return;
+  log(`重大缺失：${MAJOR[k]}${extra}`, 'm');
+  if (S.mode === 'exam') { S.major = k; finish(); }
+  else {
+    S.majors.push(k);
+    showAlert('⚠ 重大缺失', `${MAJOR[k]}${extra}<br><br>檢定模式中，這一項會<b>直接不及格</b>。<br>（練習模式可繼續完成操作）`);
+  }
+}
+const score = () => Math.max(0, 100 - Object.values(S.ded).reduce((a, b) => a + b, 0));
+
+function showAlert(t, p) { $('#aT').textContent = t; $('#aP').innerHTML = p; $('#alert').style.display = 'flex'; }
+$('#aB').onclick = () => { $('#alert').style.display = 'none'; };
+
+function menu(x, y, title, items) {
+  const m = $('#menu'), st = $('.stage').getBoundingClientRect(), sv = $('#sv').getBoundingClientRect(), k = sv.width / 1000;
+  m.innerHTML = `<div class="t">${title}</div>` + items.map((it, i) => `<button data-i="${i}" class="${/^\s*[✔✓✅]/.test(it[0]) ? 'checked' : ''}">${it[0]}</button>`).join('') + '<button data-i="x">✕ 取消</button>';
+  m.style.display = 'block';
+  let L = x * k + 10, T = y * k + 10;
+  if (L + 290 > st.width) L = Math.max(6, st.width - 300);
+  if (T + m.offsetHeight > st.height) T = Math.max(6, st.height - m.offsetHeight - 8);
+  m.style.left = L + 'px'; m.style.top = T + 'px';
+  m.querySelectorAll('button').forEach(b => b.onclick = e => {
+    e.stopPropagation(); m.style.display = 'none';
+    if (b.dataset.i !== 'x') { items[+b.dataset.i][1](); after(); }
+  });
+}
+
+function snifferState() {
+  if (!S || !S.snifferOn) return { led: 0, txt: 'OFF（未開機）', sub: '點右側探漏儀開機溫機歸零', col: '#64748b' };
+  if (!S.warmed) return { led: 1, txt: '尚未歸零校準', sub: '請點探漏儀執行溫機與環境歸零', col: '#ffd166' };
+  const sp = S.activeSpot;
+  if (!sp) return { led: 1, txt: 'READY（最左綠燈恆亮）', sub: `待測中｜移速：${S.slowMode ? '<6 mm/s 接頭慢速✔' : '40 mm/s 過快!'}`, col: '#3ad07a' };
+  if (S.kpa < 350 || S.fan) {
+    return { led: 1, txt: '無反應（環境／壓力異常）', sub: S.kpa < 350 ? '⚠ 壓力 <350 kPa 無法偵測！' : '⚠ 風扇未關氣流吹散冷媒！', col: '#ffb020' };
+  }
+  if (sp === S.realLeak) {
+    if (!S.slowMode) return { led: 2, txt: '訊號閃爍微弱（移速過快）', sub: '⚠ 請切至 <6 mm/s 慢速繞接頭一圈！', col: '#ffb020' };
+    return {
+      led: 6,
+      txt: '🚨 嗶—嗶—嗶！（滿格警報）',
+      sub: S.blown.has(sp) ? `✔ 吹淨複驗仍滿格：${SPOTS[sp]} 真漏！` : `疑似洩漏：請執行「壓縮空氣吹淨複驗」！`,
+      col: '#ff5d5d'
+    };
+  }
+  if (sp === S.fakeVapor && !S.blown.has(sp)) {
+    return { led: 4, txt: '⚠️ 嗶—嗶！（中度警報）', sub: '周邊有清洗液殘氣，請吹淨後複測確認！', col: '#ffb020' };
+  }
+  return { led: 1, txt: '🟢 正常無洩漏（1 格恆亮）', sub: `已檢測：${SPOTS[sp]}${S.blown.has(sp) ? '（吹淨後無反應）' : ''}`, col: '#3ad07a' };
+}
+
+function after() {
+  checkSteps();
+  if (S.hintMsg && S.hintStep !== nextStep()?.[0]) S.hintMsg = '';
+  S.hintStep = nextStep()?.[0];
+  render();
+}
+
+function requirePpe() {
+  if (!S.gloves || S.goggle === 'none') {
+    major('noPpe');
+    return false;
+  }
+  return true;
+}
+
+function act(obj, x, y) {
+  if (!S || S.end) return;
+  S.lastAct = Date.now(); S.nudged = false; S.flash = 0;
+
+  if (obj.startsWith('spot')) {
+    const idx = +obj.slice(4);
+    return handleSpotMenu(idx, x, y);
+  }
+
+  switch (obj) {
+    case 'ppe':
+      return menu(x, y, '個人防護裝備櫃（課本 6-1、6-2 規範）', [
+        [`${S.gloves && S.goggle === 'clear' ? '✔ ' : ''}穿戴「耐油污手套 ＋ 一般透明安全護目鏡」（一般與探漏儀作業）`, () => {
+          S.gloves = true; S.goggle = 'clear';
+          log('已穿戴耐油污護手套與透明護目鏡。', 'g');
+        }],
+        [`${S.gloves && S.goggle === 'yellow' ? '✔ ' : ''}穿戴「耐油污手套 ＋ 🟡 黃色防紫外線專用護目鏡」（UV 照光必備！）`, () => {
+          S.gloves = true; S.goggle = 'yellow';
+          log('已穿戴耐油污手套與「黃色防紫外線護目鏡」（高對比顯色且防 UV 傷眼）。', 'g');
+        }],
+        ['脫下護目鏡裸眼作業', () => {
+          S.goggle = 'none';
+          if (S.uvOn) major('uvBareEye');
+          else log('⚠ 已脫下護目鏡，操作檢漏前務必重新戴上！', 'd');
+        }]
+      ]);
+
+    case 'fan':
+      return menu(x, y, `工作區工業風扇（目前：${S.fan ? '🌬️ 開啟送風中' : '🟢 已關閉無對流'}）`, [
+        [S.fan ? '關閉工作區風扇（消除空氣對流，防微量冷媒被吹散）' : '開啟工作區風扇', () => {
+          S.fan = !S.fan;
+          log(S.fan ? '⚠ 已開啟廠房風扇（注意空氣對流會干擾電子探漏儀！）。' : '已關閉工作區風扇，檢漏環境無明顯空氣對流。', S.fan ? 'd' : 'g');
+        }]
+      ]);
+
+    case 'light':
+      return menu(x, y, `廠房工作區照明（目前：${S.darkBay ? '🌑 陰暗無強光區' : '☀️ 一般明亮照明'}）`, [
+        [S.darkBay ? '切換回一般明亮照明' : '🌑 移至「較陰暗無強光工作區」（提高 UV 螢光劑顯色效果）', () => {
+          S.darkBay = !S.darkBay;
+          log(S.darkBay ? '車輛已停放於陰暗無強光頂車工位，利於 UV 螢光顯色觀察。' : '已切換為一般明亮照明。', 'g');
+        }]
+      ]);
+
+    case 'press':
+      return menu(x, y, `系統冷媒靜態壓力（20℃ 目前：${S.kpa} kPa｜標準 ≥ 350 kPa）`, [
+        S.kpa < 350
+          ? ['♻️ 連接回收充填機：全部回收計重 ➔ 抽真空 ➔ 重新定量充填 R-134a 至標準壓力', () => {
+              if (!requirePpe()) return;
+              S.kpa = 520;
+              log('已完成冷媒回收（確認原存量偏少）、抽真空並定量充填規定量冷媒，目前靜態壓力 520 kPa（≥ 350 kPa ✔）。', 'g');
+            }]
+          : ['✔ 系統壓力已高於 350 kPa（符合電子探漏儀檢漏條件）', () => {}],
+        ['直接灌入 600 kPa 高壓空氣與殘留冷媒混合加壓抓漏', () => { major('ventGas'); }],
+        ['按壓低壓閥芯把剩餘冷媒直接排進大氣', () => { major('ventGas'); }]
+      ]);
+
+    case 'visualBtn':
+      return menu(x, y, '檢漏前第一步：全系統目視外觀巡檢（課本 p175、177）', [
+        ['👀 目視檢查所有軟硬管、接頭、軸封與冷凝器有無冷凍油污漬或腐蝕，並清潔周邊化學溶劑殘留', () => {
+          if (!requirePpe()) return;
+          S.visualDone = true;
+          log(`完成全系統目視檢查：發現局部接頭有疑似微油霧跡象，且已清除周邊防凍劑／溶劑干擾物。`, 'g');
+        }]
+      ]);
+
+    case 'sticker':
+      return menu(x, y, `🏷️ 引擎室淺藍色空調貼紙：「R-134a｜${S.preDyed ? '出廠已充填含螢光劑冷媒' : '未標註含螢光劑'}」`, [
+        ['確認原廠「已含螢光劑」➔ 嚴禁重複添加，直接進入 UV 燈照光程序', () => {
+          if (!requirePpe()) return;
+          if (!S.preDyed) {
+            ded('dupDye');
+            log('⚠ 貼紙並未標示含螢光劑！若不加注螢光劑將照不出任何螢光反應，請改由低壓口加注 SAE J2297 螢光劑！', 'd');
+            return;
+          }
+          S.dyeHandled = true; S.dyeReady = true;
+          log('確認系統原廠已含螢光劑，遵守「不重複加注」規範，可直接實施 UV 燈照光檢漏！', 'g');
+        }],
+        ['由低壓 L 口倒置加注「SAE J2297 認可 R-134a 螢光劑」➔ 開最冷運轉 20 分鐘 ➔ 抹布包覆拆管並貼已加螢光劑標籤', () => {
+          if (!requirePpe()) return;
+          if (S.preDyed) {
+            ded('dupDye');
+            S.dyeHandled = true;
+            log('扣分：貼紙已標明原廠含螢光劑！重複添加會稀釋劣化冷凍油（課本 p178、190 實務 4）。', 'd');
+            return;
+          }
+          S.dyeHandled = true; S.dyeReady = true; S.stickerApplied = true;
+          log('已由低壓檢修口倒置加注 SAE J2297 螢光劑、運轉空調 20 分鐘充分混合，並於引擎室貼妥標示貼紙！', 'g');
+        }],
+        ['拿隔壁車用的「R-1234yf 專用螢光劑罐」硬接灌入系統', () => { major('wrongDye'); }]
+      ]);
+
+    case 'sniffer':
+      return menu(x, y, `📡 電子式冷媒探漏儀（${S.snifferOn ? '已開機' : 'OFF'}｜${S.slowMode ? '<6 mm/s 接頭慢速' : '40 mm/s 快速'}）`, [
+        [!S.snifferOn ? '🟢 開機溫機數分鐘，並於潔淨空氣中執行「歸零校準」' : '🔄 重新於潔淨空氣執行歸零校準', () => {
+          if (!requirePpe()) return;
+          S.snifferOn = true; S.warmed = true;
+          log('電子探漏儀已完成溫機與歸零校準，最左邊綠色 LED 恆亮待命。', 'g');
+        }],
+        [`${S.slowMode ? '✔ ' : ''}切換探測速度：接頭周圍「< 6 mm/秒」慢速繞圈・保持距測點約 5 mm`, () => {
+          S.slowMode = true;
+          log('已設定標準探測手法：取樣頭距測點約 5 mm（不碰觸油污），繞接頭低於 6 mm/秒慢速移動。', 'g');
+        }],
+        ['切換為「40 mm/秒」快速揮掃省時間', () => {
+          S.slowMode = false;
+          log('⚠ 切換為 40 mm/秒快速揮掃（超過管路 30 mm/s 與接頭 6 mm/s 上限，極易漏判！）。', 'd');
+        }],
+        ['🔴 關閉電子探漏儀電源（收工省電保養）', () => {
+          S.snifferOn = false; S.activeSpot = null;
+          log('已關閉電子式冷媒探漏儀電源。', 'g');
+        }]
+      ]);
+
+    case 'uvLamp':
+      return menu(x, y, `🔦 UV 紫外線檢漏燈（目前：${S.uvOn ? '開啟照射中' : 'OFF'}）`, [
+        [!S.uvOn ? '🟣 開啟 UV 紫外線燈準備照光檢漏' : '🔴 關閉 UV 紫外線燈電源', () => {
+          if (!S.uvOn) {
+            if (!S.gloves || S.goggle === 'none') { major('uvBareEye'); return; }
+            if (S.goggle !== 'yellow') ded('wrongGog');
+            if (!S.darkBay) ded('brightBay');
+            S.uvOn = true;
+            log(`已開啟 UV 紫外線燈！請點選左上「引擎室接頭（如 ③）」照射確認，並點左下「車底排水口」照射檢查蒸發器！`, 'g');
+          } else {
+            S.uvOn = false;
+            log('已關閉 UV 紫外線檢漏燈。', 'g');
+          }
+        }],
+        ...(S.uvOn ? [[`${S.uvEngineChecked ? '✔ ' : ''}🔦 持 UV 燈多角度照射「引擎室冷媒管路與接頭」確認螢光漏點`, () => {
+          if (S.goggle === 'none') { major('uvBareEye'); return; }
+          if (!S.dyeReady) { log('系統尚未備妥螢光劑，請先查看「🏷️ 引擎室冷媒貼紙」！', 'd'); return; }
+          S.uvEngineChecked = true;
+          log(`✨ 持 UV 燈照射引擎室各接頭：於 ${SPOTS[S.realLeak]} 發現鮮豔黃綠螢光色塊，與電子探漏儀雙重吻合！`, 'g');
+        }]] : []),
+        ['裸眼直視紫外線燈頭檢查亮度', () => { major('uvBareEye'); }]
+      ]);
+
+    case 'drain':
+      return menu(x, y, '🔧 車輛頂升底盤：蒸發器冷氣排水口（課本 p179 步驟 5）', [
+        ['🔦 以 UV 紫外線燈照射「冷氣排水口」觀察有無螢光劑反應', () => {
+          if (!S.uvOn) { log('請先點右下角開啟「🔦 UV 紫外線燈」再照射排水口！', 'd'); return; }
+          if (S.goggle === 'none') { major('uvBareEye'); return; }
+          if (S.goggle !== 'yellow') ded('wrongGog');
+          if (!S.darkBay) ded('brightBay');
+          if (!S.dyeReady) { log('系統內尚未充填螢光劑，照射不到任何螢光！請先點「🏷️ 引擎室冷媒貼紙」完成螢光劑準備。', 'd'); return; }
+          S.uvDrainChecked = true;
+          if (S.evapLeak) {
+            log('✨ 車底冷氣排水口呈現「鮮豔黃綠螢光色塊」！（且探漏儀複驗有微反應）➔ 代表風箱內「蒸發器」周邊洩漏！', 'g');
+          } else {
+            log('🟢 車底冷氣排水口僅為清澈凝結水，完全無螢光反應 ➔ 判定車內「蒸發器」正常無洩漏！', 'g');
+          }
+        }]
+      ]);
+
+    case 'cleanBox':
+      return menu(x, y, '🧽 完工清潔與維修閥保護蓋復原（課本 p178–179）', [
+        ['以水／專用清潔劑徹底洗淨殘留螢光劑，並用探漏儀複測維修閥無漏後裝回 H/L 保護蓋', () => {
+          if (!requirePpe()) return;
+          S.washed = true; S.capsOn = true;
+          log('已徹底洗淨零件周邊殘留螢光劑（防日後誤判），確認高低壓維修閥無洩漏並鎖回 H/L 保護蓋！', 'g');
+        }]
+      ]);
+
+    case 'done':
+      return finishCheck();
+  }
+}
+
+function handleSpotMenu(idx, x, y) {
+  return menu(x, y, `巡檢部位 ${SPOTS[idx]}`, [
+    ['📡 以電子探漏儀保持 5 mm 距離繞接頭一圈取樣探測', () => {
+      if (!requirePpe()) return;
+      if (!S.visualDone) ded('skipVisual');
+      if (!S.snifferOn) { log('請先開啟右側「📡 電子式冷媒探漏儀」電源！', 'd'); return; }
+      if (!S.warmed) ded('noWarmup');
+      if (S.fan) ded('fanOn');
+      if (S.kpa < 350) ded('lowPress');
+      if (!S.slowMode) ded('fastMove');
+      S.activeSpot = idx;
+      if (S.kpa >= 350 && !S.fan && S.slowMode) S.sniffed.add(idx);
+
+      if (S.kpa < 350 || S.fan) {
+        log(`探測 ${SPOTS[idx]}：因${S.kpa < 350 ? '系統壓力不足 350 kPa' : '工作區風扇未關氣流吹散'}，探漏儀無有效反應！`, 'd');
+      } else if (idx === S.realLeak) {
+        if (!S.slowMode) log(`探測 ${SPOTS[idx]}：移速過快（40 mm/s），LED 僅微閃一下！請切為 <6 mm/s 慢速重測！`, 'd');
+        else log(`🚨 探測 ${SPOTS[idx]}：LED 6 格全亮並發出急促警告聲！請再點此處執行「💨 壓縮空氣吹淨複驗」！`, 'g');
+      } else if (idx === S.fakeVapor && !S.blown.has(idx)) {
+        log(`⚠️ 探測 ${SPOTS[idx]}：LED 4 格警報！但聞到周邊有擋風玻璃水殘氣，請執行「💨 壓縮空氣吹淨複驗」！`, 'd');
+      } else {
+        log(`探測 ${SPOTS[idx]}：最左綠燈恆亮，正常無洩漏。`, 'g');
+      }
+    }],
+    ['💨 以壓縮空氣清潔懷疑部位殘氣，再以探漏儀重複探測確認（課本 p178 步驟 10）', () => {
+      if (!S.snifferOn || S.kpa < 350 || S.fan || !S.slowMode) {
+        log('請先確認風扇關閉、壓力 ≥350 kPa 且探漏儀已開機設為 <6 mm/s 慢速！', 'd');
+        return;
+      }
+      S.blown.add(idx); S.activeSpot = idx; S.sniffed.add(idx);
+      if (idx === S.realLeak) {
+        S.confirmedReal = true;
+        log(`🎯 壓縮空氣吹淨 ${SPOTS[idx]} 後複測：依然滿格急促鳴叫 ➔ 100% 確診此處為真實冷媒洩漏點！`, 'g');
+      } else if (idx === S.fakeVapor) {
+        S.clearedFake = true;
+        log(`✅ 壓縮空氣吹散 ${SPOTS[idx]} 周邊玻璃水殘氣後複測：警報消失恢復 1 格綠燈 ➔ 成功排除假警報！`, 'g');
+      } else {
+        log(`吹淨複測 ${SPOTS[idx]}：無冷媒洩漏。`, 'g');
+      }
+    }],
+    ['🔦 以 UV 紫外線燈多角度照射此部位檢查螢光色塊', () => {
+      if (!S.uvOn) { log('請先開啟右下角「🔦 UV 紫外線燈」！', 'd'); return; }
+      if (S.goggle === 'none') { major('uvBareEye'); return; }
+      if (!S.dyeReady) { log('系統尚未備妥螢光劑，請先查看「🏷️ 引擎室冷媒貼紙」！', 'd'); return; }
+      S.uvEngineChecked = true;
+      if (idx === S.realLeak) {
+        log(`✨ UV 燈照射 ${SPOTS[idx]}：接頭縫隙呈現鮮豔黃綠螢光色塊，與電子探漏儀雙重吻合！`, 'g');
+      } else {
+        log(`UV 燈照射 ${SPOTS[idx]}：表面乾淨無螢光反應。`, 'g');
+      }
+    }],
+    ['把探漏儀前端取樣頭直接戳進接頭油泥裡用力刮擦', () => { major('probeDirty'); }]
+  ]);
+}
+
+/* 送出雙重檢漏診斷紀錄單 */
+$('#bRecGo').onclick = () => {
+  if (!S || S.end) return;
+  const j = +$('#rJoint').value, ev = $('#rEvap').value;
+  if (!j || !ev) { $('#mRec').textContent = '請選完兩項判讀結果！'; return; }
+  if (S.sniffed.size < 5) ded('notAll5');
+  if (!S.confirmedReal || !S.clearedFake) ded('noAirRe');
+  if (!S.uvDrainChecked) ded('noDrainCheck');
+  const okJ = j === S.realLeak;
+  const okE = ev === (S.evapLeak ? 'leak' : 'ok');
+  const ok = okJ && okE;
+  if (!ok) ded('recErr');
+  S.rec = { j, ev, ok };
+  log(`送出檢漏報告：引擎室漏點＝${SPOTS[j]}、排水口＝${ev === 'leak' ? '有螢光(蒸發器漏)' : '無螢光(蒸發器正常)'} ${ok ? '✔ 完全正確！' : '→ 判讀有誤'}`, ok ? 'g' : 'd');
+  $('#mRec').textContent = ok ? '✔ 判讀正確！請執行清潔與保護蓋收尾' : '已記錄（判讀與實車不符）';
+  after();
+};
+
+/* 提示卡 */
+$('#hintB').onclick = () => {
+  if (!S || S.end) return;
+  const n = nextStep(); if (!n) return;
+  if (S.mode === 'exam') {
+    if (S.hints >= HINT_MAX) return;
+    S.hints++; S.ded['hint' + S.hints] = DED.hint[1];
+    log(`扣分 −5：使用提示卡（第 ${S.hints} 次）`, 'd');
+  } else S.hints++;
+  S.hintMsg = HINT[n[0]]; S.lastAct = Date.now(); S.nudged = false;
+  log('💡 提示：' + HINT[n[0]]); render();
+};
+
+function checkSteps() {
+  const d = S.done;
+  if (S.gloves && S.goggle !== 'none' && S.visualDone) d.add('ppeVisual');
+  if (!S.fan && S.kpa >= 350) d.add('envPress');
+  if (S.snifferOn && S.warmed && S.slowMode) d.add('snifferCfg');
+  if (S.sniffed.size >= 5) d.add('sniffAll5');
+  if (S.confirmedReal && S.clearedFake) d.add('airRecheck');
+  if (S.dyeHandled && S.dyeReady) d.add('dyePrep');
+  if (S.goggle === 'yellow' && S.darkBay && S.uvOn) d.add('uvSetup');
+  if (S.uvEngineChecked && S.uvDrainChecked) d.add('uvInspect');
+  if (S.rec) d.add('report');
+  if (S.rec && S.washed && S.capsOn) d.add('cleanCap');
+  if (d.has('cleanCap') && !S.snifferOn && !S.uvOn) d.add('wrapUp');
+}
+
+function finishCheck() {
+  if (!S.visualDone) ded('skipVisual');
+  if (S.fan) ded('fanOn');
+  if (S.kpa < 350) ded('lowPress');
+  if (S.sniffed.size < 5) ded('notAll5');
+  if (!S.confirmedReal || !S.clearedFake) ded('noAirRe');
+  if (!S.dyeHandled || !S.dyeReady) ded('dupDye');
+  if (!S.uvDrainChecked) ded('noDrainCheck');
+  if (!S.rec) ded('notRec');
+  if (!S.washed || !S.capsOn) ded('noCleanCap');
+  if (S.snifferOn || S.uvOn) ded('devOnEnd');
+  S.done.add('wrapUp');
+  finish();
+}
+
+function finish() {
+  S.end = true; clearInterval(timer); S.sec = (Date.now() - S.t0) / 1000;
+  const sc = S.major ? 0 : score(), hintOk = S.mode !== 'exam' || S.hints <= HINT_PASS;
+  const pass = !S.major && sc >= PASS && hintOk && S.mode === 'exam';
+  const baseOf = k => k.replace(/\d$/, '');
+  const items = Object.entries(S.ded).map(([k, v]) => {
+    const base = baseOf(k);
+    return [DED[base] ? DED[base][0] + (/\d$/.test(k) ? `（第 ${k.slice(-1)} 次）` : '') : k, v, base];
+  });
+  const code = pass ? ('AC' + ((Date.now() / 1000 | 0) % 100000).toString(36).toUpperCase() + '-P4-' + who.grp + who.op) : '';
+  const okMock = S.mode !== 'exam' && !S.major && !S.majors.length && sc >= PASS;
+  const verdict = S.major ? '不及格（重大缺失）' : sc < PASS ? '未達 80 分' : !hintOk ? `不及格（提示用了 ${S.hints} 次，上限 ${HINT_PASS} 次）` : S.mode === 'exam' ? '及格 ✔' : S.majors.length ? '有重大缺失，還要再練' : '練習達標 ✔';
+  const cats = Object.entries(CAT).map(([c, ks]) => {
+    const its = items.filter(i => ks.includes(i[2])), sub = its.reduce((a, i) => a + i[1], 0);
+    return `<tr><td><b>${c}</b>${its.length ? '<br><span class="hint">' + its.map(i => esc(i[0])).join('、') + '</span>' : ''}</td><td>${sub ? '−' + sub : '✔'}</td></tr>`;
+  }).join('');
+  $('#recCard').style.display = 'none';
+  $('#stepCard').innerHTML = `<h3>${S.mode === 'exam' ? '檢定結果' : MODE[S.mode] + ' 結果'}</h3><div class="result">
+    <div class="${pass || okMock ? 'pass' : 'fail'}">${verdict}</div>
+    <div>分數 <b>${sc}</b> / 100　用時 ${fmt(S.sec)}　提示 ${S.hints} 次</div>
+    <table><tr><td><b>安全／環保紅線</b>（重大缺失）</td><td>${S.major ? '✘ ' + esc(MAJOR[S.major]) : S.majors.length ? '✘ ' + S.majors.map(k => esc(MAJOR[k])).join('；') : '✔ 無'}</td></tr>${cats}</table>
+    ${pass ? `<div class="cert">🎫 <b>儀器檢漏實車操作資格（P4）</b><br>${esc(who.cls)} 第 ${esc(who.grp)} 組・操作者 ${esc(who.op)}<br>檢定碼 <b>${code}</b><br>${new Date().toLocaleString('zh-TW')}<br><span class="hint">出示此畫面領取電子式冷媒探漏儀上實車抓漏</span></div>` : ''}
+    <div class="row"><button class="pri" id="again">再做一次</button></div></div>`;
+  $('#again').onclick = () => location.reload();
+  if (S.mode === 'exam' && window.Score) {
+    Score.submit({
+      lesson: 'AC-P4',
+      title: `電子探漏儀與螢光檢漏｜操作者${who.op}｜${pass ? '及格' : '不及格'}${S.major ? '（重大缺失）' : ''}｜提示${S.hints}次`,
+      cls: who.cls, grp: +who.grp, score: sc, total: 100, pct: sc, sec: Math.round(S.sec),
+      detail: [{ round: '操作者' + who.op, got: sc, of: 100 }].concat(items.map(([a, b]) => ({ round: a.slice(0, 20), got: -b, of: 0 }))),
+      at: new Date().toISOString()
+    }).then(r => log(r.ok ? '成績已上傳至教師大螢幕（AC-P4）。' : '成績未上傳（離線），請給老師看畫面。', r.ok ? 'g' : 'd')).then(render);
+  }
+  render();
+}
+
+function render() {
+  if (!S) return;
+  const sn = snifferState();
+  const spotCoords = {
+    1: [96, 312, '① 壓縮機軸封'],
+    2: [152, 204, '② 冷凝器接頭'],
+    3: [274, 204, '③ 儲液器接頭'],
+    4: [396, 204, '④ 膨脹閥接頭'],
+    5: [396, 312, '⑤ 維修閥接口']
+  };
+  const gogLabel = S.goggle === 'yellow' ? '🟡 黃色防UV鏡✔' : S.goggle === 'clear' ? '⚪ 透明護目鏡' : '❌ 未戴護目鏡';
+
+  $('#sv').innerHTML = `
+  <rect width="1000" height="620" fill="${S.darkBay ? '#060a14' : '#0d1526'}"/>
+
+  <!-- 1. 左上：個人防護裝備櫃 -->
+  <rect x="16" y="14" width="268" height="92" rx="12" fill="#121c30" stroke="#2a3a5c"/>
+  <text x="28" y="34" fill="#9fb0cf" font-size="13">個人防護裝備（UV 照光必換黃色鏡）</text>
+  <g data-o="ppe" style="cursor:pointer">
+    <rect x="28" y="44" width="244" height="50" rx="8" fill="#1e293b" stroke="${S.gloves && S.goggle !== 'none' ? '#3ad07a' : '#ffb020'}" stroke-width="2.2"/>
+    <text x="150" y="65" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">🧤 手套${S.gloves ? '✔' : '✘'} ｜ 🥽 ${gogLabel}</text>
+    <text x="150" y="84" fill="#ffd166" font-size="11.5" text-anchor="middle">點此穿戴／切換「黃色防紫外線護目鏡」</text>
+  </g>
+
+  <!-- 2. 中上：工作區風扇與照明環境控制 -->
+  <rect x="296" y="14" width="368" height="92" rx="12" fill="#121c30" stroke="#2a3a5c"/>
+  <text x="308" y="34" fill="#9fb0cf" font-size="13">檢漏環境控制（課本 6-2 防氣流與暗房顯色）</text>
+  <g data-o="fan" style="cursor:pointer">
+    <rect x="308" y="44" width="168" height="50" rx="8" fill="${S.fan ? '#451a1a' : '#143a27'}" stroke="${S.fan ? '#ff5d5d' : '#3ad07a'}" stroke-width="2"/>
+    <text x="392" y="66" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">${S.fan ? '🌬️ 廠房風扇：開啟!' : '🟢 廠房風扇：已關✔'}</text>
+    <text x="392" y="84" fill="#cbd5e1" font-size="11.5" text-anchor="middle">${S.fan ? '點此關閉消除氣流' : '無空氣對流干擾'}</text>
+  </g>
+  <g data-o="light" style="cursor:pointer">
+    <rect x="484" y="44" width="168" height="50" rx="8" fill="${S.darkBay ? '#1f1638' : '#1e293b'}" stroke="${S.darkBay ? '#c79bff' : '#64748b'}" stroke-width="2"/>
+    <text x="568" y="66" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">${S.darkBay ? '🌑 陰暗工位 ✔' : '☀️ 明亮工位'}</text>
+    <text x="568" y="84" fill="#cbd5e1" font-size="11.5" text-anchor="middle">${S.darkBay ? 'UV 螢光顯色最佳' : '照 UV 前點此切暗房'}</text>
+  </g>
+
+  <!-- 3. 右上：系統冷媒壓力與回收定量重填站 -->
+  <rect x="676" y="14" width="308" height="92" rx="12" fill="#121c30" stroke="#2a3a5c"/>
+  <text x="688" y="34" fill="#9fb0cf" font-size="13">系統靜態壓力（20℃ 須 ≥ 350 kPa）</text>
+  <g data-o="press" style="cursor:pointer">
+    <rect x="688" y="44" width="284" height="50" rx="8" fill="#1e293b" stroke="${S.kpa >= 350 ? '#3ad07a' : '#ff5d5d'}" stroke-width="2.5"/>
+    <text x="830" y="66" fill="${S.kpa >= 350 ? '#3ad07a' : '#ff8a8a'}" font-size="16" font-weight="800" text-anchor="middle">錶壓：${S.kpa} kPa ${S.kpa >= 350 ? '（合格✔）' : '（不足 <350!）'}</text>
+    <text x="830" y="85" fill="#ffd166" font-size="11.5" text-anchor="middle">${S.kpa >= 350 ? '壓力充足可有效檢漏' : '👉 點此回收計重並重新定量充填'}</text>
+  </g>
+
+  <!-- 4. 左中：實車引擎室冷媒迴路 5 大巡檢點 ＋ 原廠冷媒貼紙 -->
+  <rect x="16" y="118" width="484" height="270" rx="12" fill="${S.darkBay ? '#0b1222' : '#121c30'}" stroke="${S.uvOn && !S.uvEngineChecked ? '#c79bff' : '#2a3a5c'}" stroke-width="${S.uvOn && !S.uvEngineChecked ? 2.8 : 1}"/>
+  <text x="28" y="140" fill="${S.uvOn && !S.uvEngineChecked ? '#e9d5ff' : '#9fb0cf'}" font-size="13.5" font-weight="700">${S.uvOn && !S.uvEngineChecked ? '🔦 UV 燈已開：請點下方任一引擎室接頭（如 ③）選「UV 燈照射」確認！' : '🚘 實車引擎室冷媒迴路（由高壓側往低壓側逐點巡檢）'}</text>
+
+  <!-- 引擎室貼紙與目視檢查按鈕 -->
+  <g data-o="visualBtn" style="cursor:pointer">
+    <rect x="30" y="150" width="168" height="28" rx="6" fill="#1b2a46" stroke="${S.visualDone ? '#3ad07a' : '#ffb020'}" stroke-width="1.8"/>
+    <text x="114" y="168" fill="${S.visualDone ? '#3ad07a' : '#ffd166'}" font-size="12" font-weight="700" text-anchor="middle">${S.visualDone ? '✔ 已完成目視查油漬' : '👀 ① 點此先做目視檢查'}</text>
+  </g>
+  <g data-o="sticker" style="cursor:pointer">
+    <rect x="208" y="150" width="278" height="28" rx="6" fill="#0e3a52" stroke="${S.dyeHandled ? '#3ad07a' : '#38c6ff'}" stroke-width="1.8"/>
+    <text x="347" y="168" fill="#7cd8ff" font-size="12" font-weight="700" text-anchor="middle">🏷️ 貼紙：R-134a｜${S.preDyed ? '原廠已含螢光劑' : (S.stickerApplied ? '已加螢光劑✔' : '未含螢光劑(點此處理)')}</text>
+  </g>
+
+  <!-- 高低壓迴路連線 -->
+  <path d="M96 312 V204 H396" fill="none" stroke="#ef4444" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M396 204 V312 H96" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linejoin="round"/>
+
+  ${[1, 2, 3, 4, 5].map(i => {
+    const [cx, cy, lb] = spotCoords[i];
+    const doneS = S.sniffed.has(i);
+    const actS = S.activeSpot === i;
+    const needUvHere = S.uvOn && !S.uvEngineChecked;
+    const glow = S.uvOn && S.dyeReady && S.uvEngineChecked && i === S.realLeak && S.darkBay && S.goggle === 'yellow';
+    return `<g data-o="spot${i}" style="cursor:pointer">
+      <rect x="${cx - 52}" y="${cy - 22}" width="104" height="44" rx="8" fill="${needUvHere ? '#211538' : actS ? '#233b63' : '#16233b'}" stroke="${glow ? '#a3e635' : needUvHere ? '#c79bff' : actS ? '#ffb020' : doneS ? '#3ad07a' : '#64748b'}" stroke-width="${actS || glow || needUvHere ? 2.6 : 1.8}"/>
+      <text x="${cx}" y="${cy - 2}" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">${lb}</text>
+      <text x="${cx}" y="${cy + 14}" fill="${glow ? '#a3e635' : needUvHere ? '#e9d5ff' : doneS ? '#3ad07a' : '#9fb0cf'}" font-size="10.8" text-anchor="middle">${glow ? '✨ 黃綠螢光!' : needUvHere ? '🔦 點此照UV燈' : S.blown.has(i) ? '✔ 已吹淨複驗' : doneS ? '✔ 已探測' : '點此檢測'}</text>
+    </g>`;
+  }).join('')}
+  <text x="258" y="372" fill="${S.uvOn && !S.uvEngineChecked ? '#e9d5ff' : '#9fb0cf'}" font-size="12" font-weight="${S.uvOn && !S.uvEngineChecked ? '700' : '400'}" text-anchor="middle">${S.uvOn && !S.uvEngineChecked ? '👉 請點上方接頭選「🔦 以 UV 紫外線燈多角度照射」完成引擎室照光確認！' : `已徹底探測進度：${S.sniffed.size} / 5 處（發現警報務必按「壓縮空氣吹淨複驗」！）`}</text>
+
+  <!-- 5. 左下：頂升車底冷氣排水口（左） ＋ 完工清潔與保護蓋收尾（右） -->
+  <rect x="16" y="400" width="248" height="206" rx="12" fill="${S.darkBay ? '#0b1222' : '#121c30'}" stroke="#2a3a5c"/>
+  <text x="28" y="422" fill="#9fb0cf" font-size="13" font-weight="700">🔧 頂升車底：蒸發器排水口</text>
+  <g data-o="drain" style="cursor:pointer">
+    <rect x="28" y="434" width="224" height="158" rx="10" fill="#101829" stroke="${S.uvDrainChecked ? '#3ad07a' : '#a855f7'}" stroke-width="2.2"/>
+    <line x1="44" y1="478" x2="236" y2="478" stroke="#64748b" stroke-width="5"/>
+    <text x="80" y="468" fill="#9fb0cf" font-size="11.5">車體底盤</text>
+    <path d="M136 456 V506 L156 518" fill="none" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+    ${S.uvDrainChecked && S.evapLeak && S.uvOn ? `
+      <circle cx="164" cy="526" r="10" fill="#a3e635"/>
+      <text x="140" y="556" fill="#a3e635" font-size="12.5" font-weight="700" text-anchor="middle">✨ 排水口呈鮮豔螢光！（蒸發器漏）</text>
+    ` : S.uvDrainChecked ? `
+      <circle cx="164" cy="526" r="6" fill="#38bdf8"/>
+      <text x="140" y="556" fill="#3ad07a" font-size="12.5" font-weight="700" text-anchor="middle">${S.evapLeak ? '✨ 已驗出螢光(蒸發器漏)' : '🟢 清澈水滴無螢光(蒸發器正常)'}</text>
+    ` : `
+      <text x="140" y="554" fill="#d8b4fe" font-size="12.5" font-weight="700" text-anchor="middle">👉 開 UV 燈後點此照射排水口</text>
+    `}
+    <text x="140" y="578" fill="#9fb0cf" font-size="11" text-anchor="middle">（課本 p190 第 4 題必考死角檢查）</text>
+  </g>
+
+  <rect x="276" y="400" width="224" height="206" rx="12" fill="#121c30" stroke="#2a3a5c"/>
+  <text x="288" y="422" fill="#9fb0cf" font-size="13" font-weight="700">🧽 完工清潔與保護蓋復原</text>
+  <g data-o="cleanBox" style="cursor:pointer">
+    <rect x="288" y="434" width="200" height="158" rx="10" fill="#15233c" stroke="${S.washed && S.capsOn ? '#3ad07a' : '#38c6ff'}" stroke-width="2"/>
+    <text x="388" y="476" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">${S.washed ? '✔ 殘留螢光劑已洗淨' : '🧴 清潔殘留螢光劑'}</text>
+    <text x="388" y="508" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">${S.capsOn ? '✔ 維修閥無漏・蓋妥 H/L' : '🧢 複測維修閥＆蓋 H/L 蓋'}</text>
+    <text x="388" y="552" fill="#ffd166" font-size="12" text-anchor="middle">${S.washed && S.capsOn ? '收尾清潔已完成 ✔' : '送出報告後點此執行'}</text>
+  </g>
+
+  <!-- 6. 右中：電子式冷媒探漏儀面板 -->
+  <rect x="514" y="118" width="470" height="242" rx="12" fill="#121c30" stroke="#2a3a5c"/>
+  <text x="528" y="140" fill="#9fb0cf" font-size="13.5" font-weight="700">📡 電子式冷媒探漏儀（認證靈敏度 0.17～14 g/年｜距測點 5 mm）</text>
+  <g data-o="sniffer" style="cursor:pointer">
+    <rect x="530" y="152" width="438" height="122" rx="10" fill="#09131f" stroke="${sn.col}" stroke-width="2.8"/>
+    ${[0, 1, 2, 3, 4, 5].map(k => {
+      const lit = k < sn.led;
+      const c = lit ? (k >= 4 ? '#ef4444' : k >= 2 ? '#ffb020' : '#3ad07a') : '#1e293b';
+      return `<rect x="${556 + k * 64}" y="168" width="48" height="32" rx="5" fill="${c}"/>`;
+    }).join('')}
+    <text x="749" y="228" fill="${sn.col}" font-size="17" font-weight="800" text-anchor="middle">${esc(sn.txt)}</text>
+    <text x="749" y="254" fill="#cbd5e1" font-size="12.5" text-anchor="middle">${esc(sn.sub)}（點此開關機／設慢速）</text>
+  </g>
+  <rect x="530" y="284" width="438" height="64" rx="8" fill="#16223a" stroke="#334563"/>
+  <text x="542" y="305" fill="#ffd166" font-size="12" font-weight="700">📌 探漏儀操作口訣（課本 p177–178）：</text>
+  <text x="542" y="324" fill="#e6ecf5" font-size="11.8">• 沿管路 ≤30 mm/s、繞接頭 &lt;6 mm/s；疑似漏點必用「壓縮空氣吹淨再複測」！</text>
+  <text x="542" y="341" fill="#9fb0cf" font-size="11.5">• 初檢若無漏：開最大冷氣以 1,500～2,000 rpm 運轉 ≥2 分鐘後熄火立即複測高壓側。</text>
+
+  <!-- 7. 右下：UV 紫外線檢漏燈 ＋ 完成作業鈕 -->
+  <rect x="514" y="372" width="470" height="168" rx="12" fill="#121c30" stroke="#2a3a5c"/>
+  <text x="528" y="394" fill="#9fb0cf" font-size="13.5" font-weight="700">🔦 UV 紫外線檢漏燈 ＆ SAE J2297 螢光劑規範</text>
+  <g data-o="uvLamp" style="cursor:pointer">
+    <rect x="530" y="406" width="438" height="118" rx="10" fill="${S.uvOn ? '#1e1035' : '#0d1729'}" stroke="${S.uvOn ? '#c79bff' : '#475569'}" stroke-width="2.5"/>
+    <text x="749" y="438" fill="${S.uvOn ? '#e9d5ff' : '#9fb0cf'}" font-size="17" font-weight="800" text-anchor="middle">${S.uvOn ? '🟣 UV 紫外線燈：開啟照射中（點此關閉）' : '⚪ UV 紫外線燈：關閉 OFF（點此開啟）'}</text>
+    <text x="749" y="468" fill="${S.goggle === 'yellow' && S.darkBay ? '#a3e635' : '#ffd166'}" font-size="12.5" font-weight="700" text-anchor="middle">照光三要件：${S.dyeReady ? '✔系統含螢光劑' : '☐確認螢光劑'} ・ ${S.goggle === 'yellow' ? '✔黃色護目鏡' : '☐換戴黃色護目鏡'} ・ ${S.darkBay ? '✔陰暗工作區' : '☐切陰暗工作區'}</text>
+    <text x="749" y="498" fill="#9fb0cf" font-size="12" text-anchor="middle">⚠ 眼睛嚴禁直視 UV 燈！系統已含螢光劑者除非換壓縮機／洗冷凍油否則禁重複添加</text>
+  </g>
+
+  <g data-o="done" style="cursor:pointer">
+    <rect x="826" y="556" width="158" height="48" rx="10" fill="#ffb020"/>
+    <text x="905" y="586" fill="#1a1200" font-size="17" font-weight="800" text-anchor="middle">完成作業 ✔</text>
+  </g>
+  <text x="664" y="585" fill="#9fb0cf" font-size="13" text-anchor="middle">收尾確認：探漏儀轉 OFF ・ UV 燈轉 OFF</text>
+
+  <!-- 鵝頸探頭或 UV 紫光束視覺連線（一眼看清目前正在探測或照射哪裡） -->
+  ${S.uvOn && S.uvEngineChecked ? (() => {
+    const [tx, ty] = spotCoords[S.realLeak];
+    return `<g pointer-events="none">
+      <polygon points="530,446 ${tx - 36},${ty + 20} ${tx + 36},${ty - 20}" fill="rgba(168,85,247,0.28)"/>
+    </g>`;
+  })() : ''}
+  ${S.snifferOn && S.activeSpot ? (() => {
+    const [tx, ty] = spotCoords[S.activeSpot];
+    return `<g pointer-events="none">
+      <path d="M530 212 C 460 212, ${tx + 40} ${ty + 60}, ${tx} ${ty + 24}" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="${tx}" cy="${ty + 24}" r="6" fill="${sn.led >= 4 ? '#ef4444' : '#3ad07a'}" stroke="#fff" stroke-width="1.5"/>
+    </g>`;
+  })() : ''}`;
+
+  // 側欄狀態更新
+  $('#sMode').textContent = MODE[S.mode];
+  const hb = $('#hintB');
+  hb.style.display = S.mode === 'guide' || S.end ? 'none' : '';
+  hb.disabled = S.mode === 'exam' && S.hints >= HINT_MAX;
+  hb.textContent = S.mode === 'exam' ? `💡 提示（−5 分，剩 ${HINT_MAX - S.hints} 次）` : '💡 提示（練習不扣分）';
+  $('#sScore').textContent = S.major ? 0 : score();
+  $('#sPpe').innerHTML = `🧤 ${S.gloves ? '✔' : '✘'}　🥽 ${S.goggle === 'yellow' ? '黃✔' : S.goggle === 'clear' ? '透' : '✘'}　🌬️ ${S.fan ? '風ON!' : '關✔'}　📡 ${S.snifferOn ? 'ON' : 'OFF'}　🔦 ${S.uvOn ? 'ON' : 'OFF'}`;
+
+  // 當開始巡檢或照光後，顯示檢漏紀錄單供填報
+  $('#recCard').style.display = !S.end && !S.rec && (S.sniffed.size >= 3 || S.uvDrainChecked) ? '' : 'none';
+
+  if (!S.end) {
+    if (S.mode === 'guide') {
+      const nowI = STEPS.findIndex(([k]) => !S.done.has(k));
+      $('#stepTitle').textContent = '作業程序（導引）';
+      $('#steps').innerHTML = STEPS.map(([k, s], i) => `<li class="${S.done.has(k) ? 'done' : i === nowI ? 'now' : ''}">${esc(s)}${i === nowI ? `<div class="why">💬 ${esc(WHY[k])}</div>` : ''}</li>`).join('');
+    } else {
+      const w = curWork();
+      $('#stepTitle').textContent = '📋 工作單';
+      $('#steps').innerHTML = WORK.map((x, i) => `<li class="wk ${x.k.every(k => S.done.has(k)) ? 'done' : i === w ? 'now' : ''}"><b>${esc(x.t)}</b>${x.k.every(k => S.done.has(k)) ? ' ✔' : ''}<br><span class="hint">${esc(x.d)}</span></li>`).join('');
+    }
+  }
+  $('#hintMsg').innerHTML = S.hintMsg && !S.end ? '💡 ' + esc(S.hintMsg) : '';
+  $('#log').innerHTML = S.log.join('');
+}
+
+$('#sv').addEventListener('click', e => {
+  const t = e.target.closest('[data-o]');
+  const b = $('#sv').getBoundingClientRect(), x = (e.clientX - b.left) * 1000 / b.width, y = (e.clientY - b.top) * 1000 / b.width;
+  $('#menu').style.display = 'none';
+  if (t) act(t.dataset.o, x, y);
+});
+
+/* ===== 開始畫面 ===== */
+function setup() {
+  const CLS = (window.CLASS_LIST && window.CLASS_LIST.length) ? window.CLASS_LIST : ['汽車301', '汽車302'];
+  $('#setup').innerHTML = `<h3>開始</h3>
+    <div class="row">班級 <select id="cS">${CLS.map(c => `<option ${c === who.cls ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+      組別 <input id="gS" type="number" min="1" max="30" value="${esc(who.grp || 1)}" style="width:64px">
+      操作者 <select id="oS">${[1, 2, 3].map(n => `<option ${String(n) === who.op ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    <div class="hint">組內每位同學各自通過檢定（操作者 1、2），取得檢定碼再領取電子式冷媒探漏儀上實車抓漏。不輸入姓名。</div>
+    <div class="row"><button id="bG">🧭 練習 1：導引</button><button id="bP">📋 練習 2：工作單</button><button class="pri" id="bE">🎫 檢定（10 分鐘）</button></div>
+    <div class="hint">練習 1：逐步導引與理由。練習 2：同檢定隨機抽考漏點、壓力與原廠貼紙狀態，重大缺失不中止。<br>檢定：10 分鐘；💡 提示每次 −5 分、最多 3 次（超過 2 次不及格）；觸犯未戴護具／裸眼照 UV／排冷媒／混用螢光劑／插油泥等重大缺失立即不及格；80 分以上及格上傳成績。</div>`;
+  const go = mode => {
+    who.cls = $('#cS').value;
+    who.grp = String(Math.min(30, Math.max(1, Math.round(+$('#gS').value || 1))));
+    who.op = $('#oS').value;
+    store.set('act_cls', who.cls); store.set('act_grp', who.grp); store.set('p4_op', who.op);
+    $('#setup').innerHTML = `<h3>${esc(who.cls)} 第 ${esc(who.grp)} 組・操作者 ${esc(who.op)}</h3><div class="hint">點畫面上的物件（護具、風扇、照明、壓力、貼紙、5 處接頭、車底排水口、探漏儀、UV 燈）選擇動作。</div><div class="row"><button id="bR">↺ 重新開始</button></div>`;
+    $('#bR').onclick = () => location.reload();
+    fresh(mode);
+  };
+  $('#bG').onclick = () => go('guide');
+  $('#bP').onclick = () => go('mock');
+  $('#bE').onclick = () => go('exam');
+}
+setup();
+S = null;
+$('#sv').innerHTML = '<rect width="1000" height="620" fill="#0d1526"/><text x="500" y="275" fill="#e6ecf5" font-size="28" font-weight="700" text-anchor="middle">P4 電子式冷媒探漏儀 ＆ UV 螢光劑雙重檢漏</text><text x="500" y="325" fill="#9fb0cf" font-size="18" text-anchor="middle">先在右側選擇班級、組別、操作者，再選練習或檢定模式</text>';
+$('#steps').innerHTML = WORK.map(x => `<li class="wk"><b>${esc(x.t)}</b><br><span class="hint">${esc(x.d)}</span></li>`).join('');
+window.__S = () => S;
+</script></body></html>

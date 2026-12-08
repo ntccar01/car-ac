@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第18次 歧管錶故障診斷與綜合檢定｜車輛空調檢修實習 上課簡報</title><style>:root{--bg:#0d1526;--panel:#16223a;--panel2:#1d2c4a;--line:#2c3f63;--ink:#e8eef9;--mut:#9fb0cf;--acc:#ffb020;--acc2:#38c6ff;--ok:#3ddc84;--bad:#ff5d5d;
+--自學:#38c6ff;--共學:#3ddc84;--互學:#ffd166;--導學:#ff8a3d;--評量:#c79bff;--準備:#9fb0cf}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050a14;color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);border-radius:6px;overflow:hidden;padding:84px 64px 56px;display:none}
+.slide.on{display:flex;flex-direction:column;justify-content:center;animation:fin .35s ease}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* 頁首 */
+.shead{position:absolute;left:64px;right:64px;top:22px;display:flex;align-items:center;gap:12px;font-size:17px;color:var(--mut)}
+.chip{font-weight:700;border-radius:20px;padding:4px 14px;font-size:17px;color:#0d1526}
+.tchip{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:16px;color:var(--mut)}
+.shead .lesson{margin-left:auto}
+.sfoot{position:absolute;left:64px;right:64px;bottom:16px;display:flex;align-items:center;gap:10px;font-size:14px;color:#5f7299}
+.sfoot .prog{flex:1;height:4px;background:var(--panel2);border-radius:2px;overflow:hidden}.sfoot .prog i{display:block;height:100%;background:var(--acc)}
+/* 文字 */
+h1{font-size:54px;margin:0 0 18px;line-height:1.25}
+h2{font-size:46px;margin:0 0 26px;line-height:1.3}
+h3{font-size:28px;margin:0 0 12px;color:var(--acc)}
+p,li{font-size:28px;line-height:1.6;margin:0 0 10px}
+.mut{color:var(--mut)}.acc{color:var(--acc)}.blue{color:var(--acc2)}.green{color:var(--ok)}.red{color:var(--bad)}
+.small{font-size:20px}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding-left:34px;position:relative}ul.clean li:before{content:"▸";position:absolute;left:4px;color:var(--acc)}
+/* 版面元件 */
+.row{display:flex;gap:24px}.col{flex:1;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card.hl{border-color:var(--acc)}
+.card .em{font-size:56px;line-height:1;margin-bottom:10px}
+.card h4{margin:0 0 6px;font-size:28px}
+.card p{font-size:23px;margin:0}
+.box{background:var(--panel);border:2px solid var(--acc);border-radius:16px;padding:20px 26px}
+.prompt{background:#0a1120;border:1px dashed var(--acc2);border-radius:12px;padding:16px 20px 52px;font-size:24px;line-height:1.6;position:relative}
+.copy{position:absolute;right:12px;bottom:10px;font-size:16px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer;font-family:inherit}
+table.t{width:100%;border-collapse:separate;border-spacing:0 8px}
+table.t th{font-size:26px;background:#2a3b5e;padding:10px 14px;text-align:center}
+table.t td{font-size:26px;background:var(--panel);padding:13px 14px;text-align:center}
+table.t th:first-child,table.t td:first-child{border-radius:10px 0 0 10px}table.t th:last-child,table.t td:last-child{border-radius:0 10px 10px 0}
+table.t td:first-child{font-weight:700;background:#1f2e4d}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding-left:54px;position:relative;margin-bottom:16px;font-size:27px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:2px;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#1a1200;font-weight:700;display:grid;place-items:center;font-size:20px}
+.flow{display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap}
+.flow .node{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px 24px;font-size:28px;font-weight:700;text-align:center}
+.flow .arr{font-size:34px;color:var(--mut)}
+.tl{display:flex;gap:8px;margin-top:10px}.tl div{border-radius:10px;padding:10px 8px;text-align:center;font-size:18px;color:#0d1526;font-weight:700}
+.tl div small{display:block;font-weight:400;font-size:15px}
+/* 按鈕連結 */
+a.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#1a1200;font-weight:700;text-decoration:none;border-radius:12px;padding:12px 20px;font-size:22px;margin:6px 10px 6px 0}
+a.btn.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+a.btn.off{background:#2a2f3a;color:#7c8598;border:1px dashed #4a5263;pointer-events:none}
+/* 嵌入動畫／標記練習（本頁直接播放 ＋ 右上另開大視窗按鈕） */
+.embed{position:absolute;left:64px;right:64px;top:76px;bottom:44px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a1120}
+.embed iframe{width:100%;height:100%;border:0}
+.slide.embedslide{display:none;padding:60px 56px 40px}
+.slide.embedslide.on{display:flex;flex-direction:column;justify-content:flex-start}
+.embed-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 8px;flex:none}
+.embed-head h2{font-size:30px;margin:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.ext-btn{display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:#1a1200;font-weight:800;text-decoration:none;border-radius:10px;padding:7px 16px;font-size:18px;white-space:nowrap;flex:none;margin:0;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:filter .15s,transform .15s}
+a.ext-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.embed-box,.embed-wrap,.frame{flex:1;min-height:0;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a1120}
+.embed-box iframe,.embed-wrap iframe,.frame iframe{width:100%;height:100%;border:0;display:block}
+/* 逐步顯示 */
+.frag{transition:opacity .35s,transform .35s}
+.frag.hid{opacity:0;transform:translateY(6px)}
+.kw{color:var(--acc);font-weight:700;border-bottom:3px solid var(--acc);padding:0 6px;transition:color .3s}
+.kw.frag.hid{opacity:1;transform:none;color:transparent}
+/* 封面 */
+.cover{display:flex;flex-direction:column;justify-content:center;height:100%}
+.cover .tag{display:inline-block;background:var(--acc);color:#1a1200;font-weight:700;border-radius:8px;padding:6px 14px;font-size:22px;margin-bottom:18px;width:max-content}
+/* 計時器 */
+.timer{position:absolute;right:56px;top:8px;background:var(--panel);border:2px solid var(--acc2);border-radius:10px;padding:1px 12px 3px;font-size:21px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;z-index:5;user-select:none}
+.timer.run{border-color:var(--ok)}.timer.done{border-color:var(--bad);color:var(--bad);animation:blink 1s infinite}
+.timer small{display:block;font-size:11px;line-height:1.1;color:var(--mut);font-weight:400;text-align:center}
+@keyframes blink{50%{opacity:.4}}
+/* 控制列與覆蓋層（不在 stage 內，不會被縮放） */
+#ctrl{position:fixed;right:14px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .3s;z-index:20}
+#ctrl:hover{opacity:1}
+#ctrl button,#ctrl a{background:#1d2c4a;color:#e8eef9;border:1px solid #2c3f63;border-radius:8px;padding:7px 11px;font-size:15px;cursor:pointer;text-decoration:none;font-family:inherit}
+#notes{position:fixed;left:12px;right:12px;bottom:58px;max-height:34vh;overflow:auto;background:rgba(10,17,32,.96);border:1px solid #ffb020;border-radius:12px;padding:12px 16px;font-size:17px;line-height:1.6;display:none;z-index:19}
+#notes.show{display:block}#notes b{color:#ffb020}
+#ov{position:fixed;inset:0;background:rgba(5,10,20,.95);display:none;z-index:30;overflow:auto;padding:30px}
+#ov.show{display:block}
+#ov .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+#ov .it{background:#16223a;border:1px solid #2c3f63;border-radius:10px;padding:12px;cursor:pointer;font-size:16px}
+#ov .it:hover,#ov .it.cur{border-color:#ffb020}
+#ov .it b{display:block;color:#9fb0cf;font-size:13px;margin-bottom:4px}
+#qr{display:grid;place-items:center;background:#fff;border-radius:12px;padding:12px;width:max-content}
+.hastimer .shead .lesson{margin-right:150px}
+.card > b{font-size:21px;display:block;margin-bottom:4px}
+</style></head><body>
+<div id="stage">
+<section class="slide nohead" data-title="封面">
+  <div class="cover">
+    <span class="tag">車輛空調檢修實習｜單元 F 故障檢修及性能測試｜第 18 次・全學期壓軸（3 節，150 分）</span>
+    <h1 style="font-size:46px">第 18 次　歧管壓力錶故障診斷 ＆ P5 綜合檢定</h1>
+    <p class="mut" style="font-size:23px">壓軸目標：精通表 6-6 五類異常壓力與循環特徵 ・ 表 6-7 徵狀索引 ・ 通過 P5 虛擬檢定與實車綜合診斷</p>
+    <div class="tl" style="margin-top:28px">
+      <div style="flex:5;background:#9fb0cf">準備<small>5</small></div>
+      <div style="flex:10;background:#ff8a3d">導學<small>10 五類錶壓</small></div>
+      <div style="flex:25;background:#38c6ff">自學<small>25 V21</small></div>
+      <div style="flex:15;background:#ff8a3d">導學<small>15 診斷示範</small></div>
+      <div style="flex:70;background:#3ddc84">共學・實作<small>70 P5 虛擬檢定＋標記＋實車綜合故障診斷輪站</small></div>
+      <div style="flex:10;background:#ffd166">互學<small>10</small></div>
+      <div style="flex:15;background:#c79bff">評量<small>15 Q18</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-tag="準備" data-time="5" data-title="高低壓雙高有 5 種可能、高低壓雙低有 6 種可能——技師怎麼一槍命中真因？"
+  data-notes="開場提問：同樣是高低壓都太高，可能是散熱不良、冷媒過量、混入空氣或膨脹閥過開，換錯零件就白花幾千元！今天學會課本表 6-6『先看錶壓歸五類、再看循環特徵定真因』，並完成全學期壓軸 P5 綜合故障診斷檢定！">
+  <h2>同樣是「雙高」或「雙低」，怎麼一槍命中真病根？🧭🔍</h2>
+  <div class="row">
+    <div class="col">
+      <div class="grid2" style="margin-bottom:20px">
+        <div class="card"><div class="em">📊</div><h4>表 6-6 五類異常 × 循環特徵</h4><p>看<b class="acc">潑水降壓</b>、<b class="acc">切離驟降 200kPa</b>、<b class="acc">瞬間平衡</b>與<b class="acc">結霜位置</b>鎖定真因</p></div>
+        <div class="card"><div class="em">🎫</div><h4>P5 性能測試＆綜合診斷檢定</h4><p>完成標準條件設定、表 6-3 抄錄、特徵檢查與表 6-6 處方簽核</p></div>
+      </div>
+      <p>2 人一組領取 <b>第 18 次學習單</b> 與 <b>實作檢核表</b>，先通過 <b>P5 虛擬實作檢定</b> 取得壓軸通行證！</p>
+      <a class="btn" href="index.html" target="_blank">🏠 課程首頁</a><a class="btn sec" data-link="classroom">📚 Google Classroom</a>
+    </div>
+    <div style="width:290px;text-align:center">
+      <div id="qr" style="margin:0 auto"></div>
+      <p class="small mut" style="margin-top:8px">掃描開啟本次簡報</p>
+      <p id="qrurl" class="mut" style="font-size:12px;word-break:break-all"></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-tag="導學" data-time="10" data-title="表 6-6 五大類異常秒判心法 ＆ p188 間歇結霜小技巧"
+  data-notes="幫學生建立最清晰的診斷樹：1. 雙高：潑水冷凝器速降＝過量或散熱差；切離驟降200kPa再緩降＝混空氣；低壓管後段結霜＝TXV過開。2. 高壓太低＋低壓太高＋切離極快趨一致＝壓縮機閥門／墊片內漏。3. 雙低：無溫差＝冷媒不足；儲液器後或TXV前結霜＝內部阻塞（因C12高壓孔在儲液器後！）。4. 低壓變負壓＋初期正常後結霜＝水分結冰（回收＋發動熱車加熱＋徹底抽真空）！">
+  <h2>⚡ 表 6-6 五類異常秒判心法（課本 p185–188）</h2>
+  <div class="grid2">
+    <div class="card frag"><div class="em">🔴</div><h4>① 雙高（HI↑ LO↑）</h4><p>潑水冷凝器速降＝<b class="acc">過量／散熱差</b><br>切離急降 200kPa＝<b class="acc">混入空氣</b>；回氣後段霜＝<b class="acc">TXV 過開</b></p></div>
+    <div class="card frag"><div class="em">🟣</div><h4>② 高偏低低太低 ／ ③ 高太低低太高</h4><p>② 冷凝器上熱儲液正常＝<b class="acc">壓～冷間阻塞</b><br>③ 切離<b class="red">極快趨於一致</b>無溫差＝<b class="acc">壓縮機閥門內漏</b></p></div>
+    <div class="card frag"><div class="em">🔵</div><h4>④ 雙低（HI↓ LO↓）</h4><p>高低壓管溫差不明顯＝<b class="acc">冷媒不足</b><br>儲液器後或 TXV 入口結霜＝<b class="acc">儲液器／液管阻塞</b></p></div>
+    <div class="card frag"><div class="em">🟢</div><h4>⑤ 低壓變負壓（LO &lt; 0）＆ 表 6-7</h4><p>初期正常後間歇結霜＝<b class="acc">水分結冰</b>（熱車徹底抽真空）<br>表 6-7 低壓低＋不冷＋<b class="acc">風量小</b>＝<b class="acc">蒸發器結霜</b></p></div>
+  </div>
+</section>
+
+<section class="slide" data-tag="自學" data-time="25" data-title="V21 歧管壓力錶五類異常故障診斷"
+  data-notes="操作 V21：體驗互動實驗①（切換雙高與雙低 6 種故障，比對錶壓與循環特徵）與互動實驗②（第 2、3、5 類特殊壓差與 p188 間歇結霜排除法），掌握表 6-6 與表 6-7 全貌。">
+  <div class="embed-head">
+    <h2>🎬 V21 歧管壓力錶五類異常故障診斷（第 18 次課）</h2>
+    <a class="ext-btn" href="V21_歧管壓力錶五類異常故障診斷.html?v=12082156" target="_blank" rel="noopener">↗ 另開視窗（大畫面教學）</a>
+  </div>
+  <div class="embed-box"><iframe data-src="V21_歧管壓力錶五類異常故障診斷.html?v=12082156" title="V21 歧管壓力錶五類異常故障診斷"></iframe></div>
+</section>
+
+<section class="slide" data-tag="導學" data-time="15" data-title="教師示範：P5 綜合檢定流程 ＆ 實車特徵模擬判讀"
+  data-notes="教師先投影示範 P5 檢定關鍵步驟（戴護具、陰涼開蓋接抽風、關閥接錶、探棒 3～10cm、惰速開窗關門、內循環最冷最高風、12 分鐘穩定抄錄表 6-3、做 2 項以上特徵檢查再送診斷單），接著在實車示範『阻擋部分冷凝器進風／觀察散熱不良雙高』與『紅外線測溫槍量前後段管溫差』（嚴禁運轉中伸手進風扇！）。">
+  <h2>👨‍🏫 教師示範：三步鎖定空調故障真因</h2>
+  <div class="grid2">
+    <div class="card hl">
+      <h3>① 先跑標準測試 ➔ 查表 6-4／6-5</h3>
+      <ul class="clean">
+        <li>嚴守陰涼通風、開引擎蓋、接抽風、<b class="acc">車窗全降關門</b></li>
+        <li>穩定運轉後抄錄表 6-3 <b>(A)～(D)</b>（不含出風口濕度）</li>
+        <li>對照表 6-4／6-5 判定壓力屬於<b>表 6-6 哪一類</b></li>
+      </ul>
+    </div>
+    <div class="card hl">
+      <h3>② 做循環特徵檢查 ➔ 開維修處方</h3>
+      <ol class="steps">
+        <li><b>冷凝器散熱／潑水觀察</b>：確認風扇轉速與鰭片清潔</li>
+        <li><b>離合器切離波形</b>：緩變＝正常；急降200＝混氣；秒平＝閥漏</li>
+        <li><b>紅外線測溫槍</b>：查儲液器前後、回氣管前後溫差與結霜</li>
+        <li>依表 6-6 寫出<b>故障原因與標準維修方式</b>（禁排冷媒入大氣！）</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-tag="共學①" data-time="15" data-title="標記練習：冷媒循環異常部位 × 表 6-6／6-7 特寫"
+  data-notes="完成左側實車冷媒循環 4 大異常部位與右側 4 格關鍵波形／結霜特寫共 8 點標記！">
+  <div class="embed-head">
+    <h2>🏷️ 標記練習：五類異常部位 × 壓力波形與結霜特寫</h2>
+    <a class="ext-btn" href="標記_第18次_歧管壓力錶五類異常與冷媒循環特徵.html?v=12082156" target="_blank" rel="noopener">↗ 另開視窗（大畫面教學）</a>
+  </div>
+  <div class="embed-box"><iframe data-src="標記_第18次_歧管壓力錶五類異常與冷媒循環特徵.html?embed=1&v=12082156" title="標記：歧管壓力錶五類異常與冷媒循環特徵"></iframe></div>
+</section>
+
+<section class="slide" data-tag="共學②" data-time="25" data-title="P5 虛擬實作檢定：性能測試與綜合故障診斷通行證"
+  data-notes="每位同學各自完成 P5 檢定模式（隨機抽考 25/30/35℃ 與 7 種表 6-6 經典故障，80 分以上及格且零重大缺失），取得 AC-P5 檢定碼填寫於學習單與檢核表後，進入實車綜合診斷輪站！">
+  <div class="embed-head">
+    <h2>🎫 P5 虛擬實作檢定：空調性能測試 ＆ 綜合故障診斷（80 分及格）</h2>
+    <div>
+      <a class="ext-btn" href="P5_虛擬實作_空調性能測試與綜合故障診斷.html?v=12082156" target="_blank" rel="noopener">↗ 學生開啟 P5 檢定</a>
+      <a class="ext-btn" href="T_教師大螢幕.html?lesson=AC-P5" target="_blank" rel="noopener">📊 教師大螢幕（AC-P5）</a>
+    </div>
+  </div>
+  <div class="embed-box"><iframe data-src="P5_虛擬實作_空調性能測試與綜合故障診斷.html?v=12082156" title="P5 空調性能測試與綜合故障診斷"></iframe></div>
+</section>
+
+<section class="slide" data-tag="共學③" data-time="30" data-title="分組輪站實作：實車綜合診斷站 × 台架波形溫差站 × 案例會診站"
+  data-notes="配合工場 2 組冷媒檢修錶＋2 台實車／台架＋測溫儀分 3 站輪轉：站 1 實車綜合性能與散熱風量診斷（實測高低壓、出風溫度與冷凝器風扇對流影響）；站 2 離合器切離壓力變化＆紅外線前後段管溫量測（儲液器前後、回氣管前後溫差判讀）；站 3 完成 P5 檢定雙人過關與表 6-6／6-7 案例會診單。">
+  <h2>🛠️ 壓軸三站輪轉實作（憑 P5 檢定碼上車・雙人互核）</h2>
+  <div class="grid3">
+    <div class="card hl">
+      <h3>站 1：實車性能＆散熱診斷站</h3>
+      <p>依 SOP 接第 1 組檢修錶<br>實測表 6-3 (A)～(D) 數據<br>觀察散熱風量對高壓影響<br>開立表 6-6 綜合診斷處方</p>
+    </div>
+    <div class="card hl">
+      <h3>站 2：切離波形＆管溫差站</h3>
+      <p>接第 2 組檢修錶＋測溫槍<br>實測離合器切離平衡速率<br>量儲液器前後＆低壓管溫差<br>熄火關閥安全拆錶蓋 H/L</p>
+    </div>
+    <div class="card">
+      <h3>站 3：P5 檢定＆表 6-7 會診站</h3>
+      <p>組內雙人通過 P5 檢定（≥80）<br>完成第 18 次標記圖表 100%<br>破解學習單實車故障案例</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-tag="互學" data-time="10" data-title="V21 互學挑戰"
+  data-notes="2 人一組進入 V21 互學挑戰（雙高 vs 雙低分類、五大循環特徵配對、第 6 章檢修全流程與除水排序、表 6-7 實戰搶答），投影教師大螢幕見證全學期總冠軍誕生！">
+  <h2>🎮 壓軸互學挑戰：V21 空調主治醫師決戰（2 人一組）</h2>
+  <div class="card" style="text-align:center;padding:32px">
+    <p style="font-size:24px;margin-bottom:20px">4 關總決戰：雙高雙低分類 ・ 潑水／驟降200／秒平衡配對 ・ 水分冰堵根治排序 ・ 表 6-7 快篩搶答！</p>
+    <a class="btn" href="V21_歧管壓力錶五類異常故障診斷.html?act=1&v=12082156" target="_blank">🚀 進入 V21 互學挑戰</a>
+    <a class="btn sec" href="T_教師大螢幕.html?lesson=AC-V21" target="_blank">📊 教師大螢幕（AC-V21）</a>
+  </div>
+</section>
+
+<section class="slide" data-tag="評量" data-time="15" data-title="Q18 壓軸隨堂測驗 ＆ 全學期 18 次課圓滿結業"
+  data-notes="每位同學完成 Q18 隨堂測驗（10 題、60 分及格）；最後執行期末工場復原：檢修錶管內殘留冷媒回收排空、電子探漏儀與測溫儀取出乾電池或定期充電保養（課本 p189 重點 7）、實習車保護蓋與車窗引擎蓋全數復原！恭喜完成全學期 54 節車輛空調檢修實習！">
+  <h2>📝 壓軸評量：Q18 隨堂測驗 ＆ 期末儀錶保養復原</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>📱 學生作答入口（AC-Q18）</h4>
+      <p>點選下方開啟 <b>Q18 第 18 次隨堂測驗</b>，完成單元 F 總驗收，即時檢視分數與詳解。</p>
+      <a class="btn" href="Q18_第18次隨堂測驗.html?v=12082156" target="_blank">📝 開啟 Q18 隨堂測驗</a>
+    </div>
+    <div class="card">
+      <h4>🧰 期末設備保養（課本 p189 重點 7）</h4>
+      <p>長期不用前：<b>檢修錶軟管冷媒回收排空</b>、乾電池儀器<b>取下電池</b>、充電式儀器<b>定期充電校準</b>！恭喜完成全學期 18 次課！🎓</p>
+      <a class="btn sec" href="T_教師大螢幕.html?lesson=AC-Q18" target="_blank">🖥️ 開啟教師大螢幕</a>
+    </div>
+  </div>
+</section>
+</div>
+<script>window.LINKS={};window.LESSON='車輛空調檢修實習｜第 18 次\u3000歧管壓力錶五類異常診斷・表 6-7 快速索引與 P5 綜合檢定';</script>
+<script src="links.js"></script>
+<script>/* 網頁式簡報框架（共用） */
+(function () {
+  const TAGC = { 自學: '#38c6ff', 共學: '#3ddc84', 互學: '#ffd166', 導學: '#ff8a3d', 評量: '#c79bff', 準備: '#9fb0cf', 議題: '#5ee0d0' };
+  const stage = document.getElementById('stage'), slides = [...stage.querySelectorAll('.slide')], L = window.LINKS || {}, LESSON = window.LESSON || '';
+  let cur = 0;
+  // 連結按鈕：data-link 對應 LINKS 設定；未設定則顯示「連結待設定」
+  document.querySelectorAll('a[data-link]').forEach(a => {
+    const u = L[a.dataset.link]; a.target = '_blank'; a.rel = 'noopener';
+    if (u) a.href = u; else { a.classList.add('off'); a.title = '請在檔案開頭 LINKS 設定網址'; a.innerHTML += '<small style="font-size:14px">（待設定）</small>'; }
+  });
+  // 嵌入動畫：延遲載入
+  slides.forEach((s, i) => {
+    const tag = s.dataset.tag, time = s.dataset.time;
+    const h = document.createElement('div'); h.className = 'shead';
+    h.innerHTML = (tag ? `<span class="chip" style="background:${TAGC[tag] || '#9fb0cf'}">${tag}</span>` : '') + (time ? `<span class="tchip">⏱ ${time} 分鐘</span>` : '') + `<span class="lesson">${LESSON}</span>`;
+    if (!s.classList.contains('nohead')) s.prepend(h);
+    const f = document.createElement('div'); f.className = 'sfoot'; f.innerHTML = `<span>${i + 1} / ${slides.length}</span><span class="prog"><i style="width:${(i + 1) / slides.length * 100}%"></i></span>`; s.append(f);
+    if (s.querySelector('.embed,.embed-box,.embed-wrap,.frame')) s.classList.add('embedslide');
+    if (s.dataset.timer) { s.classList.add('hastimer'); const tm = document.createElement('div'); tm.className = 'timer'; tm.dataset.sec = s.dataset.timer; s.append(tm); setupTimer(tm); }
+  });
+  function setupTimer(el) {
+    let left = +el.dataset.sec, run = false, iv = null;
+    const show = () => { const m = Math.floor(left / 60), s = left % 60; el.innerHTML = `${m}:${String(s).padStart(2, '0')}<small>${run ? '點一下暫停' : left === +el.dataset.sec ? '點一下開始計時' : '點一下繼續・雙擊重設'}</small>`; };
+    el.onclick = e => { e.stopPropagation(); run = !run; el.classList.toggle('run', run); if (run) iv = setInterval(() => { left--; if (left <= 0) { left = 0; clearInterval(iv); run = false; el.classList.remove('run'); el.classList.add('done'); beep(); } show(); }, 1000); else clearInterval(iv); show(); };
+    el.ondblclick = e => { e.stopPropagation(); clearInterval(iv); run = false; left = +el.dataset.sec; el.classList.remove('run', 'done'); show(); };
+    show();
+  }
+  function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(); [0, .35, .7].forEach(t => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination); g.gain.value = .15; o.start(a.currentTime + t); o.stop(a.currentTime + t + .2); }); } catch (e) { } }
+  // 縮放
+  function fit() { const k = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = `translate(-50%,-50%) scale(${k})`; }
+  addEventListener('resize', fit); fit();
+  // 逐步顯示
+  slides.forEach(s => s.querySelectorAll('.frag').forEach(f => f.classList.add('hid')));
+  function show(i, back) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+    const s = slides[cur];
+    if (back) s.querySelectorAll('.frag').forEach(f => f.classList.remove('hid'));
+    s.querySelectorAll('iframe[data-src]').forEach(f => { if (!f.src) f.src = f.dataset.src; });
+    document.getElementById('notes').innerHTML = `<b>教師提示（第 ${cur + 1} 頁）</b><br>${s.dataset.notes || '—'}`;
+    try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) { }   // 預覽視窗等沙盒環境不允許改網址，忽略即可
+    document.querySelectorAll('#ov .it').forEach((it, k) => it.classList.toggle('cur', k === cur));
+  }
+  function next() { const h = slides[cur].querySelector('.frag.hid'); if (h) { h.classList.remove('hid'); return; } if (cur < slides.length - 1) show(cur + 1); }
+  function prev() { const v = [...slides[cur].querySelectorAll('.frag:not(.hid)')]; if (v.length) { v[v.length - 1].classList.add('hid'); return; } if (cur > 0) show(cur - 1, true); }
+  // 控制列
+  const ctrl = document.createElement('div'); ctrl.id = 'ctrl';
+  ctrl.innerHTML = `<a href="index.html" title="回首頁">🏠 首頁</a><button id="bOv" title="全部頁面（O）">☰</button><button id="bN" title="教師提示（N）">📝</button><button id="bF" title="全螢幕（F）">⛶</button><button id="bP">◀</button><button id="bX">▶</button>`;
+  document.body.append(ctrl);
+  const notes = document.createElement('div'); notes.id = 'notes'; document.body.append(notes);
+  const ov = document.createElement('div'); ov.id = 'ov'; ov.innerHTML = `<h2 style="font-size:24px;margin:0 0 14px">${LESSON}｜全部頁面</h2><div class="g">${slides.map((s, i) => `<div class="it" data-i="${i}"><b>${i + 1}．${s.dataset.tag || ''}</b>${s.dataset.title || (s.querySelector('h1,h2') || {}).textContent || ''}</div>`).join('')}</div>`;
+  document.body.append(ov);
+  ov.onclick = e => { const it = e.target.closest('.it'); if (it) show(+it.dataset.i); ov.classList.remove('show'); };
+  const fs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  document.getElementById('bP').onclick = prev; document.getElementById('bX').onclick = next; document.getElementById('bF').onclick = fs;
+  document.getElementById('bN').onclick = () => notes.classList.toggle('show'); document.getElementById('bOv').onclick = () => ov.classList.toggle('show');
+  addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input,select,textarea')) return;   // 在輸入框打字時不翻頁
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'f' || e.key === 'F') fs(); else if (e.key === 'n' || e.key === 'N') notes.classList.toggle('show');
+    else if (e.key === 'o' || e.key === 'O' || e.key === 'Escape') ov.classList.toggle('show', e.key !== 'Escape' && !ov.classList.contains('show'));
+    else if (e.key === 'Home') show(0); else if (e.key === 'End') show(slides.length - 1);
+  });
+  // 點畫面右側 2/3 前進、左側 1/3 後退（按鈕、連結、輸入框除外）
+  stage.addEventListener('click', e => { if (e.target.closest('a,button,iframe,.timer,.copy,input,select')) return; (e.clientX < innerWidth / 3 ? prev : next)(); });
+  let tx = null; addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+  addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 60) (d < 0 ? next : prev)(); tx = null; });
+  // 複製提示詞
+  document.querySelectorAll('.copy').forEach(b => b.onclick = e => { e.stopPropagation(); const t = b.parentElement.querySelector('.ptxt').innerText; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => b.textContent = '✔ 已複製').catch(() => b.textContent = '請手動選取複製'); });
+  // 學生連結 QR（需網路；無網路時只顯示網址）
+  const qr = document.getElementById('qr');
+  if (qr) { const url = location.href.split('#')[0]; const u = document.getElementById('qrurl'); if (u) u.textContent = url;
+    const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    sc.onload = () => { try { new QRCode(qr, { text: url, width: 220, height: 220 }); } catch (e) { } }; sc.onerror = () => qr.style.display = 'none'; document.head.append(sc); }
+  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)); if (n && n - 1 !== cur) show(n - 1); });
+  show(Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+})();
+</script></body></html>

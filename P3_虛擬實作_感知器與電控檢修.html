@@ -22,7 +22,7 @@ button.pri{background:var(--acc);border-color:var(--acc);color:#1a1200;font-weig
 select,input{font:inherit;font-size:14px;padding:5px 7px;border-radius:8px;border:1px solid var(--line);background:#0d1526;color:var(--ink)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
 #menu{position:absolute;display:none;z-index:5;background:#0b1424f4;border:2px solid var(--acc);border-radius:12px;padding:8px;min-width:240px;max-width:340px;box-shadow:0 8px 30px #000a}
-#menu .t{font-size:13px;color:var(--mut);margin:0 4px 6px}#menu button{display:block;width:100%;text-align:left;margin:4px 0;font-size:14.5px;line-height:1.4}
+#menu .t{font-size:13px;color:var(--mut);margin:0 4px 6px}#menu button{display:block;width:100%;text-align:left;margin:4px 0;font-size:14.5px;line-height:1.4}#menu button.checked{background:#123826;border-color:var(--ok);color:#86efac;font-weight:700}#menu button.checked:hover{background:#174a32}
 #alert{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#000a;z-index:8}
 #alert .box{background:var(--panel);border:3px solid var(--bad);border-radius:16px;padding:20px 24px;max-width:560px;text-align:center}
 #alert h2{margin:0 0 8px;color:var(--bad)}#alert p{font-size:17px;line-height:1.6}
@@ -250,7 +250,7 @@ $('#aB').onclick = () => { $('#alert').style.display = 'none'; };
 
 function menu(x, y, title, items) {
   const m = $('#menu'), st = $('.stage').getBoundingClientRect(), sv = $('#sv').getBoundingClientRect(), k = sv.width / 1000;
-  m.innerHTML = `<div class="t">${title}</div>` + items.map((it, i) => `<button data-i="${i}">${it[0]}</button>`).join('') + '<button data-i="x">✕ 取消</button>';
+  m.innerHTML = `<div class="t">${title}</div>` + items.map((it, i) => `<button data-i="${i}" class="${/^\s*[✔✓✅]/.test(it[0]) ? 'checked' : ''}">${it[0]}</button>`).join('') + '<button data-i="x">✕ 取消</button>';
   m.style.display = 'block';
   let L = x * k + 10, T = y * k + 10;
   if (L + 280 > st.width) L = Math.max(6, st.width - 290);

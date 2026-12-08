@@ -1503,6 +1503,296 @@ const QFIG = (() => {
     `, 'wide');
   }
 
+  function snifferSpec350() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <!-- 左：電子式冷媒探漏儀探測距離與移速 -->
+      <rect x="16" y="18" width="212" height="130" rx="10" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="122" y="38" text-anchor="middle" fill="#7cd8ff" font-size="12.5" font-weight="700" ${F}>電子式冷媒探漏儀探測規範</text>
+      <!-- 鋁管接頭＋下方彎曲探測鵝頸管與取樣頭 -->
+      <rect x="44" y="60" width="154" height="14" rx="3" fill="#94a3b8"/>
+      <rect x="108" y="54" width="26" height="26" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+      <path d="M56 112 Q88 112 114 90" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="118" cy="87" r="5" fill="#ef4444" stroke="#ffd166" stroke-width="1.5"/>
+      <text x="168" y="94" text-anchor="middle" fill="#ffd166" font-size="11" font-weight="700" ${F}>距離約 5 mm</text>
+      <text x="122" y="118" text-anchor="middle" fill="#d6ecff" font-size="11" ${F}>管路 ≤30 mm/s・接頭 &lt;6 mm/s</text>
+      <text x="122" y="136" text-anchor="middle" fill="#ff9a9a" font-size="10.8" ${F}>⚠ 取樣頭勿觸碰油污水分！</text>
+
+      <!-- 右：環境與系統壓力前提 -->
+      <rect x="242" y="18" width="202" height="130" rx="10" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="343" y="38" text-anchor="middle" fill="#ffd166" font-size="12.5" font-weight="700" ${F}>檢漏前環境與壓力條件</text>
+      <text x="343" y="64" text-anchor="middle" fill="#3ddc84" font-size="11.5" font-weight="700" ${F}>● 開機溫機數分鐘並歸零校準</text>
+      <text x="343" y="86" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>● 關閉工作區風扇（無空氣對流）</text>
+      <text x="343" y="108" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>● 清除周邊防凍劑／溶劑殘氣</text>
+      <text x="343" y="130" text-anchor="middle" fill="#ffd166" font-size="11.5" font-weight="700" ${F}>● 20℃ 系統壓力須達 ？ kPa 以上</text>
+      <text x="230" y="170" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>應由壓力較高的高壓側組件先查，且全系統徹底巡檢完再動手維修</text>
+    `, 'wide');
+  }
+
+  function snifferBoost1500() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <!-- 左：疑似漏點壓縮空氣吹淨複檢 -->
+      <rect x="16" y="18" width="208" height="130" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="120" y="38" text-anchor="middle" fill="#3ddc84" font-size="12.5" font-weight="700" ${F}>發現疑似洩漏之確認程序</text>
+      <text x="120" y="66" text-anchor="middle" fill="#ffd166" font-size="11.5" font-weight="700" ${F}>① 壓縮空氣吹淨懷疑部位</text>
+      <text x="120" y="90" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>② 再次以探漏儀重複探測確認</text>
+      <text x="120" y="114" text-anchor="middle" fill="#7cd8ff" font-size="11.5" ${F}>③ 繼續巡檢全系統其餘接頭</text>
+      <text x="120" y="135" text-anchor="middle" fill="#9fb0cf" font-size="10.8" ${F}>（拆錶後亦須測高低壓維修閥！）</text>
+
+      <!-- 右：初檢未發現時之運轉增壓熄火複檢 -->
+      <rect x="238" y="18" width="206" height="130" rx="10" fill="#16223a" stroke="#c79bff" stroke-width="2"/>
+      <text x="341" y="38" text-anchor="middle" fill="#c79bff" font-size="12.5" font-weight="700" ${F}>初檢無反應：動態增壓複檢</text>
+      <text x="341" y="64" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>• 發動開 A/C ON・最冷・內循環</text>
+      <text x="341" y="86" text-anchor="middle" fill="#ffd166" font-size="11.2" font-weight="700" ${F}>• 1,500～2,000 rpm 運轉 ≥2 分鐘</text>
+      <text x="341" y="108" text-anchor="middle" fill="#ff9a9a" font-size="11.2" font-weight="700" ${F}>• 立即熄火 ➔ 趁高壓側餘壓複測！</text>
+      <text x="341" y="130" text-anchor="middle" fill="#9fb0cf" font-size="10.8" ${F}>（熄火無風扇氣流且高壓尚未下降）</text>
+      <text x="230" y="170" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>若原系統壓力不足 350 kPa，須先全部回收、抽真空並重新定量充填冷媒</text>
+    `, 'wide');
+  }
+
+  function uvDyeKitJ2297() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <!-- 左：螢光劑低壓側加注與相容規範 -->
+      <rect x="16" y="18" width="212" height="130" rx="10" fill="#16223a" stroke="#3ddc84" stroke-width="2"/>
+      <text x="122" y="38" text-anchor="middle" fill="#3ddc84" font-size="12.5" font-weight="700" ${F}>螢光劑加注規範（課本 6-2 二）</text>
+      <!-- 倒置螢光罐＋L低壓接頭 -->
+      <rect x="52" y="52" width="28" height="44" rx="5" fill="#16a34a" stroke="#bbf7d0" stroke-width="1.5"/>
+      <line x1="66" y1="96" x2="112" y2="96" stroke="#facc15" stroke-width="3.5"/>
+      <rect x="112" y="86" width="22" height="18" rx="3" fill="#0284c7"/>
+      <text x="123" y="99" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" ${F}>L</text>
+      <text x="174" y="70" text-anchor="middle" fill="#ffd166" font-size="11" font-weight="700" ${F}>SAE J2297</text>
+      <text x="174" y="89" text-anchor="middle" fill="#d6ecff" font-size="10.8" ${F}>倒置入低壓口</text>
+      <text x="122" y="118" text-anchor="middle" fill="#e8eef9" font-size="11" ${F}>開 A/C 最冷最高風速運轉 ≥20 分鐘</text>
+      <text x="122" y="136" text-anchor="middle" fill="#ff9a9a" font-size="10.8" font-weight="700" ${F}>⚠ 已含螢光劑者嚴禁重複添加！</text>
+
+      <!-- 右：UV 紫外線燈照光環境與防護 -->
+      <rect x="242" y="18" width="202" height="130" rx="10" fill="#16223a" stroke="#a855f7" stroke-width="2"/>
+      <text x="343" y="38" text-anchor="middle" fill="#d8b4fe" font-size="12.5" font-weight="700" ${F}>UV 紫外線燈照光防護</text>
+      <!-- UV 燈束與護目鏡輪廓（中性色不洩題） -->
+      <rect x="266" y="56" width="38" height="16" rx="3" fill="#475569"/>
+      <polygon points="304,58 352,48 352,80 304,70" fill="rgba(168,85,247,0.38)"/>
+      <circle cx="362" cy="64" r="8" fill="#a3e635"/>
+      <rect x="384" y="54" width="42" height="20" rx="6" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="343" y="102" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>停放「陰暗無強光區」提高顯色</text>
+      <text x="343" y="121" text-anchor="middle" fill="#ffd166" font-size="11.2" font-weight="700" ${F}>配戴防 UV 專用色護目鏡＋手套</text>
+      <text x="343" y="138" text-anchor="middle" fill="#9fb0cf" font-size="10.8" ${F}>修復後須洗淨殘留螢光劑防誤判</text>
+      <text x="230" y="170" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>螢光劑對極微量慢性洩漏準確度高；加注後須於引擎室張貼標示貼紙</text>
+    `, 'wide');
+  }
+
+  function uvDrainEvap() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <text x="230" y="24" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>頂升車輛以 UV 紫外線燈照射「冷氣排水口」檢漏示意（p179）</text>
+      <!-- 車底頂升與風箱排水管螢光反應（不印出蒸發器三字防洩題） -->
+      <rect x="42" y="40" width="376" height="106" rx="10" fill="#131c31" stroke="#6d28d9" stroke-width="2"/>
+      <!-- 車廂隱藏式風箱總成（問號） -->
+      <rect x="78" y="52" width="114" height="44" rx="6" fill="#1e293b" stroke="#7cd8ff" stroke-width="1.8" stroke-dasharray="5 3"/>
+      <text x="135" y="78" text-anchor="middle" fill="#7cd8ff" font-size="12" font-weight="700" ${F}>車廂風箱內熱交換器 (？)</text>
+      <!-- 車底盤橫線＋黑色排水管 -->
+      <line x1="60" y1="106" x2="396" y2="106" stroke="#64748b" stroke-width="4"/>
+      <text x="88" y="124" fill="#9fb0cf" font-size="11" ${F}>車輛底盤</text>
+      <path d="M135 96 V120 L152 128" fill="none" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+      <!-- 鮮豔黃綠螢光液滴＋UV 手電筒光束 -->
+      <circle cx="158" cy="133" r="6" fill="#a3e635"/>
+      <polygon points="248,128 164,120 164,142" fill="rgba(168,85,247,0.42)"/>
+      <rect x="248" y="121" width="46" height="15" rx="3" fill="#7e22ce" stroke="#e9d5ff" stroke-width="1.5"/>
+      <text x="348" y="82" text-anchor="middle" fill="#a3e635" font-size="12" font-weight="700" ${F}>✨ 排水口呈螢光色塊</text>
+      <text x="348" y="102" text-anchor="middle" fill="#e8eef9" font-size="11" ${F}>再用電子探漏儀雙重確認</text>
+      <text x="230" y="168" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>死角部位可搭配反射鏡或數位內視鏡輔助觀察螢光洩漏點</text>
+    `, 'wide');
+  }
+
+  function perfTestSetup() {
+    return wrap(460, 188, `
+      <rect width="460" height="188" rx="10" fill="#0d1526"/>
+      <text x="230" y="24" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>空調系統性能測試標準環境與面板設定（課本 p183）</text>
+      <!-- 左：車輛停放與車窗條件 -->
+      <rect x="16" y="38" width="208" height="114" rx="8" fill="#16223a" stroke="#38c6ff" stroke-width="2"/>
+      <text x="120" y="58" text-anchor="middle" fill="#7cd8ff" font-size="12" font-weight="700" ${F}>🏠 室內陰涼通風排煙良好處</text>
+      <text x="120" y="80" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>• 打開引擎蓋・發動保持惰速(怠速)</text>
+      <text x="120" y="101" text-anchor="middle" fill="#ffd166" font-size="11.2" font-weight="700" ${F}>• 所有車窗降至最低・關閉車門</text>
+      <text x="120" y="122" text-anchor="middle" fill="#3ddc84" font-size="11.2" ${F}>• 出風口溫度計深入約 3～10 cm</text>
+      <text x="120" y="142" text-anchor="middle" fill="#9fb0cf" font-size="10.8" ${F}>（運轉穩定約需 10～15 分鐘）</text>
+
+      <!-- 右：空調面板四大設定 -->
+      <rect x="238" y="38" width="206" height="114" rx="8" fill="#16223a" stroke="#ffb020" stroke-width="2"/>
+      <text x="341" y="58" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>🎛️ 空調控制面板設定</text>
+      <text x="341" y="80" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>• A/C ON ・ 溫度設定至「最冷」</text>
+      <text x="341" y="101" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>• 通風模式：「臉部通風」(風口全開)</text>
+      <text x="341" y="122" text-anchor="middle" fill="#3ddc84" font-size="11.2" font-weight="700" ${F}>• 進氣模式：「再循環」(內循環)</text>
+      <text x="341" y="142" text-anchor="middle" fill="#ffd166" font-size="11.2" font-weight="700" ${F}>• 鼓風機風速：「最高速」運轉</text>
+      <text x="230" y="172" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>統一測試環境與負荷條件，避免日照與溫濕度差異造成結果誤判</text>
+    `, 'wide');
+  }
+
+  function perfRecordTable() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <text x="230" y="24" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>表 6-3 汽車冷氣性能測試結果四大紀錄位置 (A)～(D)</text>
+      <!-- 2x2 紀錄區塊（不洩漏 Q9 濕度考點答案） -->
+      <rect x="20" y="38" width="202" height="54" rx="7" fill="#16223a" stroke="#38c6ff" stroke-width="1.8"/>
+      <text x="121" y="58" text-anchor="middle" fill="#7cd8ff" font-size="12" font-weight="700" ${F}>(A) 環境空氣（冷凝器前方）</text>
+      <text x="121" y="79" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>量測冷凝器前方進風條件</text>
+
+      <rect x="238" y="38" width="202" height="54" rx="7" fill="#16223a" stroke="#ef4444" stroke-width="1.8"/>
+      <text x="339" y="58" text-anchor="middle" fill="#ff8a8a" font-size="12" font-weight="700" ${F}>(D) 冷媒檢修錶管路壓力</text>
+      <text x="339" y="79" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>高壓側 ＆ 低壓側（kPa / psi）</text>
+
+      <rect x="20" y="100" width="202" height="54" rx="7" fill="#16223a" stroke="#3ddc84" stroke-width="1.8"/>
+      <text x="121" y="120" text-anchor="middle" fill="#3ddc84" font-size="12" font-weight="700" ${F}>(B) 車廂鼓風機進氣口</text>
+      <text x="121" y="141" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>量測進入蒸發器前之車內空氣</text>
+
+      <rect x="238" y="100" width="202" height="54" rx="7" fill="#16223a" stroke="#ffb020" stroke-width="1.8"/>
+      <text x="339" y="120" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700" ${F}>(C) 空調中央臉部出風口</text>
+      <text x="339" y="141" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>溫度計感測部深入 3～10 cm</text>
+
+      <text x="230" y="172" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>比對 (B)➔(C) 查表 6-4 出風口溫度，比對 (A)➔(D) 查表 6-5 高低壓範圍</text>
+    `, 'wide');
+  }
+
+  function clutchPressureWave() {
+    return wrap(460, 188, `
+      <rect width="460" height="188" rx="10" fill="#0d1526"/>
+      <text x="230" y="24" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>圖 6-14 冷媒正常循環時：離合器接合／切離之高低壓變化</text>
+      <rect x="48" y="36" width="386" height="118" rx="6" fill="#131f38" stroke="#334155" stroke-width="1.5"/>
+      <text x="42" y="54" text-anchor="end" fill="#ff8a8a" font-size="10.5" font-weight="700" ${F}>1500</text>
+      <text x="42" y="104" text-anchor="end" fill="#cbd5e1" font-size="10.5" ${F}>500</text>
+      <text x="42" y="136" text-anchor="end" fill="#7cd8ff" font-size="10.5" font-weight="700" ${F}>200</text>
+      <!-- 高壓紅線：開啟緩升 -> 切離緩降 -> 接合緩升 -> 關閉緩降 -->
+      <path d="M58 104 H96 L146 52 Q166 48 182 50 L206 68 L236 50 L262 68 L292 50 L332 62 L374 102 H418" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round"/>
+      <!-- 低壓藍虛線：開啟緩降 -> 切離緩升 -> 接合緩降 -> 關閉緩升 -->
+      <path d="M96 104 L126 128 L182 136 L206 126 L236 136 L262 126 L292 136 L374 108 H418" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="6 4" stroke-linejoin="round"/>
+      <text x="182" y="45" text-anchor="middle" fill="#ffd166" font-size="10" ${F}>離合器切離</text>
+      <text x="236" y="149" text-anchor="middle" fill="#3ddc84" font-size="10" ${F}>離合器接合</text>
+      <text x="396" y="96" text-anchor="middle" fill="#ff8a8a" font-size="10" font-weight="700" ${F}>高壓</text>
+      <text x="396" y="122" text-anchor="middle" fill="#7cd8ff" font-size="10" font-weight="700" ${F}>低壓</text>
+      <text x="230" y="173" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>正常時兩側壓力應「緩慢且持續穩定改變」；變化太快或太慢皆可能異常</text>
+    `, 'wide');
+  }
+
+  function c12LookupChart() {
+    return wrap(460, 188, `
+      <rect width="460" height="188" rx="10" fill="#0d1526"/>
+      <!-- 左：表 6-4 出風口參考溫度 -->
+      <rect x="14" y="18" width="210" height="134" rx="8" fill="#16223a" stroke="#3ddc84" stroke-width="1.8"/>
+      <text x="119" y="37" text-anchor="middle" fill="#3ddc84" font-size="12" font-weight="700" ${F}>表 6-4 中央出風口參考溫度</text>
+      <text x="119" y="57" text-anchor="middle" fill="#9fb0cf" font-size="10.5" ${F}>進氣溫 ｜ RH 50~60% ｜ 60~70%</text>
+      <text x="119" y="80" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>20℃ ｜ 7.0～9.0℃ ｜ 9.0～11.0℃</text>
+      <text x="119" y="103" text-anchor="middle" fill="#ffd166" font-size="11.2" font-weight="700" ${F}>25℃ ｜ 11.0～13.5℃ ｜ 13.5～16.0℃</text>
+      <text x="119" y="126" text-anchor="middle" fill="#e8eef9" font-size="11.2" ${F}>30℃ ｜ 15.3～18.3℃ ｜ 18.3～21.3℃</text>
+
+      <!-- 右：表 6-5 高低壓參考值 -->
+      <rect x="236" y="18" width="210" height="134" rx="8" fill="#16223a" stroke="#38c6ff" stroke-width="1.8"/>
+      <text x="341" y="37" text-anchor="middle" fill="#7cd8ff" font-size="12" font-weight="700" ${F}>表 6-5 高低壓參考值(RH 50~70%)</text>
+      <text x="341" y="57" text-anchor="middle" fill="#9fb0cf" font-size="10.5" ${F}>外氣 ｜ 高壓(kPa) ｜ 低壓(kPa)</text>
+      <text x="341" y="78" text-anchor="middle" fill="#e8eef9" font-size="11" ${F}>25℃ ｜ 930～1130 ｜ 220～270</text>
+      <text x="341" y="98" text-anchor="middle" fill="#ffd166" font-size="11" font-weight="700" ${F}>30℃ ｜ 1230～1500 ｜ 290～350</text>
+      <text x="341" y="118" text-anchor="middle" fill="#e8eef9" font-size="11" ${F}>35℃ ｜ 1290～1580 ｜ 350～420</text>
+      <text x="341" y="138" text-anchor="middle" fill="#e8eef9" font-size="11" ${F}>40℃ ｜ 1500～1840 ｜ 410～500</text>
+      <text x="230" y="172" text-anchor="middle" fill="#9fb0cf" font-size="11.2" ${F}>注意：不同車款高壓維修接口位置（冷凝器前／儲液器後）會影響異常時之壓力呈現</text>
+    `, 'wide');
+  }
+
+  function gauge5CatMap() {
+    return wrap(460, 188, `
+      <rect width="460" height="188" rx="10" fill="#0d1526"/>
+      <text x="230" y="23" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700" ${F}>表 6-6 冷媒檢修錶五大類異常壓力型態（不洩漏故障解答）</text>
+      <rect x="14" y="34" width="138" height="62" rx="7" fill="#16223a" stroke="#ef4444" stroke-width="1.8"/>
+      <text x="83" y="55" text-anchor="middle" fill="#ff8a8a" font-size="11.8" font-weight="700" ${F}>① 高低壓都太高</text>
+      <text x="83" y="78" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>HI ↑↑ ｜ LO ↑↑</text>
+
+      <rect x="161" y="34" width="138" height="62" rx="7" fill="#16223a" stroke="#ffb020" stroke-width="1.8"/>
+      <text x="230" y="55" text-anchor="middle" fill="#ffd166" font-size="11.8" font-weight="700" ${F}>② 高壓低・低壓太低</text>
+      <text x="230" y="78" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>HI ↓ ｜ LO ↓↓</text>
+
+      <rect x="308" y="34" width="138" height="62" rx="7" fill="#16223a" stroke="#c79bff" stroke-width="1.8"/>
+      <text x="377" y="55" text-anchor="middle" fill="#d8b4fe" font-size="11.8" font-weight="700" ${F}>③ 高壓太低・低壓高</text>
+      <text x="377" y="78" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>HI ↓↓ ｜ LO ↑↑</text>
+
+      <rect x="48" y="104" width="172" height="58" rx="7" fill="#16223a" stroke="#38c6ff" stroke-width="1.8"/>
+      <text x="134" y="124" text-anchor="middle" fill="#7cd8ff" font-size="11.8" font-weight="700" ${F}>④ 高壓、低壓端都太低</text>
+      <text x="134" y="146" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>HI ↓↓ ｜ LO ↓↓</text>
+
+      <rect x="240" y="104" width="172" height="58" rx="7" fill="#16223a" stroke="#3ddc84" stroke-width="1.8"/>
+      <text x="326" y="124" text-anchor="middle" fill="#3ddc84" font-size="11.8" font-weight="700" ${F}>⑤ 低壓端有時變負壓</text>
+      <text x="326" y="146" text-anchor="middle" fill="#e8eef9" font-size="11.5" ${F}>LO &lt; 0 kPa（真空區）</text>
+
+      <text x="230" y="177" text-anchor="middle" fill="#9fb0cf" font-size="11" ${F}>先判讀高低壓組合歸類，再搭配管路溫差、潑水反應與切離波形鎖定真因</text>
+    `, 'wide');
+  }
+
+  function hi2250AirCase() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <text x="230" y="23" text-anchor="middle" fill="#ffd166" font-size="12.8" font-weight="700" ${F}>實車測試情境：1,500 rpm・壓縮機 ON・手摸低壓管涼冷</text>
+      <!-- 低壓錶 220 kPa -->
+      <circle cx="105" cy="96" r="46" fill="#101a2e" stroke="#38c6ff" stroke-width="3"/>
+      <text x="105" y="42" text-anchor="middle" fill="#7cd8ff" font-size="11.5" font-weight="700" ${F}>低壓錶 LO</text>
+      <line x1="105" y1="96" x2="80" y2="76" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="105" cy="96" r="5" fill="#38c6ff"/>
+      <text x="105" y="122" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" ${F}>220 kPa</text>
+      <!-- 高壓錶 2250 kPa -->
+      <circle cx="242" cy="96" r="46" fill="#101a2e" stroke="#ef4444" stroke-width="3"/>
+      <text x="242" y="42" text-anchor="middle" fill="#ff8a8a" font-size="11.5" font-weight="700" ${F}>高壓錶 HI（異常飆高!）</text>
+      <line x1="242" y1="96" x2="274" y2="74" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="242" cy="96" r="5" fill="#ef4444"/>
+      <text x="242" y="122" text-anchor="middle" fill="#ff8a8a" font-size="15" font-weight="700" ${F}>2250 kPa</text>
+      <!-- 右側切離曲線提示 -->
+      <rect x="314" y="46" width="130" height="98" rx="8" fill="#16223a" stroke="#ffb020" stroke-width="1.8"/>
+      <text x="379" y="65" text-anchor="middle" fill="#ffd166" font-size="11" font-weight="700" ${F}>壓縮機切離瞬間</text>
+      <path d="M328 78 H350 L362 112 L428 126" fill="none" stroke="#ef4444" stroke-width="2.8"/>
+      <text x="379" y="138" text-anchor="middle" fill="#cbd5e1" font-size="10.2" ${F}>先驟降 ~200 kPa</text>
+      <text x="230" y="170" text-anchor="middle" fill="#9fb0cf" font-size="11.3" ${F}>冷度不足、低壓 220 kPa 管涼冷，高壓卻異常高達 2,250 kPa → 最可能原因？</text>
+    `, 'wide');
+  }
+
+  function clutchEqualizeFast() {
+    return wrap(460, 186, `
+      <rect width="460" height="186" rx="10" fill="#0d1526"/>
+      <!-- 左：正常切離 -->
+      <rect x="16" y="20" width="204" height="132" rx="8" fill="#16223a" stroke="#3ddc84" stroke-width="1.8"/>
+      <text x="118" y="40" text-anchor="middle" fill="#3ddc84" font-size="12" font-weight="700" ${F}>正常：切離後緩慢穩定變化</text>
+      <path d="M34 58 H74 L196 92" fill="none" stroke="#ef4444" stroke-width="2.8"/>
+      <path d="M34 132 H74 L196 102" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="5 3"/>
+      <text x="118" y="144" text-anchor="middle" fill="#9fb0cf" font-size="10.5" ${F}>閥片密封良好・緩慢平衡</text>
+      <!-- 右：異常瞬間平衡 -->
+      <rect x="240" y="20" width="204" height="132" rx="8" fill="#16223a" stroke="#ef4444" stroke-width="2"/>
+      <text x="342" y="40" text-anchor="middle" fill="#ff8a8a" font-size="12" font-weight="700" ${F}>異常：切離後極快趨於一致！</text>
+      <path d="M258 68 H292 L310 95 H426" fill="none" stroke="#ef4444" stroke-width="2.8"/>
+      <path d="M258 122 H292 L310 97 H426" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="5 3"/>
+      <text x="342" y="144" text-anchor="middle" fill="#ffd166" font-size="10.5" font-weight="700" ${F}>運轉時高壓太低・低壓太高・無溫差</text>
+      <text x="230" y="172" text-anchor="middle" fill="#9fb0cf" font-size="11.5" ${F}>離合器切離瞬間高低壓迅速洩壓平衡 → 代表哪一個總成內部密封失效？</text>
+    `, 'wide');
+  }
+
+  function frostMoistureCycle() {
+    return wrap(460, 188, `
+      <rect width="460" height="188" rx="10" fill="#0d1526"/>
+      <text x="230" y="23" text-anchor="middle" fill="#ffd166" font-size="12.8" font-weight="700" ${F}>間歇性管路結霜 ＆ 表 6-7 檢修口位置判讀示意</text>
+      <!-- 上排：間歇性結霜三階段 -->
+      <rect x="16" y="36" width="132" height="58" rx="7" fill="#16223a" stroke="#3ddc84" stroke-width="1.6"/>
+      <text x="82" y="57" text-anchor="middle" fill="#3ddc84" font-size="11.5" font-weight="700" ${F}>① 剛開機初期</text>
+      <text x="82" y="78" text-anchor="middle" fill="#e8eef9" font-size="11" ${F}>冷氣出風正常涼冷</text>
+
+      <rect x="164" y="36" width="132" height="58" rx="7" fill="#16223a" stroke="#38c6ff" stroke-width="1.8"/>
+      <text x="230" y="57" text-anchor="middle" fill="#7cd8ff" font-size="11.5" font-weight="700" ${F}>② 運轉一段時間後</text>
+      <text x="230" y="78" text-anchor="middle" fill="#ffd166" font-size="11" font-weight="700" ${F}>膨脹閥結霜・低壓負壓</text>
+
+      <rect x="312" y="36" width="132" height="58" rx="7" fill="#16223a" stroke="#c79bff" stroke-width="1.6"/>
+      <text x="378" y="57" text-anchor="middle" fill="#d8b4fe" font-size="11.5" font-weight="700" ${F}>③ 關機融霜重啟</text>
+      <text x="378" y="78" text-anchor="middle" fill="#e8eef9" font-size="11" ${F}>初期又恢復正常循環</text>
+
+      <!-- 下排：表 6-7 註記高壓檢修口位置 -->
+      <rect x="16" y="104" width="428" height="56" rx="7" fill="#131f38" stroke="#475569" stroke-width="1.5"/>
+      <text x="230" y="125" text-anchor="middle" fill="#7cd8ff" font-size="11.5" font-weight="700" ${F}>壓縮機 ➔ 冷凝器 ➔ 儲液器 ➔【🔴 H 高壓檢修口】➔ 膨脹閥</text>
+      <text x="230" y="147" text-anchor="middle" fill="#cbd5e1" font-size="10.8" ${F}>表 6-7 註：若管路阻塞發生於「高壓檢修口之前」，檢修口測得高壓將呈現「太低」！</text>
+      <text x="230" y="176" text-anchor="middle" fill="#9fb0cf" font-size="11" ${F}>思考：間歇結霜原因與徹底排除程序為何？（課本 p187–188）</text>
+    `, 'wide');
+  }
+
   function ref(svgHtml, wide = false) {
     return el => {
       el.innerHTML = svgHtml;
@@ -1525,6 +1815,9 @@ const QFIG = (() => {
     hvacAirboxFlow, blowerResistor4Spd, blowerLockAndFilter, heaterCoreEvapSop,
     coolantHeaterLoop, condFanCheck, heaterHoseTip, coolantBleedTest,
     cyclePTGraph, oilLeakInspect, pipeTempZones, visualCheckTable,
+    snifferSpec350, snifferBoost1500, uvDyeKitJ2297, uvDrainEvap,
+    perfTestSetup, perfRecordTable, clutchPressureWave, c12LookupChart,
+    gauge5CatMap, hi2250AirCase, clutchEqualizeFast, frostMoistureCycle,
     ref
   };
 })();
