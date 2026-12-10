@@ -131,29 +131,172 @@ button.finready{background:#3ad07a!important;color:#04220f!important;border-colo
 .intro{color:var(--mut);line-height:1.7}.sec{margin-top:30px;font-size:22px}
 .unit{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px}
 .unit h3{margin:0 0 10px;font-size:20px;display:flex;gap:10px;align-items:center}.unit h3 i{font-style:normal;background:var(--acc);color:#1a1200;border-radius:8px;padding:2px 10px}
-.ss{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ss{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px}
 .s{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none}
 a.s:hover{border-color:var(--acc)}.s b{color:var(--acc)}.s small{color:var(--mut);display:block;margin-top:4px}.s.soon{opacity:.5}
 .st{font-size:12px;font-weight:700;border-radius:20px;padding:1px 8px;margin-left:6px}.st.ok{background:#143a27;color:var(--ok)}.st.soon{background:#1d2c4a;color:var(--mut)}.st.part{background:#3a2f10;color:var(--acc)}
 .vls{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}.vl{background:var(--acc);color:#1a1200;font-weight:700;border-radius:8px;padding:4px 10px;text-decoration:none;font-size:14px}
 .vl.qz{background:var(--acc2);color:#041826}
 .vl.lb{background:var(--ok);color:#002010}
+.dls{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dl{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:13px;font-weight:700;border-radius:7px;padding:4px 9px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:#101a2e;color:#d6ecff;transition:filter .15s,border-color .15s}
+.dl:hover{filter:brightness(1.12);border-color:var(--acc2)}
+.dl.ck-dl{color:#bbf7d0;border-color:#2b5e44;background:#0f261e}
+.dl.tc-dl{color:#fde68a;border-color:#855814;background:#261c0b}
+.dl.tc-dl.unlocked{color:#86efac;border-color:var(--ok);background:#123826}
 .how{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}.how div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--mut);font-size:15px;line-height:1.6}.how b{color:var(--ink)}
 .safe{background:#3a1d1d;border:1px solid #7a3a3a;border-radius:12px;padding:12px 16px;margin-top:14px;line-height:1.7}
 footer.site-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;line-height:1.8;text-align:center}
 footer.site-foot b{color:var(--ink)}
+#pwModal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,9,20,.84);z-index:50;padding:16px}
+#pwModal .pbox{background:var(--panel);border:2px solid var(--acc);border-radius:16px;padding:20px 22px;width:min(420px,100%);box-shadow:0 16px 48px #000c}
+#pwModal h3{margin:0 0 8px;font-size:18px;color:var(--acc)}
+#pwModal p{margin:0 0 12px;font-size:14px;color:var(--mut);line-height:1.6}
+#pwModal input{width:100%;font:inherit;font-size:16px;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:#0a1120;color:var(--ink);margin-bottom:10px}
+#pwModal input:focus{outline:none;border-color:var(--acc2)}
+#pwModal .perr{color:#ff8a8a;font-size:13.5px;min-height:20px;margin-bottom:8px;font-weight:700}
+#pwModal .prow{display:flex;gap:8px;justify-content:flex-end}
+#pwModal button{font:inherit;font-size:15px;border-radius:9px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
+#pwModal button.pri{background:var(--acc);border-color:var(--acc);color:#1a1200;font-weight:700}
 </style></head><body><div class="wrap"><header><span class="tag">車輛空調檢修實習</span><h1>工場預習・診斷練習・互學挑戰・隨堂測驗</h1></header>
 <p class="intro">汽車科三年級「車輛空調檢修實習」數位學習網。動畫是<b>進工場前的預習與診斷練習</b>，真正的技能要在實車與台架上動手做。</p>
 <div class="safe">⚠️ <b>工場安全三件事</b>：操作冷媒一定戴<b>護目鏡＋防油污手套</b>；冷媒<b>一律用回收機回收，不可排放</b>；R-134a 與 R-1234yf 的設備、管路、錶組<b>不可混用</b>。</div>
-<h2 class="sec">📚 課程（18 次・54 節）</h2><div class="unit"><h3><i>A</i>工場環境與環保之認識</h3><div class="ss"><div class="s"><b>第 1 次</b>（第 1–3 節）<span class="st ok">已上線</span><br>冷媒與環保、工場安全、工具設備<small>動畫 V1、V2</small><div class=vls><a class="vl" href="S1_第1次_環保安全與工具設備.html">▶ 📽️ S1 上課簡報</a><a class="vl" href="V1_冷媒與環保安全.html">▶ V1</a><a class="vl" href="V2_空調工具設備圖鑑.html">▶ V2</a><a class="vl qz" href="Q1_第1次安全衛生測驗.html">▶ 📝 Q1 隨堂測驗</a><a class="vl lb" href="標記_第1次_GHS標示與防護工具.html">▶ 🏷️ 標記：GHS與防護</a></div></div></div></div><div class="unit"><h3><i>B</i>冷氣系統冷媒回收及充填</h3><div class="ss"><div class="s"><b>第 2 次</b>（第 4–6 節）<span class="st ok">已上線</span><br>冷媒循環與冷媒檢修錶<small>動畫 V3、V4</small><div class=vls><a class="vl" href="S2_第2次_冷媒循環與檢修錶.html">▶ 📽️ S2 上課簡報</a><a class="vl" href="V3_冷媒循環透視.html">▶ V3</a><a class="vl" href="P0_虛擬實作_冷媒循環實車巡檢.html">▶ 🎫 P0 實車巡檢</a><a class="vl" href="V4_冷媒檢修錶.html">▶ V4</a><a class="vl" href="P1_虛擬實作_檢修錶連接與拆卸.html">▶ 🎫 P1 虛擬實作檢定</a><a class="vl qz" href="Q2_第2次隨堂測驗.html">▶ 📝 Q2 隨堂測驗</a><a class="vl lb" href="標記_第2次_冷媒循環系統.html">▶ 🏷️ 標記：冷媒循環</a><a class="vl lb" href="標記_第2次_冷媒檢修錶組.html">▶ 🏷️ 標記：檢修錶組</a></div></div><div class="s"><b>第 3 次</b>（第 7–9 節）<span class="st ok">已上線</span><br>回收、抽真空、定量充填<small>動畫 V5</small><div class=vls><a class="vl" href="S3_第3次_冷媒回收抽真空充填.html">▶ 📽️ S3 上課簡報</a><a class="vl" href="V5_冷媒回收抽真空充填.html">▶ V5</a><a class="vl" href="P2_虛擬實作_抽真空保壓充填.html">▶ 🎫 P2 虛擬實作檢定</a><a class="vl qz" href="Q3_第3次隨堂測驗.html">▶ 📝 Q3 隨堂測驗</a><a class="vl lb" href="標記_第3次_抽真空與定量充填配置.html">▶ 🏷️ 標記：抽真空充填</a></div></div></div></div><div class="unit"><h3><i>C</i>冷媒壓縮機更換</h3><div class="ss"><div class="s"><b>第 4 次</b>（第 10–12 節）<span class="st ok">已上線</span><br>驅動皮帶與冷媒管路<small>動畫 V6</small><div class=vls><a class="vl" href="S4_第4次_驅動皮帶與冷媒管路.html">▶ 📽️ S4 上課簡報</a><a class="vl" href="V6_皮帶與管路接頭.html">▶ V6</a><a class="vl qz" href="Q4_第4次隨堂測驗.html">▶ 📝 Q4 隨堂測驗</a><a class="vl lb" href="標記_第4次_蛇繞皮帶與冷媒管路.html">▶ 🏷️ 標記：皮帶與管路</a></div></div><div class="s"><b>第 5 次</b>（第 13–15 節）<span class="st ok">已上線</span><br>壓縮機更換與冷凍油<small>動畫 V7</small><div class=vls><a class="vl" href="S5_第5次_壓縮機更換與冷凍油.html">▶ 📽️ S5 上課簡報</a><a class="vl" href="V7_壓縮機更換與冷凍油.html">▶ V7</a><a class="vl qz" href="Q5_第5次隨堂測驗.html">▶ 📝 Q5 隨堂測驗</a><a class="vl lb" href="標記_第5次_壓縮機更換與冷凍油量測.html">▶ 🏷️ 標記：壓縮機與量筒</a></div></div></div></div><div class="unit"><h3><i>D</i>冷媒壓縮機分解組合</h3><div class="ss"><div class="s"><b>第 6 次</b>（第 16–18 節）<span class="st ok">已上線</span><br>電磁離合器<small>動畫 V8</small><div class=vls><a class="vl" href="S6_第6次_電磁離合器分解組合.html">▶ 📽️ S6 上課簡報</a><a class="vl" href="V8_電磁離合器與壓縮機分類.html">▶ V8</a><a class="vl qz" href="Q6_第6次隨堂測驗.html">▶ 📝 Q6 隨堂測驗</a><a class="vl lb" href="標記_第6次_電磁離合器剖面構造.html">▶ 🏷️ 標記：電磁離合器</a></div></div><div class="s"><b>第 7 次</b>（第 19–21 節）<span class="st ok">已上線</span><br>活塞式（斜板式）<small>動畫 V9</small><div class=vls><a class="vl" href="S7_第7次_斜板式壓縮機分解組合.html">▶ 📽️ S7 上課簡報</a><a class="vl" href="V9_斜板式壓縮機分解組合.html">▶ V9</a><a class="vl qz" href="Q7_第7次隨堂測驗.html">▶ 📝 Q7 隨堂測驗</a><a class="vl lb" href="標記_第7次_斜板式壓縮機與簧片閥.html">▶ 🏷️ 標記：斜板式與簧片閥</a></div></div><div class="s"><b>第 8 次</b>（第 22–24 節）<span class="st ok">已上線</span><br>可變容積式＋渦卷式<small>動畫 V10、V11</small><div class=vls><a class="vl" href="S8_第8次_搖板可變容積與渦卷式.html">▶ 📽️ S8 上課簡報</a><a class="vl" href="V10_搖板式與可變容積式壓縮機.html">▶ V10</a><a class="vl" href="V11_渦卷式壓縮機原理與數位拆解.html">▶ V11</a><a class="vl qz" href="Q8_第8次隨堂測驗.html">▶ 📝 Q8 隨堂測驗</a><a class="vl lb" href="標記_第8次_可變容積與渦卷式壓縮機.html">▶ 🏷️ 標記：可變容積與渦卷式</a></div></div><div class="s"><b>第 9 次</b>（第 25–27 節）<span class="st ok">已上線</span><br>迴轉葉片式＋四型統整<small>動畫 V12</small><div class=vls><a class="vl" href="S9_第9次_迴轉葉片式與四型壓縮機統整.html">▶ 📽️ S9 上課簡報</a><a class="vl" href="V12_迴轉葉片式與四型壓縮機統整.html">▶ V12</a><a class="vl qz" href="Q9_第9次隨堂測驗.html">▶ 📝 Q9 隨堂測驗</a><a class="vl lb" href="標記_第9次_迴轉葉片式與四型壓縮機.html">▶ 🏷️ 標記：葉片式與四型圖鑑</a></div></div></div></div><div class="unit"><h3><i>E</i>車輛空調系統組件更換</h3><div class="ss"><div class="s"><b>第 10 次</b>（第 28–30 節）<span class="st ok">已上線</span><br>冷凝器、儲液器與蓄液器<small>動畫 V13</small><div class=vls><a class="vl" href="S10_第10次_冷凝器與儲液器蓄液器更換.html">▶ 📽️ S10 上課簡報</a><a class="vl" href="V13_冷凝器與儲液器蓄液器更換.html">▶ V13</a><a class="vl qz" href="Q10_第10次隨堂測驗.html">▶ 📝 Q10 隨堂測驗</a><a class="vl lb" href="標記_第10次_儲液器與蓄液器剖面構造.html">▶ 🏷️ 標記：儲液器與蓄液器</a></div></div><div class="s"><b>第 11 次</b>（第 31–33 節）<span class="st ok">已上線</span><br>膨脹閥、毛細管、蒸發器<small>動畫 V14</small><div class=vls><a class="vl" href="S11_第11次_膨脹閥與毛細管更換.html">▶ 📽️ S11 上課簡報</a><a class="vl" href="V14_膨脹閥與毛細管更換.html">▶ V14</a><a class="vl qz" href="Q11_第11次隨堂測驗.html">▶ 📝 Q11 隨堂測驗</a><a class="vl lb" href="標記_第11次_H型膨脹閥與毛細管構造.html">▶ 🏷️ 標記：H型膨脹閥與毛細管</a></div></div><div class="s"><b>第 12 次</b>（第 34–36 節）<span class="st ok">已上線</span><br>感知器與控制<small>動畫 V15</small><div class=vls><a class="vl" href="S12_第12次_感知器與空調控制檢修.html">▶ 📽️ S12 上課簡報</a><a class="vl" href="V15_感知器與空調控制檢修.html">▶ V15</a><a class="vl" href="P3_虛擬實作_感知器與電控檢修.html">▶ 🎫 P3 虛擬實作檢定</a><a class="vl qz" href="Q12_第12次隨堂測驗.html">▶ 📝 Q12 隨堂測驗</a><a class="vl lb" href="標記_第12次_空調感知器與壓力感知器構造.html">▶ 🏷️ 標記：空調感知器與壓力感知器</a></div></div><div class="s"><b>第 13 次</b>（第 37–39 節）<span class="st ok">已上線</span><br>風箱總成<small>動畫 V16</small><div class=vls><a class="vl" href="S13_第13次_風箱總成與鼓風機控制檢修.html">▶ 📽️ S13 上課簡報</a><a class="vl" href="V16_風箱總成與鼓風機控制檢修.html">▶ V16</a><a class="vl qz" href="Q13_第13次隨堂測驗.html">▶ 📝 Q13 隨堂測驗</a><a class="vl lb" href="標記_第13次_風箱總成構造與鼓風機電阻電路.html">▶ 🏷️ 標記：風箱總成與鼓風機電路</a></div></div><div class="s"><b>第 14 次</b>（第 40–42 節）<span class="st ok">已上線</span><br>暖氣與冷卻系統<small>動畫 V17</small><div class=vls><a class="vl" href="S14_第14次_暖氣冷卻系統組件與第五章統整.html">▶ 📽️ S14 上課簡報</a><a class="vl" href="V17_暖氣冷卻系統組件與第五章統整.html">▶ V17</a><a class="vl qz" href="Q14_第14次隨堂測驗.html">▶ 📝 Q14 隨堂測驗</a><a class="vl lb" href="標記_第14次_暖氣冷卻液迴路與電動風扇構造.html">▶ 🏷️ 標記：暖氣冷卻與電動風扇</a></div></div></div></div><div class="unit"><h3><i>F</i>故障檢修及性能測試</h3><div class="ss"><div class="s"><b>第 15 次</b>（第 43–45 節）<span class="st ok">已上線</span><br>目視檢查與管路溫度<small>動畫 V18</small><div class=vls><a class="vl" href="S15_第15次_目視檢查與管路溫度判讀.html">▶ 📽️ S15 上課簡報</a><a class="vl" href="V18_目視檢查與管路溫度判讀.html">▶ V18</a><a class="vl qz" href="Q15_第15次隨堂測驗.html">▶ 📝 Q15 隨堂測驗</a><a class="vl lb" href="標記_第15次_冷媒循環四區段管溫與易漏點構造.html">▶ 🏷️ 標記：三段管溫與目視檢查</a></div></div><div class="s"><b>第 16 次</b>（第 46–48 節）<span class="st ok">已上線</span><br>儀器檢漏<small>動畫 V19</small><div class=vls><a class="vl" href="S16_第16次_電子探漏儀與螢光檢漏.html">▶ 📽️ S16 上課簡報</a><a class="vl" href="V19_電子探漏儀與螢光檢漏.html">▶ V19</a><a class="vl" href="P4_虛擬實作_電子探漏儀與螢光檢漏.html">▶ 🎫 P4 虛擬實作檢定</a><a class="vl qz" href="Q16_第16次隨堂測驗.html">▶ 📝 Q16 隨堂測驗</a><a class="vl lb" href="標記_第16次_電子探漏儀與螢光檢漏套件構造.html">▶ 🏷️ 標記：電子探漏儀與螢光檢漏</a></div></div><div class="s"><b>第 17 次</b>（第 49–51 節）<span class="st ok">已上線</span><br>性能測試<small>動畫 V20</small><div class=vls><a class="vl" href="S17_第17次_空調系統性能測試.html">▶ 📽️ S17 上課簡報</a><a class="vl" href="V20_空調系統性能測試.html">▶ V20</a><a class="vl qz" href="Q17_第17次隨堂測驗.html">▶ 📝 Q17 隨堂測驗</a><a class="vl lb" href="標記_第17次_空調性能測試量測配置與壓力曲線.html">▶ 🏷️ 標記：性能測試配置與波形</a></div></div><div class="s"><b>第 18 次</b>（第 52–54 節）<span class="st ok">已上線</span><br>歧管錶故障診斷<small>動畫 V21</small><div class=vls><a class="vl" href="S18_第18次_歧管錶故障診斷與綜合檢定.html">▶ 📽️ S18 上課簡報</a><a class="vl" href="V21_歧管壓力錶五類異常故障診斷.html">▶ V21</a><a class="vl" href="P5_虛擬實作_空調性能測試與綜合故障診斷.html">▶ 🎫 P5 虛擬實作檢定</a><a class="vl qz" href="Q18_第18次隨堂測驗.html">▶ 📝 Q18 隨堂測驗</a><a class="vl lb" href="標記_第18次_歧管壓力錶五類異常與冷媒循環特徵.html">▶ 🏷️ 標記：五類錶壓與循環特徵</a></div></div></div></div>
+<h2 class="sec">📚 課程（18 次・54 節）</h2><div class="unit"><h3><i>A</i>工場環境與環保之認識</h3><div class="ss"><div class="s"><b>第 1 次</b>（第 1–3 節）<span class="st ok">已上線</span><br>冷媒與環保、工場安全、工具設備<small>動畫 V1、V2</small><div class=vls><a class="vl" href="S1_第1次_環保安全與工具設備.html">▶ 📽️ S1 上課簡報</a><a class="vl" href="V1_冷媒與環保安全.html">▶ V1</a><a class="vl" href="V2_空調工具設備圖鑑.html">▶ V2</a><a class="vl qz" href="Q1_第1次安全衛生測驗.html">▶ 📝 Q1 隨堂測驗</a><a class="vl lb" href="標記_第1次_GHS標示與防護工具.html">▶ 🏷️ 標記：GHS與防護</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第1次_學生版.docx" download="車輛空調學習單_第1次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第1次_個人防護與工場安全.docx" download="實作檢核表_第1次_個人防護與工場安全.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t1.enc" data-name="車輛空調學習單_第1次_教師版(含解答).docx">🔒 教師版</button></div></div></div></div><div class="unit"><h3><i>B</i>冷氣系統冷媒回收及充填</h3><div class="ss"><div class="s"><b>第 2 次</b>（第 4–6 節）<span class="st ok">已上線</span><br>冷媒循環與冷媒檢修錶<small>動畫 V3、V4</small><div class=vls><a class="vl" href="S2_第2次_冷媒循環與檢修錶.html">▶ 📽️ S2 上課簡報</a><a class="vl" href="V3_冷媒循環透視.html">▶ V3</a><a class="vl" href="P0_虛擬實作_冷媒循環實車巡檢.html">▶ 🎫 P0 實車巡檢</a><a class="vl" href="V4_冷媒檢修錶.html">▶ V4</a><a class="vl" href="P1_虛擬實作_檢修錶連接與拆卸.html">▶ 🎫 P1 虛擬實作檢定</a><a class="vl qz" href="Q2_第2次隨堂測驗.html">▶ 📝 Q2 隨堂測驗</a><a class="vl lb" href="標記_第2次_冷媒循環系統.html">▶ 🏷️ 標記：冷媒循環</a><a class="vl lb" href="標記_第2次_冷媒檢修錶組.html">▶ 🏷️ 標記：檢修錶組</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第2次_學生版.docx" download="車輛空調學習單_第2次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第2次_冷媒檢修錶連接與拆卸.docx" download="實作檢核表_第2次_冷媒檢修錶連接與拆卸.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t2.enc" data-name="車輛空調學習單_第2次_教師版(含解答).docx">🔒 教師版</button></div></div><div class="s"><b>第 3 次</b>（第 7–9 節）<span class="st ok">已上線</span><br>回收、抽真空、定量充填<small>動畫 V5</small><div class=vls><a class="vl" href="S3_第3次_冷媒回收抽真空充填.html">▶ 📽️ S3 上課簡報</a><a class="vl" href="V5_冷媒回收抽真空充填.html">▶ V5</a><a class="vl" href="P2_虛擬實作_抽真空保壓充填.html">▶ 🎫 P2 虛擬實作檢定</a><a class="vl qz" href="Q3_第3次隨堂測驗.html">▶ 📝 Q3 隨堂測驗</a><a class="vl lb" href="標記_第3次_抽真空與定量充填配置.html">▶ 🏷️ 標記：抽真空充填</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第3次_學生版.docx" download="車輛空調學習單_第3次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第3次_抽真空保壓充填.docx" download="實作檢核表_第3次_抽真空保壓充填.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t3.enc" data-name="車輛空調學習單_第3次_教師版(含解答).docx">🔒 教師版</button></div></div></div></div><div class="unit"><h3><i>C</i>冷媒壓縮機更換</h3><div class="ss"><div class="s"><b>第 4 次</b>（第 10–12 節）<span class="st ok">已上線</span><br>驅動皮帶與冷媒管路<small>動畫 V6</small><div class=vls><a class="vl" href="S4_第4次_驅動皮帶與冷媒管路.html">▶ 📽️ S4 上課簡報</a><a class="vl" href="V6_皮帶與管路接頭.html">▶ V6</a><a class="vl qz" href="Q4_第4次隨堂測驗.html">▶ 📝 Q4 隨堂測驗</a><a class="vl lb" href="標記_第4次_蛇繞皮帶與冷媒管路.html">▶ 🏷️ 標記：皮帶與管路</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第4次_學生版.docx" download="車輛空調學習單_第4次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第4次_驅動皮帶與冷媒管路拆裝.docx" download="實作檢核表_第4次_驅動皮帶與冷媒管路拆裝.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t4.enc" data-name="車輛空調學習單_第4次_教師版(含解答).docx">🔒 教師版</button></div></div><div class="s"><b>第 5 次</b>（第 13–15 節）<span class="st ok">已上線</span><br>壓縮機更換與冷凍油<small>動畫 V7</small><div class=vls><a class="vl" href="S5_第5次_壓縮機更換與冷凍油.html">▶ 📽️ S5 上課簡報</a><a class="vl" href="V7_壓縮機更換與冷凍油.html">▶ V7</a><a class="vl qz" href="Q5_第5次隨堂測驗.html">▶ 📝 Q5 隨堂測驗</a><a class="vl lb" href="標記_第5次_壓縮機更換與冷凍油量測.html">▶ 🏷️ 標記：壓縮機與量筒</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第5次_學生版.docx" download="車輛空調學習單_第5次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第5次_冷媒壓縮機更換與冷凍油調整.docx" download="實作檢核表_第5次_冷媒壓縮機更換與冷凍油調整.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t5.enc" data-name="車輛空調學習單_第5次_教師版(含解答).docx">🔒 教師版</button></div></div></div></div><div class="unit"><h3><i>D</i>冷媒壓縮機分解組合</h3><div class="ss"><div class="s"><b>第 6 次</b>（第 16–18 節）<span class="st ok">已上線</span><br>電磁離合器<small>動畫 V8</small><div class=vls><a class="vl" href="S6_第6次_電磁離合器分解組合.html">▶ 📽️ S6 上課簡報</a><a class="vl" href="V8_電磁離合器與壓縮機分類.html">▶ V8</a><a class="vl qz" href="Q6_第6次隨堂測驗.html">▶ 📝 Q6 隨堂測驗</a><a class="vl lb" href="標記_第6次_電磁離合器剖面構造.html">▶ 🏷️ 標記：電磁離合器</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第6次_學生版.docx" download="車輛空調學習單_第6次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第6次_電磁離合器分解組合.docx" download="實作檢核表_第6次_電磁離合器分解組合.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t6.enc" data-name="車輛空調學習單_第6次_教師版(含解答).docx">🔒 教師版</button></div></div><div class="s"><b>第 7 次</b>（第 19–21 節）<span class="st ok">已上線</span><br>活塞式（斜板式）<small>動畫 V9</small><div class=vls><a class="vl" href="S7_第7次_斜板式壓縮機分解組合.html">▶ 📽️ S7 上課簡報</a><a class="vl" href="V9_斜板式壓縮機分解組合.html">▶ V9</a><a class="vl qz" href="Q7_第7次隨堂測驗.html">▶ 📝 Q7 隨堂測驗</a><a class="vl lb" href="標記_第7次_斜板式壓縮機與簧片閥.html">▶ 🏷️ 標記：斜板式與簧片閥</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第7次_學生版.docx" download="車輛空調學習單_第7次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第7次_斜板式壓縮機分解組合.docx" download="實作檢核表_第7次_斜板式壓縮機分解組合.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t7.enc" data-name="車輛空調學習單_第7次_教師版(含解答).docx">🔒 教師版</button></div></div><div class="s"><b>第 8 次</b>（第 22–24 節）<span class="st ok">已上線</span><br>可變容積式＋渦卷式<small>動畫 V10、V11</small><div class=vls><a class="vl" href="S8_第8次_搖板可變容積與渦卷式.html">▶ 📽️ S8 上課簡報</a><a class="vl" href="V10_搖板式與可變容積式壓縮機.html">▶ V10</a><a class="vl" href="V11_渦卷式壓縮機原理與數位拆解.html">▶ V11</a><a class="vl qz" href="Q8_第8次隨堂測驗.html">▶ 📝 Q8 隨堂測驗</a><a class="vl lb" href="標記_第8次_可變容積與渦卷式壓縮機.html">▶ 🏷️ 標記：可變容積與渦卷式</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第8次_學生版.docx" download="車輛空調學習單_第8次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第8次_搖板式與可變容積壓縮機分解組合.docx" download="實作檢核表_第8次_搖板式與可變容積壓縮機分解組合.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t8.enc" data-name="車輛空調學習單_第8次_教師版(含解答).docx">🔒 教師版</button></div></div><div class="s"><b>第 9 次</b>（第 25–27 節）<span class="st ok">已上線</span><br>迴轉葉片式＋四型統整<small>動畫 V12</small><div class=vls><a class="vl" href="S9_第9次_迴轉葉片式與四型壓縮機統整.html">▶ 📽️ S9 上課簡報</a><a class="vl" href="V12_迴轉葉片式與四型壓縮機統整.html">▶ V12</a><a class="vl qz" href="Q9_第9次隨堂測驗.html">▶ 📝 Q9 隨堂測驗</a><a class="vl lb" href="標記_第9次_迴轉葉片式與四型壓縮機.html">▶ 🏷️ 標記：葉片式與四型圖鑑</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第9次_學生版.docx" download="車輛空調學習單_第9次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第9次_迴轉葉片式壓縮機分解組合.docx" download="實作檢核表_第9次_迴轉葉片式壓縮機分解組合.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t9.enc" data-name="車輛空調學習單_第9次_教師版(含解答).docx">🔒 教師版</button></div></div></div></div><div class="unit"><h3><i>E</i>車輛空調系統組件更換</h3><div class="ss"><div class="s"><b>第 10 次</b>（第 28–30 節）<span class="st ok">已上線</span><br>冷凝器、儲液器與蓄液器<small>動畫 V13</small><div class=vls><a class="vl" href="S10_第10次_冷凝器與儲液器蓄液器更換.html">▶ 📽️ S10 上課簡報</a><a class="vl" href="V13_冷凝器與儲液器蓄液器更換.html">▶ V13</a><a class="vl qz" href="Q10_第10次隨堂測驗.html">▶ 📝 Q10 隨堂測驗</a><a class="vl lb" href="標記_第10次_儲液器與蓄液器剖面構造.html">▶ 🏷️ 標記：儲液器與蓄液器</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第10次_學生版.docx" download="車輛空調學習單_第10次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第10次_冷凝器與儲液器更換.docx" download="實作檢核表_第10次_冷凝器與儲液器更換.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t10.enc" data-name="車輛空調學習單_第10次_教師版(含解答).docx">🔒 教師版</button></div></div><div class="s"><b>第 11 次</b>（第 31–33 節）<span class="st ok">已上線</span><br>膨脹閥、毛細管、蒸發器<small>動畫 V14</small><div class=vls><a class="vl" href="S11_第11次_膨脹閥與毛細管更換.html">▶ 📽️ S11 上課簡報</a><a class="vl" href="V14_膨脹閥與毛細管更換.html">▶ V14</a><a class="vl qz" href="Q11_第11次隨堂測驗.html">▶ 📝 Q11 隨堂測驗</a><a class="vl lb" href="標記_第11次_H型膨脹閥與毛細管構造.html">▶ 🏷️ 標記：H型膨脹閥與毛細管</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第11次_學生版.docx" download="車輛空調學習單_第11次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第11次_膨脹閥與毛細管更換.docx" download="實作檢核表_第11次_膨脹閥與毛細管更換.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t11.enc" data-name="車輛空調學習單_第11次_教師版(含解答).docx">🔒 教師版</button></div></div><div class="s"><b>第 12 次</b>（第 34–36 節）<span class="st ok">已上線</span><br>感知器與控制<small>動畫 V15</small><div class=vls><a class="vl" href="S12_第12次_感知器與空調控制檢修.html">▶ 📽️ S12 上課簡報</a><a class="vl" href="V15_感知器與空調控制檢修.html">▶ V15</a><a class="vl" href="P3_虛擬實作_感知器與電控檢修.html">▶ 🎫 P3 虛擬實作檢定</a><a class="vl qz" href="Q12_第12次隨堂測驗.html">▶ 📝 Q12 隨堂測驗</a><a class="vl lb" href="標記_第12次_空調感知器與壓力感知器構造.html">▶ 🏷️ 標記：空調感知器與壓力感知器</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第12次_學生版.docx" download="車輛空調學習單_第12次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第12次_感知器與空調控制檢修.docx" download="實作檢核表_第12次_感知器與空調控制檢修.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t12.enc" data-name="車輛空調學習單_第12次_教師版(含解答).docx">🔒 教師版</button></div></div><div class="s"><b>第 13 次</b>（第 37–39 節）<span class="st ok">已上線</span><br>風箱總成<small>動畫 V16</small><div class=vls><a class="vl" href="S13_第13次_風箱總成與鼓風機控制檢修.html">▶ 📽️ S13 上課簡報</a><a class="vl" href="V16_風箱總成與鼓風機控制檢修.html">▶ V16</a><a class="vl qz" href="Q13_第13次隨堂測驗.html">▶ 📝 Q13 隨堂測驗</a><a class="vl lb" href="標記_第13次_風箱總成構造與鼓風機電阻電路.html">▶ 🏷️ 標記：風箱總成與鼓風機電路</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第13次_學生版.docx" download="車輛空調學習單_第13次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第13次_風箱總成與鼓風機控制檢修.docx" download="實作檢核表_第13次_風箱總成與鼓風機控制檢修.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t13.enc" data-name="車輛空調學習單_第13次_教師版(含解答).docx">🔒 教師版</button></div></div><div class="s"><b>第 14 次</b>（第 40–42 節）<span class="st ok">已上線</span><br>暖氣與冷卻系統<small>動畫 V17</small><div class=vls><a class="vl" href="S14_第14次_暖氣冷卻系統組件與第五章統整.html">▶ 📽️ S14 上課簡報</a><a class="vl" href="V17_暖氣冷卻系統組件與第五章統整.html">▶ V17</a><a class="vl qz" href="Q14_第14次隨堂測驗.html">▶ 📝 Q14 隨堂測驗</a><a class="vl lb" href="標記_第14次_暖氣冷卻液迴路與電動風扇構造.html">▶ 🏷️ 標記：暖氣冷卻與電動風扇</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第14次_學生版.docx" download="車輛空調學習單_第14次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第14次_冷卻系統相關組件更換.docx" download="實作檢核表_第14次_冷卻系統相關組件更換.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t14.enc" data-name="車輛空調學習單_第14次_教師版(含解答).docx">🔒 教師版</button></div></div></div></div><div class="unit"><h3><i>F</i>故障檢修及性能測試</h3><div class="ss"><div class="s"><b>第 15 次</b>（第 43–45 節）<span class="st ok">已上線</span><br>目視檢查與管路溫度<small>動畫 V18</small><div class=vls><a class="vl" href="S15_第15次_目視檢查與管路溫度判讀.html">▶ 📽️ S15 上課簡報</a><a class="vl" href="V18_目視檢查與管路溫度判讀.html">▶ V18</a><a class="vl qz" href="Q15_第15次隨堂測驗.html">▶ 📝 Q15 隨堂測驗</a><a class="vl lb" href="標記_第15次_冷媒循環四區段管溫與易漏點構造.html">▶ 🏷️ 標記：三段管溫與目視檢查</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第15次_學生版.docx" download="車輛空調學習單_第15次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第15次_目視檢查與管路溫度判讀.docx" download="實作檢核表_第15次_目視檢查與管路溫度判讀.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t15.enc" data-name="車輛空調學習單_第15次_教師版(含解答).docx">🔒 教師版</button></div></div><div class="s"><b>第 16 次</b>（第 46–48 節）<span class="st ok">已上線</span><br>儀器檢漏<small>動畫 V19</small><div class=vls><a class="vl" href="S16_第16次_電子探漏儀與螢光檢漏.html">▶ 📽️ S16 上課簡報</a><a class="vl" href="V19_電子探漏儀與螢光檢漏.html">▶ V19</a><a class="vl" href="P4_虛擬實作_電子探漏儀與螢光檢漏.html">▶ 🎫 P4 虛擬實作檢定</a><a class="vl qz" href="Q16_第16次隨堂測驗.html">▶ 📝 Q16 隨堂測驗</a><a class="vl lb" href="標記_第16次_電子探漏儀與螢光檢漏套件構造.html">▶ 🏷️ 標記：電子探漏儀與螢光檢漏</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第16次_學生版.docx" download="車輛空調學習單_第16次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第16次_電子探漏儀與螢光檢漏.docx" download="實作檢核表_第16次_電子探漏儀與螢光檢漏.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t16.enc" data-name="車輛空調學習單_第16次_教師版(含解答).docx">🔒 教師版</button></div></div><div class="s"><b>第 17 次</b>（第 49–51 節）<span class="st ok">已上線</span><br>性能測試<small>動畫 V20</small><div class=vls><a class="vl" href="S17_第17次_空調系統性能測試.html">▶ 📽️ S17 上課簡報</a><a class="vl" href="V20_空調系統性能測試.html">▶ V20</a><a class="vl qz" href="Q17_第17次隨堂測驗.html">▶ 📝 Q17 隨堂測驗</a><a class="vl lb" href="標記_第17次_空調性能測試量測配置與壓力曲線.html">▶ 🏷️ 標記：性能測試配置與波形</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第17次_學生版.docx" download="車輛空調學習單_第17次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第17次_空調系統性能測試.docx" download="實作檢核表_第17次_空調系統性能測試.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t17.enc" data-name="車輛空調學習單_第17次_教師版(含解答).docx">🔒 教師版</button></div></div><div class="s"><b>第 18 次</b>（第 52–54 節）<span class="st ok">已上線</span><br>歧管錶故障診斷<small>動畫 V21</small><div class=vls><a class="vl" href="S18_第18次_歧管錶故障診斷與綜合檢定.html">▶ 📽️ S18 上課簡報</a><a class="vl" href="V21_歧管壓力錶五類異常故障診斷.html">▶ V21</a><a class="vl" href="P5_虛擬實作_空調性能測試與綜合故障診斷.html">▶ 🎫 P5 虛擬實作檢定</a><a class="vl qz" href="Q18_第18次隨堂測驗.html">▶ 📝 Q18 隨堂測驗</a><a class="vl lb" href="標記_第18次_歧管壓力錶五類異常與冷媒循環特徵.html">▶ 🏷️ 標記：五類錶壓與循環特徵</a></div><div class="dls"><a class="dl st-dl" href="files/student/車輛空調學習單_第18次_學生版.docx" download="車輛空調學習單_第18次_學生版.docx">📄 學生學習單</a><a class="dl ck-dl" href="files/checklist/實作檢核表_第18次_歧管壓力錶故障診斷與綜合檢修.docx" download="實作檢核表_第18次_歧管壓力錶故障診斷與綜合檢修.docx">📋 實作檢核表</a><button type="button" class="dl tc-dl" data-enc="files/teacher/t18.enc" data-name="車輛空調學習單_第18次_教師版(含解答).docx">🔒 教師版</button></div></div></div></div>
 <h2 class="sec">🧭 怎麼使用</h2><div class="how">
 <div><b>🎬 網頁式動畫</b><br>可分段播放、暫停、調速；勾選「語音旁白」會朗讀；互動段可以自己操作設備與讀錶。</div>
 <div><b>🎮 互學挑戰</b><br>看完動畫按右上角，2 人一組討論後作答，成績上傳班級排行榜。</div>
 <div><b>📝 隨堂測驗</b><br>個人選班級＋座號作答，全部寫完交卷立即算分與看解析，成績同步至教師大螢幕。</div>
 <div><b>🏷️ 零件圖表標記</b><br>拖曳或點選零件名稱放到對應位置，即時檢查並顯示提示，快速熟悉空調各元件與管路。</div>
-<div><b>🧰 工場實作</b><br>帶學習單與實作檢核表進工場，依輪站操作、記錄量測值。</div>
+<div><b>🧰 工場實作與檔案下載</b><br>每次課皆可直接下載「📄 學生學習單」與「📋 實作檢核表」帶進工場記錄；「🔒 教師版（含解答）」採 AES-256 加密，需輸入教師密碼解密下載。</div>
 <div><b>🏆 教師專區</b><br><a href="T_教師大螢幕.html" style="color:var(--acc2)">教師大螢幕</a>（排行榜／各題答對率／匯出 CSV）；<a href="標記圖表工具.html" style="color:var(--ok)">標記圖表編輯工具</a>（自製標記題）。</div></div>
 <footer class="site-foot">
   <div>本網站教學內容係參考全華圖書股份有限公司出版之《車輛空調檢修實習（全一冊，附工作單）》編製；網頁互動動畫與圖示均由 AI 協助製作與自繪作為教學輔助，僅供課堂教學與學生自主練習使用。</div>
   <div>網站製作與維護：<b>國立臺東專科學校附設高職部 汽車科　林慶泓 老師</b></div>
-</footer></div></body></html>
+</footer>
+<div id="pwModal" role="dialog" aria-modal="true" aria-label="教師版密碼驗證">
+  <div class="pbox">
+    <h3>🔒 教師版學習單（含解答）下載驗證</h3>
+    <p id="pwFile">請輸入教師密碼以解密下載檔案（同一次開啟瀏覽器只需輸入一次，關閉分頁即自動上鎖）。</p>
+    <input id="pwInp" type="password" placeholder="請輸入教師密碼…" autocomplete="off">
+    <div id="pwErr" class="perr"></div>
+    <div class="prow">
+      <button type="button" id="pwCancel">取消</button>
+      <button type="button" class="pri" id="pwOk">解密並下載</button>
+    </div>
+  </div>
+</div></div><script>
+(function () {
+  let sessionPw = '';
+  let pending = null;
+  const modal = document.getElementById('pwModal');
+  const inp = document.getElementById('pwInp');
+  const err = document.getElementById('pwErr');
+  const fTxt = document.getElementById('pwFile');
+  const okBtn = document.getElementById('pwOk');
+
+  async function decryptAndSave(encUrl, fileName, password) {
+    if (!window.crypto || !window.crypto.subtle) {
+      throw new Error('NO_CRYPTO');
+    }
+    const resp = await fetch(encUrl);
+    if (!resp.ok) throw new Error('FETCH_' + resp.status);
+    const buf = new Uint8Array(await resp.arrayBuffer());
+    if (buf.length < 48 || String.fromCharCode(buf[0], buf[1], buf[2], buf[3]) !== 'ACEN') {
+      throw new Error('BAD_FORMAT');
+    }
+    const salt = buf.slice(4, 20);
+    const iv = buf.slice(20, 32);
+    const ct = buf.slice(32);
+    const enc = new TextEncoder();
+    const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+    const aesKey = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+      baseKey,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
+    );
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, ct);
+    const blob = new Blob([plain], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  function markUnlocked() {
+    document.querySelectorAll('.tc-dl').forEach(b => {
+      b.classList.add('unlocked');
+      b.textContent = '🔓 教師版';
+    });
+  }
+
+  function openModal(encUrl, fileName) {
+    pending = { encUrl, fileName };
+    fTxt.textContent = '目標檔案：' + fileName + '（同一次開啟瀏覽器只需輸入一次密碼，關閉分頁即自動上鎖）';
+    err.textContent = '';
+    inp.value = '';
+    modal.style.display = 'flex';
+    setTimeout(() => inp.focus(), 30);
+  }
+
+  function closeModal() {
+    modal.style.display = 'none';
+    pending = null;
+  }
+
+  async function trySubmit() {
+    if (!pending) return;
+    const pw = inp.value.trim();
+    if (!pw) { err.textContent = '請輸入密碼！'; return; }
+    okBtn.disabled = true;
+    okBtn.textContent = '解密中…';
+    err.textContent = '';
+    try {
+      await decryptAndSave(pending.encUrl, pending.fileName, pw);
+      sessionPw = pw;
+      markUnlocked();
+      closeModal();
+    } catch (e) {
+      if (e && e.message === 'NO_CRYPTO') {
+        err.textContent = '⚠ 請透過 https://ntccar01.github.io/car-ac/ 網站開啟以進行加密解密。';
+      } else if (e && String(e.message || '').startsWith('FETCH_')) {
+        err.textContent = '⚠ 無法讀取加密檔（若在本機直接點開 HTML，請改開線上網站）。';
+      } else {
+        err.textContent = '✘ 密碼錯誤，無法解密！請重新輸入。';
+      }
+    } finally {
+      okBtn.disabled = false;
+      okBtn.textContent = '解密並下載';
+    }
+  }
+
+  document.addEventListener('click', async e => {
+    const btn = e.target.closest('.tc-dl');
+    if (!btn) return;
+    const encUrl = btn.dataset.enc;
+    const fileName = btn.dataset.name;
+    if (sessionPw) {
+      try {
+        await decryptAndSave(encUrl, fileName, sessionPw);
+        return;
+      } catch (_) {
+        sessionPw = '';
+      }
+    }
+    openModal(encUrl, fileName);
+  });
+
+  okBtn.onclick = trySubmit;
+  document.getElementById('pwCancel').onclick = closeModal;
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter') trySubmit();
+    if (e.key === 'Escape') closeModal();
+  });
+})();
+</script></body></html>
